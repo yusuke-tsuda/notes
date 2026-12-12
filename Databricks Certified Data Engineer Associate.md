@@ -1,257 +1,174 @@
-# Databricks Certified Data Engineer Associate 学習
+# Databricks Certified Data Engineer Associate 学習まとめ
 
-## TODO
-
+## 1. 学習タスク・TODO
 - [ ] DABsでJOBを構築する
   - [ ] FLのハンズオンまとめを実施
-  - [ ] github actionを作ってみると良い
-- [ ] DABsでpipelineを構築してマテビューとストリーミングテーブルを作る
-- [ ] Auto CDC の機能について勉強
-- [ ] ABACによるカラムマスク
-- [ ] dataframeのメソッド調査
-  - [ ] df.dropDuplicates
-- [ ] Unity Catalog Lineage
-- [ ] 外部DBへの接続
-  - [ ] MTのコードを確認してJDBCを利用しているか確認
-- [ ] Lakeflow ConnectでSalesforceとつなげてみる
-- [ ] sort merge, broad cast join, シャッフルなど分散処理におけるクエリ実行におけるワーカー間のデータのやりとりについて説明できるようになる
-
+  - [ ] GitHub Actionsを作ってみる
+  - [ ] 失敗したジョブの `Repair` 機能を試す
+- [ ] DABsでパイプラインを構築し、マテリアライズドビューとストリーミングテーブルを作成する
+- [ ] Auto CDC の機能について学習する
+- [ ] ABACによるカラムマスクの実装
+- [ ] DataFrameのメソッド調査 (`df.summary()`, `df.dropDuplicates` など)
+- [ ] Unity Catalog Lineage（リネージ）の確認
+- [ ] 外部DBへの接続（MTのコードを確認し、JDBCを利用しているか確認）
+- [ ] Lakeflow ConnectでSalesforceと接続する
+- [ ] 分散処理におけるワーカー間のデータやり取り（Sort Merge Join, Broadcast Hash Join, シャッフルなど）の仕組みを説明できるようにする
 
 ---
 
-## 基礎知識
+## 2. Databricksの基礎・アーキテクチャ
 
 ### コンピュートの種類
-- **インタラクティブコンピュート**: 高速起動でサクッとつかえる
-- **ジョブコンピュート**: ジョブやパイプラインを実行するためのコンピュート
-- **SQLウェアハウス**: SQLの高速実行に特化したコンピュート
+* **インタラクティブコンピュート**: 高速起動で開発・調査に最適。
+* **ジョブコンピュート**: ジョブやパイプラインの実行専用コンピュート。
+* **SQLウェアハウス**: SQLの高速実行に特化したコンピュート。
+* **クラシックコンピュート**: 従来のユーザー管理型コンピューティングリソース。
+  * **スポットインスタンス**: 余剰キャパを安価に利用できるが予期せぬ中断の可能性がある。回復可能なバッチ処理に向き、コスト削減効果が高い。
 
-### Delta Lake
-- Delta LakeとはDatabricks社が開発したデータレイクをマウントするOSS
-  - parquitにトランザクションログ（`_delta_log`）を組み合わせてトランザクションやタイムトラベルを実現する
-- DatabricksはDelta Lakeを備えたPaaS
-- Unity CatalogはDatabircksの一機能で、Delta Lakeのガバナンスをつかさどる機能
+### Delta Lake & Unity Catalog
+* **Delta Lake**: Databricksが開発したオープンソースのデータレイクストレージレイヤー。Parquetファイルにトランザクションログ（`_delta_log`）を組み合わせることで、ACIDトランザクションやタイムトラベルを実現する（DatabricksはDelta Lakeを備えたPaaS）。
+* **Unity Catalog**: Databricksの統合ガバナンス機能。Delta Lakeや各種オブジェクトのアクセス制御・ガバナンスをつかさどる。
 
-### Databricks と外部ストレージの接続
-- **自動セットアップ**
-  - [自動セットアップの方法](https://docs.databricks.com/aws/ja/connect/unity-catalog/cloud-storage/s3/automatedsetups3)
-  - [IAM権限の委譲](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-temporary-delegation.html)
-- **手動セットアップ**
-  - [手動セットアップの方法](https://docs.databricks.com/aws/ja/connect/unity-catalog/cloud-storage/s3/s3-external-location-manual)
+### 外部ストレージ接続（AWS S3等）
+* **自動セットアップ**: IAM権限の委譲を利用した自動構成。
+* **手動セットアップ**: [S3外部ロケーションの手動セットアップ手順](https://docs.databricks.com/aws/ja/connect/unity-catalog/cloud-storage/s3/s3-external-location-manual)に沿った設定。
 
 ### Job と Pipeline の違い
-- それぞれ様々な機能があるが、Pipeline の最大の特色はマテリアライズドビュー（マテビュー）と宣言的ストリーミングテーブルである点。
-- 単純にマテビューやストリーミングテーブルを宣言的に作成しておくだけで、Pipeline が静的解析を行い差分連携を行ってくれる。
-  - マテビューもRefresh不要で更新される設定ができる
-  - いちいち実行順序を指定したりする必要がない。
-- 一方で、実行順序の制限や複雑なエラー処理、夜間バッチなどは **Job** が向いている。
+* **Pipeline（Lakeflow Spark Declarative Pipelines / DLT）**:
+  * 最大の特色は**マテリアライズドビュー（マテビュー）**と**宣言的ストリーミングテーブル**。
+  * 静的解析による自動的な差分連携。明示的な実行順序の指定が不要。マテビューの自動更新設定も可能。
+* **Job**:
+  * 実行順序の制御、複雑なエラーハンドリング、夜間バッチ処理などに向いている。
 
-### Git folder
-- ブランチ作成・管理ができるため、組み込みのノートブック履歴より本格的な開発に向く（競合の自動解決はなく手動解消が必要）
-- ノートブックやスクリプトのソース指定は可能だが、同期状態やジョブ／パイプライン定義まで一括管理するなら DABs（Asset Bundles）が基本
-- ワークスペースの Git フォルダーはリモート Git とやり取りする作業場所に近い位置づけで、デプロイ先・成果物置き場とは切り分けて扱うと事故を防ぎやすい
-- リポジトリや認証情報はユーザー側で用意し、本番やチーム開発では自前 Git ＋ DABs ＋ CI/CD を中心に運用するのが一般的
-
-### VACUUMとOPTIMIZE
-- Delta Table にも `VACUUM` が存在する。
-  - 実態は Parquet ファイルの整理であり、ファイル整理により Time Travel が失われる。
-  - マネージドによる Auto Vacuum が行われるほか、`VACUUM table_name` で能動的な実行も可能。
-- `OPTIMIZE`はFileをまとめなおす。細切れになったファイルをまとめる。
-- まずは`OPTIMIZE`してファイル整理⇒ある程度たったら`VACUUMN`という流れになる
-
-### カラムマスク（Column Masks）
-
-Databricks Unity Catalog では、クエリ実行時のユーザー／グループ条件に応じて列の値を動的にマスクできる。マスク処理の実体には SQL の **UDF（User Defined Function）** を利用する。
-
-設定・適用のアプローチは大きく **2種類** に分けられる。
-
-#### 1. ABAC（Attribute-Based Access Control）ポリシーで適用する方式
-* タグ（例：`pii=credit_card`）などの属性条件や、対象・除外グループ（`TO` / `EXCEPT`）をもとにポリシーを定義して適用する
-* スキーマ配下や複数テーブル・新規テーブルに対しても、条件に合致する列へまとめて適用しやすい
-* UI（カタログエクスプローラー の「ポリシー」→「新しいポリシー」）からも SQL（`CREATE POLICY`）からも設定可能
-
-```sql
--- ABACポリシーの例（スキーマ配下テーブルの pii=credit_card 列にマスク適用）
-CREATE POLICY banking_policy ON SCHEMA bank.safebox
-COLUMN MASK bank.safebox.mask_card
-TO financial_analysts EXCEPT admins
-FOR TABLES
-MATCH COLUMNS hasTagValue('pii', 'credit_card') AS cc
-ON COLUMN cc;
-```
-
-#### 2. テーブル／列単位で直接（`MASK` 句等で）適用する方式
-* 特定のテーブル・特定の列に対して、マスク用 UDF を直接紐づける（UI の「列マスクを追加」や `ALTER TABLE` / `CREATE TABLE ... MASK` に相当）
-* 個別テーブルごとにピンポイントで設定・管理したい場合に向く
-* UDF 側で `is_account_group_member(...)` などの条件分岐を書いて制御するケースも多い
-
-```sql
--- テーブル作成時に MASK 句で直接紐づける例
-CREATE TABLE bank.safebox.customers (
-  id BIGINT,
-  email STRING MASK bank.safebox.mask_email
-);
-
--- 既存テーブルの列に後付けする例
-ALTER TABLE bank.safebox.customers
-ALTER COLUMN email SET MASK bank.safebox.mask_email;
-```
-
-#### マスク用 UDF の例（メールアドレスの部分マスク）
-* 元の列の型と戻り値の型を合わせる
-* 権限のないユーザーには `al****@gmail.com` のように一部を伏せた値を返す
-
-```sql
-CREATE OR REPLACE FUNCTION bank.safebox.mask_email(email STRING)
-RETURNS STRING
-RETURN CASE
-  WHEN is_account_group_member('admins') THEN email
-  WHEN email IS NULL THEN NULL
-  WHEN contains(email, '@') THEN CONCAT(
-    LEFT(split_part(email, '@', 1), 2),
-    '****@',
-    split_part(email, '@', 2)
-  )
-  ELSE '****'
-END;
-```
-
-### 分散処理におけるパフォーマンスチューニング
-
-####  AQE (Adaptive query execute)
-- クエリの実行中に実行計画を修正する機能
-- 4つの機能
-  - ソート・マージ結合をブロードキャスト・ハッシュ結合にする
-    - ソート・マージ結合：両方のテーブルを結合キーでソートしてから突合せる。大規模データ同士の結合で標準
-      - ネットワーク越しにワーカー間のデータのやり取り（シャッフル）が発生するので、低速だが全量をメモリに乗せないので安定して処理できる
-    - ブロードキャスト・ハッシュ結合：サイズの小さいテーブルを全ての分散ワーカーにコピーしてデータを実行
-      - 高速だが小さいデータセットをメモリに乗せる必要があるのでメモリ負荷は高くなる
-  - シャッフル交換後にパーティションを動的に合体
-  - スキューされたタスクを均等なタスクに再分配
-  - 空のリレーションを動的に検知
-
-#### Delta Table のパーティショニング
-- Delta Table にも PostgreSQL に似たパーティションを設定可能。
-- 指定したカラムの値の分類に沿ってフォルダ分けして格納し、検索時はそれぞれのフォルダを検索する。
-  - 上手く使えば必要なファイルだけにアクセスできるため処理が高速化する。
-  - 一方で、カラムの値に偏りがあるような場合（Data Skew）、JOIN や GROUP BY などのシャッフル処理が遅くなる可能性がある。
-- Databricks では少量データ（1TB未満）のパーティショニングは推奨されていない。
-- 新規テーブルには **Liquid Clustering** の利用が推奨されている。
-
-#### データスキューに対する対応
-- Repartitioning
-  - パーティションを増やしてデータを細分化する
-  - これによりクエリ実行時に特定のワーカーにデータが偏ることを防ぐ
-- Salting
-  - キー自体を分割して別々のワーカーに振り分ける
-  - 例えばあるイベントデータにてユーザー`101`にデータが偏っているとき、`A_101`と`B_101`の2キーに分割処理することでワーカーの偏りを防ぐ
-
+### Gitフォルダーの特性
+* ブランチ作成・管理が可能（競合発生時は手動解消が必要）。ノートブックやスクリプトの単体管理に向く。
+* ワークスペースのGitフォルダーは作業用（リモートGitとやり取りする場所）であり、デプロイ先・成果物管理には **DABs（Asset Bundles）** を利用するのが基本。
+* **制限事項**: Gitフォルダー上ではブランチの削除やプルリクエスト（PR）の作成ができないため、リモートリポジトリ側で実行する必要がある。
 
 ---
 
-## 構文・実装例
+## 3. ストレージ・データ管理・ガバナンス
 
-### 1. データマスク
-ユーザーグループと関数を使用してデータマスクを実行する例：
+### ファイル最適化 (`OPTIMIZE`, `VACUUM`) と予測最適化
+* **`OPTIMIZE`**: 細切れになった小さなParquetファイルをまとめ直してパフォーマンスを向上させる。
+* **`VACUUM`**: 不要になった古いファイルの実体を物理削除してストレージを整理する（Time Travel可能な期間が縮小するので注意）。
+  * *運用フロー*: まず `OPTIMIZE` でファイルをまとめ、一定期間経過後に `VACUUM` を実行する。
+* **予測最適化（Predictive Optimization）**:
+  * ワークロードの特性を分析し、自動で最適化を実施する機能（Auto VACUUM, Auto OPTIMIZE, Auto ANALYZE, Auto Liquid Clustering）。
 
+### パーティショニングとLiquid Clustering
+* **パーティショニング**: 列の値ごとにフォルダを分割して格納し、クエリ時に必要なフォルダのみスキャンすることで高速化する。
+  * 1TB未満の少量データでは非推奨。データスキュー（偏り）が発生するリスクがある。
+* **Liquid Clustering**: 新規テーブルでの利用が推奨されている最新のクラスタリング方式。
+
+### データ管理・昇格構文
+* **外部テーブルを管理テーブルへ昇格**:
+  ```sql
+  ALTER TABLE xxx SET MANAGED;
+  ```
+* **CTAS（CREATE TABLE AS SELECT）**:
+  * クエリ結果からスキーマを自動推論し、データを投入してテーブルを作成する構文。
+
+### カラムマスク（Column Masks）
+クエリ実行時のユーザー・グループ条件に応じて列の値を動的にマスクする。実体にはSQLのユーザー定義関数（UDF）を使用する。
+
+1. **ABAC（Attribute-Based Access Control）ポリシー方式**
+   * タグ（例: `pii=credit_card`）やグループ条件をもとにポリシーを定義し、複数・新規テーブルの対象列へ一括適用する。
+   ```sql
+   CREATE POLICY banking_policy ON SCHEMA bank.safebox
+   COLUMN MASK bank.safebox.mask_card
+   TO financial_analysts EXCEPT admins
+   FOR TABLES
+   MATCH COLUMNS hasTagValue('pii', 'credit_card') AS cc
+   ON COLUMN cc;
+   ```
+2. **テーブル／列単位の直接適用方式**
+   * 個別テーブルの列に対して `MASK` 句や `ALTER TABLE` で直接マスク用UDFを紐づける。
+   ```sql
+   CREATE TABLE bank.safebox.customers (
+     id BIGINT,
+     email STRING MASK bank.safebox.mask_email
+   );
+
+   ALTER TABLE bank.safebox.customers
+   ALTER COLUMN email SET MASK bank.safebox.mask_email;
+   ```
+3. **マスク用UDFの例（メールアドレスの部分マスク）**
+   ```sql
+   CREATE OR REPLACE FUNCTION bank.safebox.mask_email(email STRING)
+   RETURNS STRING
+   RETURN CASE
+     WHEN is_account_group_member('admins') THEN email
+     WHEN email IS NULL THEN NULL
+     WHEN contains(email, '@') THEN CONCAT(
+       LEFT(split_part(email, '@', 1), 2),
+       '****@',
+       split_part(email, '@', 2)
+     )
+     ELSE '****'
+   END;
+   ```
+
+---
+
+## 4. データ取り込み・ETL構文と実装例
+
+### ファイル読み込みとAuto Loader (`cloudFiles`)
+* **バッチ取り込み (`COPY INTO`)**:
+  ```sql
+  COPY INTO table FROM storage
+  FILEFORMAT = CSV
+  FORMAT_OPTION = ('header' = 'true')
+  COPY_OPTION = ('force' = 'true');
+  ```
+* **Auto Loader（ストリーミングファイル取り込み）**:
+  クラウドストレージに届いたファイルを重複なく取り込む機能。
+  ```python
+  spark.readStream \
+        .format("cloudFiles") \
+        .option("cloudFiles.format", "json") \
+        .option("cloudFiles.inferColumnTypes", "true") \
+        .load(orderLocation) \
+      .writeStream \
+        .option("checkpointLocation", checkpointPath) \
+        .table("uncleanedOrders")
+  ```
+* **スキーマ進化（Schema Evolution）のモード**:
+  * `rescue`: スキーマを固定し、予期しない列をレスキュー列に格納して継続
+  * `addNewColumns`: スキーマを自動拡張して列を追加
+  * `failOnNewColumns`: 新規列検知時にストリームを失敗させる
+  * `none`: スキーマ進化無効（更新検知で例外）
+
+### ストリーミングテーブルと制約 (`EXPECT`)
+* SQLによる宣言的構築：
+  ```sql
+  CREATE OR REFRESH STREAMING TABLE bronze_events (
+    CONSTRAINT valid_id EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW
+  )
+  AS SELECT *
+  FROM STREAM read_files('/Volumes/catalog/schema/volume/path', format => 'csv');
+  ```
+  * *制約違反時の挙動*: デフォルト（警告のみ）、`DROP ROW`（行破棄＋ログ）、`FAIL UPDATE`（パイプライン全体を失敗）
+* Pythonデコレーターによる構築：
+  ```python
+  from pyspark import pipelines as dp
+
+  @dp.table
+  @dp.expect_or_drop("recent_transaction", "transaction_data >= '2025-01-01'")
+  @dp.expect_or_drop("valid_transaction", "transaction_id IS NOT NULL")
+  def silver_sales():
+    return spark.readStream("bronze_sales")
+  ```
+
+### Volumeの活用
+Volumeに保存したファイルへ直接クエリを実行できる：
 ```sql
--- doctorsグループにだけ項目が見えるようにする関数
-CREATE FUNCTION not_doctor_mask(val STRING)
-RETURNS STRING
-RETURN
-CASE
-  WHEN is_account_group_member('doctors') THEN val
-  ELSE 'CONFIDENTIAL'
-END;
-
--- VIEWで関数を利用することでマスクする
-CREATE VIEW patient_masked_view AS
-SELECT id, not_doctor_mask(name) FROM patient_records;
+SELECT * FROM json
+'/Volumes/<catalog_name>/<schema_name>/<volume_name>/<file_path>';
 ```
 
-### 2. 管理テーブルへの昇格
-外部テーブルを管理テーブルに昇格させる ALTER 文（引っかかりやすいので注意）：
-
-```sql
-ALTER TABLE xxx SET MANAGED;
-```
-
-### 3. `df.summary()` 関数
-平均値、最大値、最小値など一通りの統計データを出力する関数。引数でカラムを指定する（引数が空の場合は全カラムの統計情報を出力）。
-
-### 4. ストリームファイルの読み書き
-専用の API を利用したストリーミング処理：
-
-```python
-spark.readStream \
-      .format("cloudFiles") \
-      .option("cloudFiles.format", "json") \
-      .load(orderLocation) \
-    .writeStream \
-      .option("checkpointLocation", checkpointPath) \
-      .table("uncleanedOrders")
-```
-
-- option
-  - `option("cloudFiles.inferColumnTypes","true")`：スキーマを自動推論して、データ型を設定する（デフォルトでは全てテキスト型として構築される）
-
-### 5. 権限付与の SQL
-```sql
-GRANT :privilege_name ON :table_name TO :role_name;
-```
-
-### 6. Null 安全な等価演算子
-Databricks には Null 安全な等価演算子が存在する（PostgreSQL の `IS NOT DISTINCT FROM` に相当）：
-
-```sql
-SELECT * FROM xxx WHERE id <=> NULL;
-```
-
-### 7. バッチファイル取り込み (`COPY INTO`)
-```sql
-COPY INTO table FROM storage
-FILEFORMAT = CSV
-FORMAT_OPTION = ('header' = 'true')
-COPY_OPTION = ('force' = 'true');
-```
-
-### 8. ストリーミングファイル取り込み（ストリーミングテーブル）
-```sql
-CREATE OR REFRESH STREAMING TABLE bronze_events (
-  CONSTRAINT valid_id EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW -- 制約をつけることも可能
-)
-AS SELECT *
-FROM STREAM read_files('/Volumes/catalog/schema/volume/path', format => 'csv');
-```
-
-- 制約の種類
-  - `デフォルト`：警告のみを出してそのまま保存
-  - `DROP ROW`：違反レコードを破棄してログに記録
-  - `FAIL UPDATE`：パイプラインごと失敗
-
-```python
-from pyspark import pipelines as dp
-
-@dp.table
-@db.expect_or_drop("recent_transaction","transaction_data >= '2025-01-01'")
-@db.expect_or_drop("valid_transaction","transaction_id IS NOT NULL")
-def silver_sales():
-  return spark.readStream("bronze_sales")
-```
-
-※`@`はpythonにおけるデコレーター構文。後続で定義されている`silver_sales()`関数に性質を付与している
-
-### 9. SCD Type 2 の構築
-- ストリーミング処理の場合：`APPLY CHANGES`
-- バッチ処理の場合：`MERGE INTO`
-
-### Null Safe Cast
-- `TRY_CASE()`でNull Safeなcastを実現する
-
-### JDBC接続・取り込み（PySpark）
-- Python / Java など単体アプリは言語ごとのドライバ・接続方式を使うが、Spark 上は JVM ベースの Spark JDBC 機構に乗るため PySpark からも `spark.read.jdbc(...)` で接続できる
-
-pysparkで外部DBを呼び出しバッチ処理するコード例
+### 外部DB・JDBC接続（PySpark）
+SparkのJVMベースのJDBC機構を利用してPySparkから外部DBへ接続：
 ```python
 jdbc_url = "jdbc:postgresql://db-host:5432/finance"
 props = {"user": "<user_name>", "password": "<password>", "driver": "org.postgresql.Driver"}
@@ -260,57 +177,65 @@ df = spark.read.jdbc(url=jdbc_url, table="main.accounts", properties=props)
 df.write.mode("overwrite").saveAsTable("finance.main.accounts")
 ```
 
-### Volumeに保存したファイルをクエリする
+### SCD Type 2 の実装
+* ストリーミング処理: `APPLY CHANGES`
+* バッチ処理: `MERGE INTO`
 
-```sql
-SELECT * FROM json
-'/Volumes/<catalog_name>/<schema_name>/<volume_name>/<file_path>';
-```
-
-### ジョブ内の異なるタスクでパラメータを共有する
-
-ジョブにはパラメータを共有する機能がある。
-上流タスクにて
-`dbutils.jobs.taskValues.set("変数名", value)`
-を宣言することで、ジョブ内で有効な変数を設定できる。
-
-### Auto loader
-クラウドストレージに届いたファイルを重複を防ぎながら取り込むための機能。
-Pipelineでストリーミングテーブルを構築すると裏で動いている。
-
-#### スキーマの自動推論と進化
-
-`cloudFiles.inferColumnTypes`でスキーマの自動推論が可能。
-また`cloudFiles.schemaEvolutionMode`を指定することでスキーマ変更時の挙動を制御できる。
-- rescue : スキーマを進化させずストリームを継続しつつ、予期しないカラムなどはレスキューデータとして別の列に保存する
-- addNewColumns : スキーマを自動で更新してカラムを追加する
-- failOnNewColumns : スキーマの更新を検知するとストリームを失敗させる
-- none : スキーマ進化を無効化する。スキーマ更新があると例外が起きてストリームが失敗する
+### DataFrame操作・SQL便利機能
+* **`df.summary()`**: 平均・最大・最小などの統計データを出力（引数指定で特定列のみも可）。
+* **Null安全な等価演算子 (`<=>`)**: PostgreSQL の `IS NOT DISTINCT FROM` に相当。
+  ```sql
+  SELECT * FROM xxx WHERE id <=> NULL;
+  ```
+* **Null安全なキャスト (`TRY_CASE()`)**: 安全に型変換を行う。
+* **権限付与 (`GRANT`)**:
+  ```sql
+  GRANT :privilege_name ON :table_name TO :role_name;
+  ```
+* **ジョブ間パラメータ共有**:
+  * 上流タスクで設定: `dbutils.jobs.taskValues.set("変数名", value)`
 
 ---
 
-## Databricks Asset Bundles (DABs)
+## 5. パフォーマンスチューニングとトラブルシューティング
+
+### AQE (Adaptive Query Execution)
+クエリ実行中に動的に実行計画を修正する機能。主な4機能：
+1. **ソート・マージ結合をブロードキャスト・ハッシュ結合へ動的変更**:
+   * *ソート・マージ結合*: 両テーブルを結合キーでソートして突合せる。大規模データ向けで安定しているがシャッフルが発生し低速。
+   * *ブロードキャスト・ハッシュ結合*: 小さいテーブルを全ワーカーに複製して結合。高速だがメモリ負荷が高い。
+2. **シャッフル交換後のパーティション動的統合**
+3. **スキューされたタスクの均等再分配**
+4. **空のリレーションの動的検知**
+
+### データスキュー対策
+* **Repartitioning**: パーティション数を増やしてデータを細分化し、特定ワーカーへの負荷集中を防ぐ。
+* **Salting**: 偏りのあるキー（例: ユーザーID `101`）にプレフィックス等を付与して複数キー（`A_101`, `B_101` 等）に分散処理させる。
+
+---
+
+## 6. Databricks Asset Bundles (DABs) と CI/CD
 
 ### 基本ファイル構成
-- `./databricks.yml`: リリースターゲットなどの DABs の基本設定を記載
-- `./resources/xx.job.yml`, `xx.pipeline.yml`: ジョブや ETL パイプラインの定義を記載
-- `./src`: SQLファイル、Pythonファイル、パイプラインの処理などのソースコードを記載
+* `./databricks.yml`: ターゲット環境やバンドル全体の設定
+* `./resources/*.yml`: ジョブやパイプラインなどのリソース定義
+* `./src/`: PythonスクリプトやSQLファイルなどのソースコード
 
-### `databricks.yml` の記述例
+### `databricks.yml` 記述例
 ```yaml
-bundle: # bundleの基本情報
+bundle:
   name: test_bundle
   uuid: fb9740e4-11a3-4774-ade0-9f9d04f7c429
 
-variables: # bundle内で使える変数定義
+variables:
   schema_name:
     description: xxx
     default: demo_schema
 
-include: # resourceセクションで直接job定義も書けるが、resources配下に分けてincludeする方がスマート
+include:
   - resources/*.yml
 
-target: # deploy設定を環境ごとに記載
+target:
   dev:
     mode: development
     default: true
@@ -325,15 +250,13 @@ target: # deploy設定を環境ごとに記載
       schema_name: prod_schema
 ```
 
-### job.ymlの基本構成
-
+### ジョブ定義ファイル (`resources/job.yml`) の例
 ```yaml
 resources:
   jobs:
     analytics-job:
       name: analytics-job
 
-      # 実行するタスク（順番や依存関係 tasks / depends_on で構成）
       tasks:
         - task_key: ingest_task
           notebook_task:
@@ -349,7 +272,6 @@ resources:
             notebook_path: ./src/transform.py
           job_cluster_key: default_job_cluster
 
-      # ジョブ実行時のみ作成・破棄されるジョブクラスター定義
       job_clusters:
         - job_cluster_key: default_job_cluster
           new_cluster:
@@ -357,18 +279,15 @@ resources:
             node_type_id: i3.xlarge
             num_workers: 2
 
-      # 定期実行スケジュール（必要に応じて設定）
       schedule:
         quartz_cron_expression: "0 0 2 * * ?"
         timezone_id: Asia/Tokyo
         pause_status: UNPAUSED
 
-      # 通知設定（失敗時・成功時など）
       email_notifications:
         on_failure:
           - data-eng-alerts@example.com
 
-      # アクセス権限（ACL）設定
       permissions:
         - group_name: devops-team
           level: CAN_MANAGE
@@ -376,14 +295,9 @@ resources:
           level: CAN_VIEW
 ```
 
-### DABs コマンド
-※実態は Databricks CLI のサブコマンド群
-- `databricks bundle deploy`: 指定のワークスペースにデプロイ
-- `databricks bundle run`: 指定のワークスペースにデプロイされているジョブを起動
-- `databricks bundle validate`: 静的構文チェック
-- `databricks bundle test`: ワークスペースでテストを実行
-  - `test` はワークスペースで実行されるため、事前に `deploy` が必要。
-  - そのため、静的構文チェック → ローカルでの `pytest` などの実行フローが推奨される（CI/CDに必須ではない）。
-- `databricks bundle deploye -t prod --fail-on-active-runs`
-  - デプロイ対象がジョブ実行中の場合デプロイを失敗させるコマンド
-  - 実行中のデプロイ（ホットデプロイ）はできないので、実行タイミングと衝突しないようにする必要がある。
+### DABs コマンドと運用上の注意
+* `databricks bundle deploy`: 指定ワークスペースへデプロイ
+* `databricks bundle run`: デプロイ済みジョブの起動
+* `databricks bundle validate`: 静的構文チェック
+* `databricks bundle test`: ワークスペース上でのテスト実行（事前に `deploy` が必要）
+* `databricks bundle deploy -t prod --fail-on-active-runs`: ジョブ実行中のデプロイを失敗させるオプション（実行中のホットデプロイ衝突を防ぐ）
