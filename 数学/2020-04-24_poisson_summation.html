@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poissonの和公式とテータ関数のモジュラー関係式</title>
+  <meta name="date" content="04/24/2020 15:53:16">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="poisson_summation">
+  <meta name="category" content="ゼータ関数">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Poissonの和公式とテータ関数のモジュラー関係式</h1>
+      <div class="meta">Date: 04/24/2020 15:53:16 | Status: Publish | Category: ゼータ関数, 解析的整数論</div>
+    </header>
+<p>数論における重要公式<b>Poissonの和公式</b>を証明します。さらに応用としてリーマンゼータ関数関数等式の証明にも応用できる<b>テータ関数のモジュラー関係式</b>と呼ばれる等式を証明します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#Fourier級数展開とFourier変換">Fourier級数展開とFourier変換</a></li>
+    <li><a href="#Poissonの和公式">Poissonの和公式</a></li>
+    <li><a href="#テータ関数のモジュラー関係式">テータ関数のモジュラー関係式</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1) 素数とゼータ関数 (共立講座 数学の輝き)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"素数とゼータ関数 (共立講座 数学の輝き)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/41ToMTaP7BL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4320112008","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"H6ltx","s":"l"});</script><div id="msmaflink-H6ltx">リンク</div></p><p><b>(2) Multiplicative Number Theory (Graduate Texts in Mathematics 74)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"Multiplicative Number Theory (Graduate Texts in Mathematics 74)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41XIjlZthFL.jpg","\/41nfAyiP78L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387950974","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"JqKLt","s":"l"});</script><div id="msmaflink-JqKLt">リンク</div></p><p><h3 id="Fourier級数展開とFourier変換">Fourier級数展開とFourier変換</h3>Poissonの和公式は<b>Fourier級数展開とFourier変換に関連する公式</b>です。ここではFourier級数展開とFourier変換について簡単に紹介します。</p><p>まずFourier級数展開についてです。<img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29" alt="f(x)"/>を周期Lの実変数複素数値関数とします。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29%3Df%28x%2BL%29" alt="f(x)=f(x+L)"/>が成り立っているということです。この時<br />
+\begin{align}<br />
+c_n=\frac{1}{L}\int_0^{L}f(y)e^{-2n\pi i y/L} \; dy \notag<br />
+\end{align}と定めこれを <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29" alt="f(x)"/>の第 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/> Fourier係数と呼びます。</p><p><span style="color: #ff0000">※</span>以下の議論において整数全体を走る無限和は<br />
+\begin{align}<br />
+\sum_{n \in \mathbb{Z}} =\sum_{-\infty}^{\infty}=\lim_{N\to \infty} \sum_{n=-N}^N \notag<br />
+\end{align}を意味しています。</p><p><div class="box"><span class="box-title">定理(Fourier級数展開)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29" alt="f(x)"/>が周期 <img src="https://chart.apis.google.com/chart?cht=tx&chl=L" alt="L"/>の関数であって点 <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>で微分可能なら<br />
+\begin{align}<br />
+f(x)=\sum_{n\in \mathbb{Z}}c_ne^{2n\pi i x/L} \notag<br />
+\end{align}が成り立つ。</p></div></p><p>さらにFourier変換を定義します。<br />
+実変数複素数値関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29" alt="f(x)"/>に対して<br />
+\begin{align}<br />
+\widehat{f}(\xi )=\int_{-\infty}^{\infty}f(x)e^{-2\pi i x \xi } \; dx \notag<br />
+\end{align}を <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29" alt="f(x)"/>のFourier変換と呼びます。</p><p>Fourier級数展開、Fourier変換ともに解析学のかなり重要な位置を占めていて合わせてFourier解析や調和解析などと呼ばれています。</p><p>さてFourier級数展開とFourier変換。眺めているとずいぶんと似ているような気がします。そこでこの二つの間になにか関係が成り立つんじゃないかと思うのは至極当然。その解答がPoissonの和公式です。</p><p><h3 id="Poissonの和公式">Poissonの和公式</h3>ではPoissonの和公式を証明します。</p><p><div class="box"><span class="box-title">定理(Poissonの和公式)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=C%5E1" alt="C^1"/>級関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29" alt="f(x)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29%3DO%28%7Cx%7C%5E%7B-1-%5Cdelta%7D%29" alt="f(x)=O(|x|^{-1-\delta})"/>をある <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%20%7B%3E%7D0" alt="\delta {&gt;}0"/>に対して満たすとする。このとき<br />
+\begin{align}<br />
+\sum_{n\in \mathbb{Z}}f(n)=\sum_{n\in \mathbb{Z}}\widehat{f}(n) \notag<br />
+\end{align}が成り立つ。</p></div></p><p><u>証明</u> 関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=F%28x%29" alt="F(x)"/>を<br />
+\begin{align}<br />
+F(x)=\sum_{k \in \mathbb{Z}}f(x+k) \notag<br />
+\end{align}と定める。<img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28x%29" alt="f(x)"/>に対する仮定より <img src="https://chart.apis.google.com/chart?cht=tx&chl=F%28x%29" alt="F(x)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BR%7D" alt="\mathbb{R}"/>上一様収束する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=F%28x%29" alt="F(x)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=C%5E1" alt="C^1"/>級である。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=F" alt="F"/>の変数を1ずらしても和は整数全体を走るから<div class="horizontal-scroll">\begin{align}<br />
+F(x+1)=\sum_{k\in \mathbb{Z}}f(x+k+1) =F(x) \notag<br />
+\end{align}</div>となることがわかる。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=F%28x%29" alt="F(x)"/>は周期1の微分可能な関数である。そこで <img src="https://chart.apis.google.com/chart?cht=tx&chl=F%28x%29" alt="F(x)"/>の第 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/> Fourier係数を計算すると<br />
+\begin{align}<br />
+c_n&=\int_0^1F(y)e^{-2n\pi i y}\; dy \notag \\<br />
+&=\sum_{k\in \mathbb{Z}}\int_0^1f(y+k)e^{-2n\pi i y}\; dy \notag<br />
+\end{align}<img src="https://chart.apis.google.com/chart?cht=tx&chl=y%2Bk%3Dx" alt="y+k=x"/>と変数変換すれば<br />
+\begin{align}<br />
+&=\sum_{k\in \mathbb{Z}}\int_k^{k+1}f(x)e^{-2n\pi i x}\; dx \notag \\<br />
+&=\int_{-\infty}^{\infty} f(x)e^{-2n\pi i x}\; dx =\widehat{f}(n) \notag<br />
+\end{align}と計算できる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=F%28x%29" alt="F(x)"/>をFourier級数展開すると<div class="horizontal-scroll">\begin{align}<br />
+F(x)=\sum_{k\in \mathbb{Z}}f(x+k)=\sum_{n\in \mathbb{Z}}c_ne^{2n\pi i x}=\sum_{n\in \mathbb{Z}}\widehat{f}(n)e^{2n\pi i x} \notag<br />
+\end{align}</div>この式に <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%3D0" alt="x=0"/>を代入すれば主張の式を得る。(QED)</p><p><h3 id="テータ関数のモジュラー関係式">テータ関数のモジュラー関係式</h3>Poissonの和公式の重要な応用である<b>テータ関数のモジュラー関係式</b>を証明します。以下、複素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%3Dx%7B%2B%7Diy" alt="z=x{+}iy"/>に対して複素数の部分集合 <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>を<br />
+\begin{align}<br />
+H=\{ z \in \mathbb{C} | y>0\} \notag<br />
+\end{align}と置きます。<img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>は上半平面と呼ばれます。このとき<br />
+\begin{align}<br />
+\theta (z)=\sum_{n\in \mathbb{Z}}e^{\pi i n^2 z} \quad (z \in H) \notag<br />
+\end{align}と定め、これを<b>テータ関数</b>といいます。絶対値をとれば<br />
+\begin{align}<br />
+{|}\theta (z) {|} \le \sum_{n \in \mathbb{Z}} e^{-\pi n^2y} \notag<br />
+\end{align}となるので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%20%28z%29" alt="\theta (z)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>上で広義一様に絶対収束することがわかり <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>上の正則関数になります。<br />
+さて、テータ関数のモジュラー関係式とは次の公式のことを言います。</p><p><div class="box"><span class="box-title">定理(テータ関数のモジュラー関係式)</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5Cin%20H" alt="z\in H"/>に対して<br />
+\begin{align}<br />
+\theta \Big{(}-\frac{1}{z}\Big{)}=\Big{(}\frac{z}{i}\Big{)}^{1/2}\theta (z) \notag<br />
+\end{align}が成り立つ。</p></div></p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>上の関数のうち上記モジュラー関係式に類する関数等式を満たすものはモジュラー形式と呼ばれます。テータ関数はモジュラー形式の一例となります。その意味で上の関係式はモジュラー関係式と呼ばれます<a href="#f-4c8f1d57" name="fn-4c8f1d57" title="なぜモジュラーと呼ばれるのでしょう？ご存知の方いましたらコメントで教えてください。">*1</a>。</p><p>モジュラー関係式は次のより一般的な補題から即座に導くことができます。この補題自体もDirichletのL関数の関数等式を導く際に用いられます。</p><p><div class="box"><span class="box-title">補題</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%20%7B%3E%7D0%2C%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D" alt="x {&gt;}0, \alpha \in \mathbb{R}"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\in \mathbb{Z}}e^{-(n+\alpha )^2\pi /x}= x^{1/2}\sum_{n\in \mathbb{Z}}e^{-n^2\pi x+2\pi in\alpha} \notag<br />
+\end{align}</div>が成立。</p></div></p><p><u>補題の証明</u> 関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f_%7B%5Calpha%2C%20x%7D%20%28y%29" alt="f_{\alpha, x} (y)"/>を<br />
+\begin{align}<br />
+f_{\alpha, x}(y)=e^{-(y+\alpha )^2\pi /x} \notag<br />
+\end{align}と置く。これにPoissonの和公式を適用すると<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\in \mathbb{Z}}f_{\alpha ,x}(n) =\sum_{n\in \mathbb{Z}}\int_{-\infty}^{\infty}e^{-(y+\alpha )^2\pi /x-2\pi iny} \; dy \notag<br />
+\end{align}</div>積分変数を <img src="https://chart.apis.google.com/chart?cht=tx&chl=y%2B%5Calpha%20%3Dxu" alt="y+\alpha =xu"/>と変換すると<br />
+\begin{align}<br />
+=x\sum_{n\in \mathbb{Z}}e^{2\pi i n \alpha } \int_{-\infty}^{\infty} e^{-\pi x u^2-2 \pi i n x u}\; du \notag<br />
+\end{align}となる。 被積分関数の指数部分は平方完成により<div class="horizontal-scroll">\begin{align}<br />
+{-}\pi x u^2-2 \pi i n x u =-\pi x (u+in)^2 -n^2\pi x \notag<br />
+\end{align}</div>となるから<div class="horizontal-scroll">\begin{align}<br />
+=x\sum_{n=-\infty}^{\infty} e^{-n^2\pi x+2\pi i n \alpha}\int_{-\infty}^{\infty}e^{-\pi x(u+in)^2}\; du \label{ast}<br />
+\end{align}</div>となる。\eqref{ast}の最後の積分を複素積分と積分値を求める。<br />
+まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%20%5Cge%200" alt="n \ge 0"/>のとき、下の図1のように曲線 <img src="https://chart.apis.google.com/chart?cht=tx&chl=C_N" alt="C_N"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=-N%2Bin" alt="-N+in"/> からスタートし <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%2Bin" alt="N+in"/>まで進む直線とすると\eqref{ast}の積分は<br />
+\begin{align}<br />
+=\lim_{N\to \infty} \int_{C_N}e^{-\pi x z^2}\; dz \notag<br />
+\end{align}とかける。さらに被積分関数は正則関数であるから積分路を <img src="https://chart.apis.google.com/chart?cht=tx&chl=C%27_N" alt="C&#39;_N"/>に変形できて<br />
+\begin{align}<br />
+=\lim_{N\to \infty}\int_{C'_N}e^{-\pi x z^2}\; dz \label{ken}<br />
+\end{align}となる。</p><p><figure class="figure-image figure-image-fotolife" title="図1"><span itemscope itemtype="http://schema.org/Photograph"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/M/MathNote/20200424/20200424142828.png" alt="f:id:MathNote:20200424142828p:plain" title="" class="hatena-fotolife" itemprop="image"></span><figcaption>図1</figcaption></figure></p><p>ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=C%27_N" alt="C&#39;_N"/>上の積分のうち最後の <img src="https://chart.apis.google.com/chart?cht=tx&chl=N" alt="N"/>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%2Bin" alt="N+in"/>までの虚軸に沿った積分路の部分の絶対値を計算すると、任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%20%5Cge%200" alt="n \ge 0"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\int_0^n e^{-\pi x (N+it)^2}i\; dt &=ie^{-\pi  x N^2} \int_0^n e^{-2\pi i N xt +t^2}\; dt \notag \\<br />
+&\ll e^{-\pi x N^2} \to 0 \quad (N\to \infty) \notag<br />
+\end{align}</div>が成立。同様に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20-N%2Bin" alt=" -N+in"/>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=-N" alt="-N"/>までの積分も0に収束する。したがって\eqref{ken}は<div class="horizontal-scroll">\begin{align}<br />
+=\lim_{N\to \infty} \int_{-N}^Ne^{-\pi x t^2}\; dt=\int_{-\infty}^{\infty}e^{-\pi x t^2}\; dt \notag<br />
+\end{align}</div>変数を <img src="https://chart.apis.google.com/chart?cht=tx&chl=t%3Du%2F%5Csqrt%7B%5Cpi%20x%7D" alt="t=u/\sqrt{\pi x}"/>と変換すれば<br />
+\begin{align}<br />
+=\frac{1}{\sqrt{\pi x}}\int_{-\infty}^{\infty}e^{-u^2} \;du=\frac{1}{\sqrt{x}} \notag<br />
+\end{align}となる。ただし最後はガウス積分による。同様に <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%7B%3C%7D%200" alt="n{&lt;} 0"/>のとき\eqref{ast}の積分は <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5E%7B-1%2F2%7D" alt="x^{-1/2}"/>となる。以上の計算を\eqref{ast}に代入すれば<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\in \mathbb{Z}}f_{\alpha ,x}(n)=x^{1/2}\sum_{n=-\infty}^{\infty}e^{-n^2\pi x+2\pi in\alpha} \notag<br />
+\end{align}</div>となり補題の主張が得られる。(QED)</p><p>補題の公式と複素関数論における一致の定理よりテータ関数のモジュラー関係式が示されます。</p><p><u>モジュラー関係式の証明</u> 補題の式で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%3D0" alt="\alpha =0"/>とすれば<br />
+\begin{align}<br />
+\sum_{n\in \mathbb{Z}}e^{-n^2 \pi /x}=x^{1/2}\sum_{n\in \mathbb{Z}}e^{-n^2\pi x} \notag<br />
+\end{align}となる。これを少し書き換えると<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\in \mathbb{Z}}e^{\pi i n^2/(-ix)}=\Big{(}\frac{ix}{i}\Big{)}^{1/2}\sum_{n\in \mathbb{Z}} e^{\pi i n^2 (ix)} \notag<br />
+\end{align}</div>となりテータ関数の定義よりこれは<br />
+\begin{align}<br />
+\theta \Big{(}-\frac{1}{ix}\Big{)} =\Big{(}\frac{ix}{i}\Big{)}^{1/2} \theta (ix) \notag<br />
+\end{align}となる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%3Dix%20%5C%3B%20%28x%3E0%29" alt="z=ix \; (x&gt;0)"/>のときは主張のモジュラー関係式が成り立つ。主張のモジュラー関係式の両辺は明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>上の正則関数であるから複素関数論における一致の定理よりモジュラー関係式は <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>上で成り立つことがわかる。(QED)</p><p><h3 id="おわりに">おわりに</h3>Poissonの和公式とその応用を考えました。ここで出てきた補題はリーマンゼータ関数やL関数の関数等式を導くのにとても便利です。さらにテータ関数はモジュラー関係式によってモジュラー形式、あるいは保型形式という数論における重要な分野へとつながる重要な関数です。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-4c8f1d57" name="f-4c8f1d57" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">なぜモジュラーと呼ばれるのでしょう？ご存知の方いましたらコメントで教えてください。</span></p>
+</div>
+  </article>
+</body>
+</html>

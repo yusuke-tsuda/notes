@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirichlet指標について</title>
+  <meta name="date" content="06/27/2020 13:01:42">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="dirichlet_character_1">
+  <meta name="category" content="整数論">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Dirichlet指標について</h1>
+      <div class="meta">Date: 06/27/2020 13:01:42 | Status: Publish | Category: 整数論, 解析的整数論</div>
+    </header>
+<p>Dirichlet指標についてのまとめノートです。結構詳しく書けてると思うのでDirichlet指標について勉強していたら参考にしてみてください。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#Dirichlet-指標の定義">Dirichlet 指標の定義</a></li>
+    <li><a href="#基本的な性質">基本的な性質</a></li>
+    <li><a href="#準周期性と導手">準周期性と導手</a></li>
+    <li><a href="#原始指標の特徴付け">原始指標の特徴付け</a></li>
+    <li><a href="#Dirichlet指標の積分解と導手">Dirichlet指標の積分解と導手</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1) Multiplicative Number Theory (Graduate Texts in Mathematics 74)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"Multiplicative Number Theory (Graduate Texts in Mathematics 74) (Graduate Texts in Mathematics (74))","b":"Springer","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41XIjlZthFL.jpg","\/41nfAyiP78L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387950974","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"cXmtk","s":"l"});</script><div id="msmaflink-cXmtk">リンク</div></p><p><b>(2) 素数とゼータ関数 (共立講座 数学の輝き)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"素数とゼータ関数 (共立講座 数学の輝き)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/41ToMTaP7BL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4320112008","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"PZ1AR","s":"l"});</script><div id="msmaflink-PZ1AR">リンク</div></p><p>一般の有限アーベル群上の指標については次の記事を参照<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fcharacter_of_finite_abel_group" title="有限アーベル群の指標について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/character_of_finite_abel_group">mathnote.info</a></cite></p><p><h3 id="Dirichlet-指標の定義">Dirichlet 指標の定義</h3></p><p>Dirichlet指標とは乗法群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Cmathbb%7BZ%7D%2Fq%5Cmathbb%7BZ%7D%29%5E%7B%5Ctimes%7D" alt="(\mathbb{Z}/q\mathbb{Z})^{\times}"/>の指標を数論的関数として考えたものです。具体的には次のように定義されます。</p><p><div class="box"><span class="box-title">Def1(Dirichlet指標)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>を整数とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%3A%5Cmathbb%7BZ%7D%5Cto%20%5Cmathbb%7BC%7D" alt="\chi:\mathbb{Z}\to \mathbb{C}"/>が次の三つの条件を満たすとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20" alt="\chi "/>は<b> mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDiriclet指標</b>という。<br />
+(1) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28n%29" alt="\chi (n)"/>は完全乗法的な関数である<br />
+(2) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28n%2Cq%29%20%3D1%20%5CLeftrightarrow%20%5Cchi%20%28n%29%20%5Cneq%200" alt=" (n,q) =1 \Leftrightarrow \chi (n) \neq 0"/><br />
+(3) <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cequiv%20m%20%5Cpmod%7Bq%7D" alt="n\equiv m \pmod{q}"/>ならば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28n%29%3D%5Cchi%20%28m%29" alt="\chi (n)=\chi (m)"/> </p></div></p><p>一つ例として、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_0%20%28n%29" alt="\chi_0 (n)"/>を<br />
+\begin{align*}<br />
+\chi_0 (n) :=<br />
+\begin{cases}<br />
+1 \quad ( (n,q)=1)\\<br />
+0 \quad ( (n,q)\;{>}\;1)<br />
+\end{cases}<br />
+\end{align*}とするとこれはmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標になっています。この指標をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の<b>自明指標</b>と呼びます。自明指標でないものを非自明指標と呼びます。</p><p>mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の指標を考えることは乗法群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Cmathbb%7BZ%7D%2Fq%5Cmathbb%7BZ%7D%29%5E%7B%5Ctimes%7D" alt="(\mathbb{Z}/q\mathbb{Z})^{\times}"/>の指標を考えることと同値です。実際、mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28n%29" alt="\chi (n)"/>を与えたとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Chat%7B%5Cchi%7D" alt="\hat{\chi}"/>を<br />
+\begin{align*}<br />
+\hat{\chi}(n+q\mathbb{Z}):=\chi (n)<br />
+\end{align*}と置けば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Chat%7B%5Cchi%7D" alt="\hat{\chi}"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Cmathbb%7BZ%7D%2Fq%5Cmathbb%7BZ%7D%29%5E%7B%5Ctimes%7D" alt="(\mathbb{Z}/q\mathbb{Z})^{\times}"/>の指標になります。また逆に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Chat%7B%5Cchi%7D" alt="\hat{\chi}"/>が与えられたとき<br />
+\begin{align*}<br />
+\chi (n)=<br />
+\begin{cases}<br />
+\hat{\chi}(n+q\mathbb{Z}) \quad &( (n,q)=1)\\<br />
+0 \quad &( (n,q)\; {>} \;1)<br />
+\end{cases}<br />
+\end{align*}と定義すれば mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標になります。したがって一般に群の指標に対して言えることはDirichlet指標にも言えることがわかります。</p><p><h3 id="基本的な性質">基本的な性質</h3>ここで紹介する内容はすべて<a href="https://mathnote.info/entry/character_of_finite_abel_group">&#x6709;&#x9650;&#x30A2;&#x30FC;&#x30D9;&#x30EB;&#x7FA4;&#x306E;&#x6307;&#x6A19;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>にて証明してあります。そのため、簡単なものを除いて証明は省くことにします。</p><p><div class="box"><span class="box-title">Prop2</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cchi%20%28n%29" alt=" \chi (n)"/>がmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDhirichlet指標なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Cchi%20%28n%29%7C%3D1%5C%3B%20%28%5Cforall%20%28n%2Cq%29%3D1%29%20%29" alt="|\chi (n)|=1\; (\forall (n,q)=1) )"/>が成り立つ。</p></div></p><p><u>証明</u>　合同式論における<a href="https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%A4%E3%83%A9%E3%83%BC%E3%81%AE%E5%AE%9A%E7%90%86_(%E6%95%B0%E8%AB%96)">&#x30AA;&#x30A4;&#x30E9;&#x30FC;&#x306E;&#x5B9A;&#x7406; (&#x6570;&#x8AD6;) - Wikipedia</a>より<br />
+\begin{align}<br />
+n^{\varphi (q)} \equiv 1 \pmod{q} \notag<br />
+\end{align}が成り立つ。したがってDirichlet指標の条件より<br />
+\begin{align}<br />
+\chi (n)^{\varphi (q)} =\chi (n^{\varphi (q)})=\chi (1)=1 \notag<br />
+\end{align}が成り立つ。したがって主張が成立する。(QED)</p><p><div class="box"><span class="box-title">Prop3</span><p>mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標全体は関数の積で自明指標を単位元とする群をなす。さらに群として <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Cmathbb%7BZ%7D%2Fq%5Cmathbb%7BZ%7D%29%5E%7B%5Ctimes%7D" alt="(\mathbb{Z}/q\mathbb{Z})^{\times}"/>と同型である。 </p></div></p><p><u>証明</u> <a href="https://mathnote.info/entry/character_of_finite_abel_group">&#x6709;&#x9650;&#x30A2;&#x30FC;&#x30D9;&#x30EB;&#x7FA4;&#x306E;&#x6307;&#x6A19;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>を参照</p><p><div class="box"><span class="box-title">Prop4</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とする。このとき<br />
+\begin{align*}<br />
+\sum_{n=1}^{q-1}\chi (n) =<br />
+\begin{cases}<br />
+\varphi (q) \quad &(\chi =\chi_0 ) \\<br />
+0 \quad &(\chi \neq \chi_0)<br />
+\end{cases}<br />
+\end{align*}が成り立つ。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%3D%5Cchi_0" alt="\chi =\chi_0"/>のときは明らか。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%5Cneq%20%5Cchi_0" alt="\chi \neq \chi_0"/>とすると <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cq%29%3D1" alt="(a,q)=1"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28a%29%5Cneq%201" alt="\chi (a)\neq 1"/>となる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>が取れる。このとき<br />
+\begin{align*}<br />
+\chi (a) \sum_{n=1}^{q-1}\chi (n) =\sum_{n=1}^{q-1}\chi (n)<br />
+\end{align*}であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28a%29%20%5Cneq%201" alt="\chi (a) \neq 1"/>より主張が従う。(QED)</p><p><div class="box"><span class="box-title">Prop5</span><p>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して<br />
+\begin{align*}<br />
+\sum_{\chi} \chi (n) =<br />
+\begin{cases}<br />
+\varphi (q) \quad &(n\equiv 1 \pmod{q} ) \\<br />
+0 \quad &(n \not \equiv 1 \pmod{q})<br />
+\end{cases}<br />
+\end{align*}が成り立つ。ここで和はmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標全体を走る。</p></div></p><p><u>証明</u> <a href="https://mathnote.info/entry/character_of_finite_abel_group">&#x6709;&#x9650;&#x30A2;&#x30FC;&#x30D9;&#x30EB;&#x7FA4;&#x306E;&#x6307;&#x6A19;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>を参照</p><p><h3 id="準周期性と導手">準周期性と導手</h3>Dirichlet指標が一般の指標と理論的に異なる点として原始指標の存在が挙げられます。ここではDirichlet指標の準周期、導手、原始指標などを定義しその性質を証明します。</p><p><div class="box"><span class="box-title">Def6(準周期,導手)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>を自然数とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%7Cq" alt="q_1|q"/>かつ条件<br />
+\begin{equation}<br />
+(nm,q)=1,n\equiv m \; (\mathrm{mod}\; q_1) \Rightarrow \chi(n)=\chi(m) \label{con1}<br />
+\end{equation}が成立するとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の<b>準周期(Quasi period, Induced residue class)</b>であるという。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期のうち最小のものを<b>導手(Conductor)</b>という。</p></div></p><p>全てのmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>は自明に準周期となります。Dirichlet指標はより小さい準周期を持つことがありますが、後でいくらでも例が挙げられるのでここでは例示は控えることとします。</p><p><div class="box"><span class="box-title">Prop7</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の約数とする。このとき次の二つは同値である。</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期である。</li>
+<li>条件</li>
+</ol><p>\begin{equation}<br />
+(n,q)=1,n\equiv 1 \; (\mathrm{mod} \; q_1)\Rightarrow \chi(n)=1 \label{con2}<br />
+\end{equation}が成立する。</p></div></p><p><u>証明</u><br />
+( <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5CRightarrow%202" alt="1 \Rightarrow 2"/>) 条件 \eqref{con1}を <img src="https://chart.apis.google.com/chart?cht=tx&chl=m%3D1" alt="m=1"/>として適用すればよい。</p><p>( <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5CRightarrow%201" alt="2\Rightarrow 1"/>) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28nm%2Cq%29%3D1%2Cn%5Cequiv%20m%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20q_1%29" alt="(nm,q)=1,n\equiv m \; (\mathrm{mod}\; q_1)"/>と仮定する。このとき<img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%7Cq" alt="q_1|q"/>であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28nm%2Cq_1%29%3D1" alt="(nm,q_1)=1"/>がわかる。したがってある整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m%27" alt="m&#39;"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=nm%27%5Cequiv%20mm%27%20%5Cequiv%201%20%5C%3B%28%5Cmathrm%7Bmod%7D%20%5C%3B%20q_1%29" alt="nm&#39;\equiv mm&#39; \equiv 1 \;(\mathrm{mod} \; q_1)"/>となるものが取れる。Dirichlet指標の定義と条件 \eqref{con2}より<br />
+\begin{equation*}<br />
+\chi(n)=\chi(n)\chi(mm')=\chi(nm')\chi(m)=\chi(m)<br />
+\end{equation*}が得られる。したがって\eqref{con1}が成立するので <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期である。(QED)</p><p>次に二つの準周期に対して、その最大公約数も準周期になることを示します。</p><p><div class="box"><span class="box-title">Lem8</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Cq%2Cq_1%2Cq_2" alt="n,q,q_1,q_2"/>を整数とし,<img src="https://chart.apis.google.com/chart?cht=tx&chl=d%3D%28q_1%2Cq_2%29" alt="d=(q_1,q_2)"/>とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D1%2Cn%5Cequiv%201%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20d%29" alt="(n,q)=1,n\equiv 1 \; (\mathrm{mod}\; d)"/>ならある整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=u%2Cv" alt="u,v"/>が存在して<br />
+\begin{equation*}<br />
+n=1+uq_1+vq_2, \; (1+uq_1,q)=1<br />
+\end{equation*}が成り立つ。</p></div></p><p><u>証明</u>　<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3Dr_1r_2" alt="q=r_1r_2"/>と整数の積に分解する。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=r_1%2Cr_2" alt="r_1,r_2"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>を素数として<br />
+\begin{equation*}<br />
+p|q \mathrm{かつ}p|q_2 \Leftrightarrow p|r_1, \; (q_2, r_2)=1<br />
+\end{equation*}を満たすようにとれる。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28r_2q_1%2Cq_2%29%3Dd" alt="(r_2q_1,q_2)=d"/>であるからEuclidの互除法よりある <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%2Cy%5Cin%20%5Cmathbb%7BZ%7D" alt="x,y\in \mathbb{Z}"/>が存在して<br />
+\begin{equation*}<br />
+n=1+xr_2q_1+yq_2<br />
+\end{equation*}と表すことができる。明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2Bxr_2q_1" alt="1+xr_2q_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=r_2" alt="r_2"/>と互いに素である。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D1" alt="(n,q)=1"/>であることから <img src="https://chart.apis.google.com/chart?cht=tx&chl=n-yq_2" alt="n-yq_2"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_2" alt="q_2"/>と互いに素であり、従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2Bxr_2q_1" alt="1+xr_2q_1"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_2" alt="q_2"/>も互いに素である。もし素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>が<img src="https://chart.apis.google.com/chart?cht=tx&chl=%281%2Bxr_2q_1%2Cr_1%29" alt="(1+xr_2q_1,r_1)"/>を割り切るなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=r_1" alt="r_1"/>の取り方から <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_2" alt="q_2"/>を割り切るため <img src="https://chart.apis.google.com/chart?cht=tx&chl=%281%2Bxr_2q_1%2Cq_2%29%3D1" alt="(1+xr_2q_1,q_2)=1"/>に矛盾する。よって <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2Bxr_2q_1" alt="1+xr_2q_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=r_1%2Cr_2" alt="r_1,r_2"/>と互いに素、つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2Bxr_2q_1" alt="1+xr_2q_1"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>が互いに素であることがわかる。以上より <img src="https://chart.apis.google.com/chart?cht=tx&chl=u%3Dxr_2%2Cv%3Dy" alt="u=xr_2,v=y"/>とすればLem8の主張を満たす。(QED)</p><p><div class="box"><span class="box-title">Prop9</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の指標とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%2Cq_2" alt="q_1,q_2"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%3D%28q_1%2Cq_2%29" alt="d=(q_1,q_2)"/>も準周期である。</p></div></p><p><u>証明</u>　Prop7より条件\eqref{con2}が成立することを確かめればよい。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D1" alt="(n,q)=1"/>,<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cequiv%201%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20d%29" alt="n\equiv 1\; (\mathrm{mod}\; d)"/>とするとLem8より<br />
+\begin{equation*}<br />
+n=1+uq_1+vq_2,\; (1+uq_1,q)=1<br />
+\end{equation*}となる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=u.v" alt="u.v"/>が取れる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%2Cq_2" alt="q_1,q_2"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期であることより<br />
+\begin{align*}<br />
+\chi(n)=\chi(n-vq_2)=\chi(1+uq_1)=1<br />
+\end{align*}となる。従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期となる。(QED)</p><p><div class="box"><span class="box-title">Cor10</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とし、その導手を <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>とする。もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>で割り切れる。</p></div></p><p><u>証明</u>　Prop9より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%5E%7B%5Cast%7D%2Cq_1%29" alt="(q^{\ast},q_1)"/>も <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期である。<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>は最小の準周期なので<br />
+\begin{align*}<br />
+q^{\ast} \le (q^{\ast},q_1) \le q^{\ast}<br />
+\end{align*}すなわち <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%5E%7B%5Cast%7D%2Cq_1%29%3Dq%5E%7B%5Cast%7D" alt="(q^{\ast},q_1)=q^{\ast}"/>が従う。よって <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D%7Cq_1" alt="q^{\ast}|q_1"/>がわかる。(QED)</p><p>原始指標を定義します。</p><p><div class="box"><span class="box-title">Def11(原始指標)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の導手が <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を原始指標と呼ぶ。</p></div></p><p>Dirichlet指標に関連する数論の重要な結果のほとんどが原始指標に対してのみ綺麗な形を撮ります。例えば<a href="https://mathnote.info/entry/the_funcitonal_equation_for_L-function">Dirichlet&#x306E;L&#x95A2;&#x6570;&#x306E;&#x95A2;&#x6570;&#x7B49;&#x5F0F;</a>は原始指標に対してのみ成立します。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="原始指標の特徴付け">原始指標の特徴付け</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>を mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%7Cq" alt="q_1|q"/>であるとします。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%3A%20%5Cmathbb%7BZ%7D%5Cto%20%5Cmathbb%7BC%7D%5Csetminus%20%5C%7B%200%5C%7D" alt="\chi : \mathbb{Z}\to \mathbb{C}\setminus \{ 0\}"/>を<br />
+\begin{align}<br />
+\chi (n)=<br />
+\begin{cases}<br />
+\chi_1(n) \quad &( (n,q)=1) \\<br />
+0 \quad &( (n,q)>1)<br />
+\end{cases} \label{Dirichlet ch1}<br />
+\end{align}と定義すると、これはmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標になることが確かめられます。\eqref{Dirichlet ch1}のように定義されるDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を、<b><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>から生成されるDirichlet指標</b>と呼びます。先で保留にしていた準周期性の具体的な例についてですが、\eqref{Dirichlet ch1}のように定義したDirichlet指標は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>を準周期に持つことが容易に示せます。したがって具体的な準周期を持つDirichlet指標を構成することが可能です。</p><p>ここでは原始指標を\eqref{Dirichlet ch1}を用いて特徴づけ、最後に全てのDirichlet指標がただ一つの原始指標から生成されることを示します。</p><p><div class="box"><span class="box-title">Lem12</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%2Cq" alt="q_1,q"/>を自然数とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3D1" alt="(n,q_1)=1"/>とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%20%5Cequiv%20m%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20q_1%29" alt="n \equiv m \; (\mathrm{mod}\; q_1)"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28m%2Cq%29%3D1" alt="(m,q)=1"/>となる <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>が存在する。</p></div></p><p><u>証明</u> 自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=t" alt="t"/>を<br />
+\begin{align*}<br />
+t := \prod_{\substack{p|q \\ p \nmid n,q_1}}p<br />
+\end{align*}とする。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は素数であり空積は1であるとする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=m%3Dn%2Btq_1" alt="m=n+tq_1"/>と置けば明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%20%5Cequiv%20m%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20q_1%29" alt="n \equiv m \; (\mathrm{mod}\; q_1)"/>が成立。以下、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28m%2Cq%29%3D1" alt=" (m,q)=1"/>を示す。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>がどちらも素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>で割り切れたとする。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cn" alt="p|n"/>のとき) このとき<img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>の定義より <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Ctq_1" alt="p|tq_1"/>となるが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cq" alt="p|q"/>であることと <img src="https://chart.apis.google.com/chart?cht=tx&chl=t" alt="t"/>の定義より <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=t" alt="t"/>を割り切らない。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cq_1" alt="p|q_1"/>となる。しかしこれは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n.q_1%29%3D1" alt="(n.q_1)=1"/>に矛盾する。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20p%5Cnmid%20n" alt=" p\nmid n"/>のとき)  このとき、もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cq_1" alt="p|q_1"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>の定義より <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cn" alt="p|n"/>となり矛盾する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20q_1" alt="p\nmid q_1"/>である。すると <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cq" alt="p|q"/>であることと <img src="https://chart.apis.google.com/chart?cht=tx&chl=t" alt="t"/>の定義より <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Ct" alt="p|t"/>となりやはり <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%20%5Cnmid%20n" alt="p \nmid n"/>に矛盾。</p><p>したがって<img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>をどちらも割り切るような素数は存在しない。すなわち <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28m%2Cq%29%3D1" alt="(m,q)=1"/>が成立する。(QED)</p><p><div class="box"><span class="box-title">Prop13</span><p>法が同じであるような相異なるDirichlet指標は同じ指標を生成しない。すなわち <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%5Cchi_2" alt="\chi_1,\chi_2"/>がmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標で、ある <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>の倍数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に対して<br />
+\begin{equation*}<br />
+\chi_1(n) =\chi_2(n)\quad (\forall (n,q)=1)<br />
+\end{equation*}を満たすなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%3D%5Cchi_2" alt="\chi_1=\chi_2"/>である。</p></div></p><p><u>証明</u>　<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3E1" alt="(n,q_1)&gt;1"/>のときは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%28n%29%3D%5Cchi_2%28n%29%3D0" alt="\chi_1(n)=\chi_2(n)=0"/>である。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3D1" alt="(n,q_1)=1"/>のときLem12より<br />
+\begin{equation*}<br />
+(m,q)=1,\; n\equiv m \; (\mathrm{mod}\; q_1)<br />
+\end{equation*}となる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>が存在する。したがって仮定より<br />
+\begin{equation*}<br />
+\chi_1(n)=\chi_1(m)=\chi_2(m)=\chi_2(n)<br />
+\end{equation*}が成立。従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%3D%5Cchi_2" alt="\chi_1=\chi_2"/>である。(QED)</p><p>準周期とは次のように関係します。</p><p><div class="box"><span class="box-title">Prop14</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirihclet指標とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%7Cq" alt="q_1|q"/>とする。このとき次の二つの条件は同値。</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>はmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標から生成される。</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>は準周期 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>をもつ。</li>
+</ol><p></p></div></p><p><u>証明</u> まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20" alt="\chi "/>がmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>から生成されるとする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D%28m%2Cq%29%3D1" alt="(n,q)=(m,q)=1"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cequiv%20m%20%5C%3B%20%28q_1%29" alt="n\equiv m \; (q_1)"/>ならば<br />
+\begin{align*}<br />
+\chi (n) = \chi_1(n)= \chi_1(m)=\chi (m)<br />
+\end{align*}となるから\eqref{con1}が成立。<br />
+逆に\eqref{con1}が成り立っているとする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>を</p>
+
+<ul>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3E1" alt="(n,q_1)&gt;1"/>のときは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%20%28n%29%3A%3D0" alt="\chi_1 (n):=0"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D1" alt="(n,q)=1"/>のときは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%28n%29%3A%3D%5Cchi%20%28n%29" alt="\chi_1(n):=\chi (n)"/> </li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3D1" alt="(n,q_1)=1"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%20%7B%3E%7D1" alt="(n,q) {&gt;}1"/>のときは補題9で存在が保証される <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>をとって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%20%28n%29%3A%3D%5Cchi%20%28m%29" alt="\chi_1 (n):=\chi (m)"/></li>
+</ul><p>と定めると、仮定より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>の取り方によらずwell-definedに定まる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>はmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標となる。明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を生成するDirichlet指標になっている。(QED)</p><p><div class="box"><span class="box-title">Thm15</span><p>全てのDirichlet指標は導手を法とするただ一つの原始指標から生成される。特にDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が原始指標であることは、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が相異なるDirihclet指標からは生成されないことと同値である。</p></div></p><p><u>証明</u><br />
+(原始指標から生成されること) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とし、その導手を <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>とする。このときProp14よりmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%5E%7B%5Cast%7D" alt="\chi^{\ast}"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を生成するものが存在する。もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%5E%7B%5Cast%7D" alt="\chi^{\ast}"/>がより <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%20%7B%3C%7Dq%5E%7B%5Cast%7D" alt="q_1 {&lt;}q^{\ast}"/>なる準周期をもつなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>も <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>を準周期に持つことになり矛盾する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%5E%7B%5Cast%7D" alt="\chi^{\ast}"/>は原始指標でなければならない。</p><p>(一意性) まずmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>がmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>の原始指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>から生成されているとき、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の導手は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>であることを示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の導手とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を生成するmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>のDirichlet指標を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%5E%7B%5Cast%7D" alt="\chi^{\ast}"/>とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>がmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標から生成されていることからProp14より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>を準周期に持つ。よってCor10より <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D%7Cq_1" alt="q^{\ast}|q_1"/>がわかる。今仮定より<br />
+\begin{equation*}<br />
+\chi_1(n)=\chi^{\ast}(n) \quad (\forall (n,q)=1)<br />
+\end{equation*}が成り立っているが、この等式を全ての <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3D1" alt="(n,q_1)=1"/>に対して示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3D1" alt="(n,q_1)=1"/>とするとLem12から<br />
+\begin{equation*}<br />
+(m,q)=1,\; n\equiv m \; (\mathrm{mod}\; q_1)<br />
+\end{equation*}を満たす整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>が存在する。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D%7Cq_1" alt="q^{\ast}|q_1"/>であることから<br />
+\begin{equation*}<br />
+(n,q^{\ast})=1, \; n\equiv m \; (\mathrm{mod} \; q^{\ast})<br />
+\end{equation*}が言える。したがって<br />
+\begin{equation*}<br />
+\chi_1(n)=\chi_1(m)=\chi^{\ast}(m)=\chi^{\ast}(n)<br />
+\end{equation*}が示される。これは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%5E%7B%5Cast%7D" alt="\chi^{\ast}"/>から生成されることを示しているが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>の導手は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%3Dq%5E%7B%5Cast%7D" alt="q_1=q^{\ast}"/>でなければならない。従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の導手が <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>であることが示された。これとProp13を合わせれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を生成する原始指標が一意に決定されることがわかる。(QED)</p><p><h3 id="Dirichlet指標の積分解と導手">Dirichlet指標の積分解と導手</h3>有限アーベル群の指標に関する記事の中で次の性質を示しました。</p><p><div class="box"><span class="box-title">Prop16(Dirichlet指標の積分解)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3Dp_1%5E%7Ba_1%7D%5Ccdots%20p_t%5E%7Ba_t%7D%5C%3B%20%28p_i%3A%5Cmathrm%7B%E7%B4%A0%E6%95%B0%7D%2Ca_i%20%5Cin%20%5Cmathbb%7BN%7D%29" alt="q=p_1^{a_1}\cdots p_t^{a_t}\; (p_i:\mathrm{&#x7D20;&#x6570;},a_i \in \mathbb{N})"/>と素因数分解されるとする。このとき任意のmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対してmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_i%5E%7Ba_i%7D" alt="p_i^{a_i}"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_i%20%5C%3B%20%28i%3D1%2C%5Cdots%20%2Ct%29" alt="\chi_i \; (i=1,\dots ,t)"/>が一意に存在して<br />
+\begin{equation*}<br />
+\chi(n)=\chi_1(n)\cdots \chi_t(n) \quad (\forall n\in \mathbb{Z})<br />
+\end{equation*}が成立する。 </p></div></p><p>証明は<a href="https://mathnote.info/entry/character_of_finite_abel_group">&#x6709;&#x9650;&#x30A2;&#x30FC;&#x30D9;&#x30EB;&#x7FA4;&#x306E;&#x6307;&#x6A19;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>を参照してください。ここではこの積分解と導手の関係を紹介します。</p><p><div class="box"><span class="box-title">Thm17</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1.q_2" alt="q_1.q_2"/>を互いに素な整数、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%5Cchi_2" alt="\chi_1,\chi_2"/>をそれぞれmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%2Cq_2" alt="q_1,q_2"/>のDirichlet指標、<img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%5E%7B%5Cast%7D%2Cq_2%5E%7B%5Cast%7D" alt="q_1^{\ast},q_2^{\ast}"/>をそれぞれ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%5Cchi_2" alt="\chi_1,\chi_2"/>の導手とする。このときmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3Dq_1q_2" alt="q=q_1q_2"/>の Dirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を<br />
+\begin{equation*}<br />
+\chi(n):=\chi_1(n)\chi_2(n)<br />
+\end{equation*}と定めると <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の導手は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%5E%7B%5Cast%7Dq_2%5E%7B%5Cast%7D" alt="q_1^{\ast}q_2^{\ast}"/>で与えられる。</p></div></p><p><u>証明</u>　まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%5E%7B%5Cast%7Dq_2%5E%7B%5Cast%7D" alt="q_1^{\ast}q_2^{\ast}"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期であることを示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D1%2Cn%5Cequiv%201%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20q_1%5E%7B%5Cast%7D%20q_2%5E%7B%5Cast%7D%29" alt="(n,q)=1,n\equiv 1\; (\mathrm{mod}\; q_1^{\ast} q_2^{\ast})"/>とすると <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3D1%2C%20n%5Cequiv%201%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20q_i%5E%7B%5Cast%7D%29" alt="(n,q_1)=1, n\equiv 1\; (\mathrm{mod}\; q_i^{\ast})"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=i%3D1%2C2" alt="i=1,2"/>で成立。よって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%5Cchi_2" alt="\chi_1,\chi_2"/>それぞれの準周期性より<br />
+\begin{equation*}<br />
+\chi(n)=\chi_1(n)\chi_2(n)=1<br />
+\end{equation*}が成り立つ。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%5E%7B%5Cast%7Dq_2%5E%7B%5Cast%7D" alt="q_1^{\ast}q_2^{\ast}"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の準周期である。<br />
+次に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の導手を <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>と置くと、 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_i%3D%28q%5E%7B%5Cast%7D%2Cq_i%29" alt="d_i=(q^{\ast},q_i)"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_i" alt="\chi_i"/>の準周期であることを示す。特に <img src="https://chart.apis.google.com/chart?cht=tx&chl=i%3D1" alt="i=1"/>のときに示せば <img src="https://chart.apis.google.com/chart?cht=tx&chl=i%3D2" alt="i=2"/>でも同様に示せる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq_1%29%3D1%2Cn%5Cequiv%201%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20d_1%29" alt="(n,q_1)=1,n\equiv 1\; (\mathrm{mod}\; d_1)"/>とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q_1%2Cq_2%29%3D1" alt="(q_1,q_2)=1"/>であるから中国剰余定理により<br />
+\begin{equation*}<br />
+m\equiv n \; (\mathrm{mod}\; q_1), \; m\equiv 1 \; (\mathrm{mod}\; q_2)<br />
+\end{equation*}を満たす整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>が取れる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>の取り方より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28m%2Cq_1%29%3D%28m%2Cq_2%29%3D1" alt="(m,q_1)=(m,q_2)=1"/>が成立。従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28m%2Cq%29%3D1" alt="(m,q)=1"/>がわかる。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_2%7Cq_2" alt="d_2|q_2"/>であることより <img src="https://chart.apis.google.com/chart?cht=tx&chl=m%5Cequiv%201%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%20%5C%3B%20d_2%29" alt="m\equiv 1 \; (\mathrm{mod} \; d_2)"/>であり、従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=m%20%5Cequiv%201%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%20%5Bd_1%2Cd_2%20%5D%29" alt="m \equiv 1 \; (\mathrm{mod} [d_1,d_2 ])"/>が得られる。仮定より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28d_1%2C%20d_2%29%3D1" alt="(d_1, d_2)=1"/>であり、さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1d_2%3Dq%5E%7B%5Cast%7D" alt="d_1d_2=q^{\ast}"/>であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5B%20d_1%2Cd_2%20%5D%20%3Dq%5E%7B%5Cast%7D" alt="[ d_1,d_2 ] =q^{\ast}"/>が得られる。すなわち <img src="https://chart.apis.google.com/chart?cht=tx&chl=m%5Cequiv%20%201%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20q%5E%7B%5Cast%7D%29" alt="m\equiv  1 \; (\mathrm{mod}\; q^{\ast})"/>が得られる。したがって<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が準周期 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D" alt="q^{\ast}"/>を持つことより<br />
+\begin{equation*}<br />
+1=\chi(m)=\chi_1(m)\chi_2(m)=\chi_1(n)\chi_2(1)=\chi_1(n)<br />
+\end{equation*}が成立。以上より <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1" alt="d_1"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>の準周期であることが示された。<br />
+もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D%3Dd_1d_2%20%7B%3C%7Dq_1%5E%7B%5Cast%7Dq_2%5E%7B%5Cast%7D" alt="q^{\ast}=d_1d_2 {&lt;}q_1^{\ast}q_2^{\ast}"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1%2Cd_2" alt="d_1,d_2"/>の少なくとも一方は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%5E%7B%5Cast%7D%2Cq_2%5E%7B%5Cast%7D" alt="q_1^{\ast},q_2^{\ast}"/>より小さくなる。しかしこれは導手の最小性に矛盾する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%5E%7B%5Cast%7Dq_2%5E%7B%5Cast%7D%5Cle%20q%5E%7B%5Cast%7D" alt="q_1^{\ast}q_2^{\ast}\le q^{\ast}"/>となり、再び導手の最小性より <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5E%7B%5Cast%7D%3Dq_1%5E%7B%5Cast%7Dq_2%5E%7B%5Cast%7D" alt="q^{\ast}=q_1^{\ast}q_2^{\ast}"/>がわかる。(QED)</p><p>Thm18より次の系が簡単に示せます。証明は省略します。</p><p><div class="box"><span class="box-title">Cor18</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3Dq_1q_2%2C%20%28q_1%2Cq_2%29%3D1" alt="q=q_1q_2, (q_1,q_2)=1"/>とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%5Cchi_2" alt="\chi_1,\chi_2"/>をそれぞれmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%2Cq_2" alt="q_1,q_2"/>のDirichlet指標とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%3D%5Cchi_1%20%5Cchi_2" alt="\chi=\chi_1 \chi_2"/>に対し次は同値。</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>はmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の原始指標</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%5Cchi_2" alt="\chi_1,\chi_2"/>はそれぞれmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%2Cq_2" alt="q_1,q_2"/>の原始指標</p></div></li>
+</ol><p><h3 id="おわりに">おわりに</h3>Dirichlet指標について学びました。原始指標は少し複雑ですが素数論の根幹を成す重要な概念です。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+  </article>
+</body>
+</html>

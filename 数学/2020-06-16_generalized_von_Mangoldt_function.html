@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>素因数の個数と一般化von Mangoldt関数</title>
+  <meta name="date" content="06/16/2020 00:42:12">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="generalized_von_Mangoldt_function">
+  <meta name="category" content="ゼータ関数">
+  <meta name="category" content="素数">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>素因数の個数と一般化von Mangoldt関数</h1>
+      <div class="meta">Date: 06/16/2020 00:42:12 | Status: Publish | Category: ゼータ関数, 素数, 解析的整数論</div>
+    </header>
+<p>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を割り切る素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cn" alt="p|n"/>の個数について考えます。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#von-Mangoldt関数">von Mangoldt関数</a></li>
+    <li><a href="#リーマンのゼータ関数とvon-Mangoldt関数">リーマンのゼータ関数とvon Mangoldt関数</a></li>
+    <li><a href="#一般化von-Mangoldt関数">一般化von Mangoldt関数</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>The Riemann Zeta-Function: Theory and Applications</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"The Riemann Zeta-Function: Theory and Applications (Dover Books on Mathematics) (English Edition)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/51m8bj4hVxL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/B00A736KTU","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/B00A736KTU","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/The%20Riemann%20Zeta-Function%3A%20Theory%20and%20Applications%20(Dover%20Books%20on%20Mathematics)%20(English%20Edition)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=The%20Riemann%20Zeta-Function%3A%20Theory%20and%20Applications%20(Dover%20Books%20on%20Mathematics)%20(English%20Edition)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"7jYwu","s":"l"});</script><div id="msmaflink-7jYwu">リンク</div></p><p><h3 id="von-Mangoldt関数">von Mangoldt関数</h3>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して<b>von Mangoldt関数</b> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda%20%28n%29" alt="\Lambda (n)"/>を<br />
+\begin{align}<br />
+\Lambda (n)=<br />
+\begin{cases}<br />
+\log p \quad &(n=p^k ) \\<br />
+0 \quad &(\mathrm{その他})<br />
+\end{cases}<br />
+\end{align}と定めます。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は素数、<img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>は自然数とします。いくつか具体的に計算してみると<br />
+\begin{align*}<br />
+&\Lambda (2)=\log 2 \\<br />
+&\Lambda (9)=\log 3 \\<br />
+&\Lambda (10)=0<br />
+\end{align*}というようになります。この関数は素数分布論の基礎となる関数で、たとえば素数定理は<br />
+\begin{align}<br />
+\sum_{n \le x} \Lambda (n) \sim x \quad (x\to \infty )<br />
+\end{align}と同値です。<br />
+今回は素数分布の話には触れずに冒頭の<b>素因数の個数</b>について考えたいと思います。この観点から von Mangoldt関数を見てみると<br />
+<center><br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が二つ以上の素因数を持つ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRightarrow%20" alt="\Rightarrow "/> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda%20%28n%29%3D0" alt="\Lambda (n)=0"/><br />
+</center><br />
+が成り立っています。待遇をとれば<br />
+<center><br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda%20%28n%29%20%5Cneq%200" alt="\Lambda (n) \neq 0"/> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRightarrow" alt="\Rightarrow"/> <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>の素因数は高々1つ</center><br />
+となるので、つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda%20%28n%29" alt="\Lambda (n)"/>の値から <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>の素因数の個数に関する情報が取り出せることがわかります。<br />
+以降、これを一般化して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda_k%20%28n%29" alt="\Lambda_k (n)"/>を<br />
+<center><br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2B1" alt="k+1"/>個以上の素因数を持つ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRightarrow" alt="\Rightarrow"/> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda_k%28n%29%3D0" alt="\Lambda_k(n)=0"/>　　(☆)</center><br />
+が成り立つような関数の構成を目指します<a href="#f-e811c1ed" name="fn-e811c1ed" title="もちろん(☆)を満たす関数はいくらでも作れて、たとえば(☆)という命題の指示関数なども挙げられる。ここではより数論色の濃い関数の構成を目指し、特にリーマンゼータ関数と関連するような関数を構成する。">*1</a>。</p><p><h3 id="リーマンのゼータ関数とvon-Mangoldt関数">リーマンのゼータ関数とvon Mangoldt関数</h3>もう少しvon Mangoldt関数を観察して、von Mangoldt関数とリーマンゼータ関数の関係を見つけます。リーマンゼータ関数は素数に渡る積であるEuler積<br />
+\begin{align*}<br />
+\zeta (s) =\sum_{n=1}^\infty \frac{1}{n^s} = \prod_{p}(1-p^{-s})^{-1}<br />
+\end{align*}を持っています<a href="#f-5bfa54f3" name="fn-5bfa54f3" title="以降の計算は収束性等の議論を無視して形式的に計算している。実際にここでの計算は [tex:\Re (s) &gt;1]で成立する。">*2</a>。両辺の対数を取れば<br />
+\begin{align*}<br />
+\log \zeta (s)= -\sum_{p} \log \Big{(}1-\frac{1}{p^s} \Big{)}<br />
+\end{align*}となりますが、 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog%20%281-z%29" alt="\log (1-z)"/>のTaylor展開<br />
+\begin{align*}<br />
+\log (1-z) = - \sum_{n=1}^{\infty}\frac{z^n}{n}<br />
+\end{align*}を用いることで、さらに<br />
+\begin{align*}<br />
+\log \zeta (s) = \sum_p \sum_{n=1}^{\infty} \frac{1}{np^{ns}}<br />
+\end{align*}と書くことができます。この両辺を微分すれば、右辺を項別微分できて<br />
+\begin{align*}<br />
+\frac{\zeta'(s)}{\zeta (s)} =- \sum_{p} \sum_{n=1}^{\infty} \frac{\log p}{p^{ns}}<br />
+\end{align*}右辺の和は分母が素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>の冪であるときに分子に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog%20p" alt="\log p"/>が現れ、それ以外は0であるようなDirichlet級数になっています。したがってvon Mangoldt関数を用いて<br />
+\begin{align}<br />
+\frac{\zeta'(s)}{\zeta (s)} =-\sum_{n=1}^{\infty}\frac{\Lambda (n)}{n^s} \label{von Mangoldt 1}<br />
+\end{align}と書き下すことができます。リーマンゼータ関数とvon Mangoldt関数をつなげることができました。<br />
+Dirichlet畳み込み積を用いれば<a href="#f-53c42eed" name="fn-53c42eed" title="Dirichlet畳み込み積については[https://mathnote.info/entry/2020/04/05/Dirichlet-convolution-product:title]を参照。">*3</a><br />
+\begin{align*}<br />
+\frac{1}{\zeta (s)}=\sum_{n=1}^{\infty}\frac{\mu (n)}{n^s}, \; \zeta'(s)=-\sum_{n=1}^{\infty}\frac{\log n}{n^s}<br />
+\end{align*}であることより、\eqref{von Mangoldt 1}の両辺の係数を比較することで<br />
+\begin{align}<br />
+\Lambda (n)=\mu \ast \log (n) \label{von Mangoldt 2}<br />
+\end{align}が成り立つことがわかります。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog" alt="\log"/>は対数関数の定義域を自然数に制限した数論的関数とします。</p><p><h3 id="一般化von-Mangoldt関数">一般化von Mangoldt関数</h3>それでは\eqref{von Mangoldt 1}をモチベーションにvon Mangoldt関数を一般化を試みます。どこを一般化するかというと\eqref{von Mangoldt 1}における<b>左辺の微分回数を一般化</b>します。自然数<img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して\eqref{von Mangoldt 2}のときと同様に<br />
+\begin{align}<br />
+\frac{\zeta^{(k)}(s)}{\zeta (s)} = (-1)^k \sum_{n=1}^{\infty}\frac{ \mu \ast \log^k (n)}{n^s}<br />
+\end{align}と計算できます。ここで数論的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog%5E%7Bk%7D" alt="\log^{k}"/>は<br />
+\begin{align}<br />
+\log^k(n) = (\log n)^k \notag<br />
+\end{align}です。そこで<b>一般化von Mangoldt関数</b> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda_k%28n%29" alt="\Lambda_k(n)"/>を<br />
+\begin{align}<br />
+\Lambda_k(n):= \mu \ast \log^k (n)<br />
+\end{align}というように定義します。<img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D1" alt="k=1"/>のときは von Mangoldt関数に一致します。以下 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda%20_k%20%28n%29" alt="\Lambda _k (n)"/>が目標の(☆)を満たす関数であることを証明します。</p><p><div class="box"><span class="box-title">補題</span><p>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して<br />
+\begin{align}<br />
+\Lambda_{k+1}(n) = \Lambda_k(n)\log n +\Lambda_k \ast \Lambda (n)<br />
+\end{align}が成立。</p></div></p><p><u>証明</u><br />
+\begin{align}<br />
+\Big{(}\frac{\zeta^{(k)}(s)}{\zeta (s)} \Big{)}'= \frac{\zeta^{(k+1)}(s)}{\zeta (s)}- \frac{\zeta^{(k)}(s)}{\zeta (s)} \cdot \frac{\zeta'(s)}{\zeta (s)} \label{von Mangoldt 3}<br />
+\end{align}であり、各項をDirichlet級数で表すと<br />
+\begin{align}<br />
+\Big{(}\frac{\zeta^{(k)}(s)}{\zeta (s)} \Big{)}'= (-1)^{k+1}\sum_{n=1}^{\infty} \frac{\Lambda_k(n) \log n}{n^s} \notag<br />
+\end{align}\begin{align*}<br />
+\frac{\zeta^{(k+1)}(s)}{\zeta (s)}=(-1)^{k+1}\sum_{n=1}^{\infty}\frac{\Lambda_{k+1}(n)}{n^s}<br />
+\end{align*}\begin{align*}<br />
+\frac{\zeta^{(k)}(s)}{\zeta (s)} \cdot \frac{\zeta'(s)}{\zeta (s)}=(-1)^{k+1} \sum_{n=1}^{\infty} \frac{\Lambda_k \ast \Lambda (n)}{n^s}<br />
+\end{align*}であるから\eqref{von Mangoldt 3}の両辺の係数を比較すれば所望の式が得られる。(QED)</p><p><div class="box"><span class="box-title">定理</span><p><center><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda_k%20%28n%29" alt="\Lambda_k (n)"/>は(☆)を満たす。</center></p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に関する帰納法で示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D1" alt="k=1"/>のときはvon Mangoldt関数なので(☆)が成立している。以下 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>で成り立つと仮定して <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2B1" alt="k+1"/>の場合を示す。自然数<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2B1" alt="k+1"/>個より多くの素因数を持つと仮定。このとき帰納法の仮定より補題の右辺第一項は消えて<br />
+\begin{align}<br />
+\Lambda_{k+1} (n)=\Lambda_k \ast \Lambda (n) =\sum_{d|n}\Lambda_k (d)\Lambda \Big{(}\frac{n}{d}\Big{)}\label{von Mangoldt 4}<br />
+\end{align}が成立。右辺の約数に渡る和において、<img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>の素因数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個より多い部分は帰納法の仮定より0になるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>の素因数の個数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個以下としてよい。しかし <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>の素因数の個数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個以下なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Fd" alt="n/d"/>の素因数の個数は2個以上であるから、やはりこの部分の影響も0である。したがって\eqref{von Mangoldt 4}の右辺は0になり <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2B1" alt="k+1"/>のときも証明できた。以上より任意の<img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda_k%28n%29" alt="\Lambda_k(n)"/>は(☆)を満たす。(QED)</p><p><h3 id="おわりに">おわりに</h3>高々二つの素数の積で表される数は概素数と呼ばれますが、こういうタイプの数の扱いは一般化von Mangoldt関数に帰着されます。<br />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-e811c1ed" name="f-e811c1ed" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">もちろん(☆)を満たす関数はいくらでも作れて、たとえば(☆)という命題の指示関数なども挙げられる。ここではより数論色の濃い関数の構成を目指し、特にリーマンゼータ関数と関連するような関数を構成する。</span></p>
+<p class="footnote"><a href="#fn-5bfa54f3" name="f-5bfa54f3" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">以降の計算は収束性等の議論を無視して形式的に計算している。実際にここでの計算は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%20%28s%29%20%3E1" alt="\Re (s) &gt;1"/>で成立する。</span></p>
+<p class="footnote"><a href="#fn-53c42eed" name="f-53c42eed" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text">Dirichlet畳み込み積については<a href="https://mathnote.info/entry/2020/04/05/Dirichlet-convolution-product">&#x6570;&#x8AD6;&#x7684;&#x95A2;&#x6570;&#x306B;&#x5BFE;&#x3059;&#x308B;Dirichlet&#x306E;&#x7573;&#x307F;&#x8FBC;&#x307F;&#x7A4D; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>を参照。</span></p>
+</div>
+  </article>
+</body>
+</html>

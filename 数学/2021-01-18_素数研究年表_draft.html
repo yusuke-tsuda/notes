@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>素数研究年表</title>
+  <meta name="date" content="01/18/2021 13:11:47">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="2021/02/07/素数研究年表">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>素数研究年表</h1>
+      <div class="meta">Date: 01/18/2021 13:11:47 | Status: Draft | Category: </div>
+    </header>
+<p>素数と関連する研究の歴史まとめ</p>
+<ul class="table-of-contents">
+    <li><a href="#18世紀">~18世紀</a></li>
+    <li><a href="#19世紀">19世紀</a></li>
+    <li><a href="#20世紀">20世紀</a></li>
+    <li><a href="#21世紀">21世紀</a></li>
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#参考論文">参考論文</a></li>
+</ul><p><h3 id="18世紀">~18世紀</h3><b>紀元前300年頃</b> Euclidが著書「原論」にて素数の無限性を証明。</p><p><b>紀元前200年頃</b> Eratosthenesが篩を考案。</p><p><b>1737</b> Eulerによって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%28s%29" alt="\zeta(s)"/>のEuler積表示が発見される(cf.[Ma1] p2, [Mo1] p27)。</p><p><b>1792(93)</b> Gaussが <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%28x%29%5Csim%20%5Cmathrm%7Bli%7D%28x%29" alt="\pi(x)\sim \mathrm{li}(x)"/>を予想(cf.[Mo1] p29)。<a href="#f-c4c5aabd" name="fn-c4c5aabd" title=" Gaussの1849年の手紙の中で本人により言及された(cf.[Da1] p54) ">*1</a></p><p><b>1798</b> Legendreが <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%28x%29%5Csim%20x%2F%5Clog%20x" alt="\pi(x)\sim x/\log x"/>を予想(cf.[Mo1] p29)。</p><p><h3 id="19世紀">19世紀</h3><b>1839</b> Dirichletが[Di1]にてDirichletの <img src="https://chart.apis.google.com/chart?cht=tx&chl=L" alt="L"/>関数の実関数としての性質から算術級数定理を証明。</p><p><b>1848</b> ChebyshevがEulerの議論を深化させ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%28s%29" alt="\zeta(s)"/>の性質を用いて<br />
+\begin{equation*}<br />
+\exists C\ge 0 \; \mathrm{s.t.} \; \lim_{x\to \infty} \frac{\pi(x)}{x/\log x}=C \quad \Rightarrow \quad C=1<br />
+\end{equation*}を示した(cf.[Mo1] p29)。</p><p><b>1850</b> Chebyshevが<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%29" alt="\pi (x)"/>の代わりにChebyshev関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpsi%28x%29" alt="\psi(x)"/>を導入し、弱い素数定理を示した。(cf.[Mo1] p29)。</p><p><b>1859</b> Riemannが論文[Ri1]において <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%28s%29" alt="\zeta(s)"/>を複素関数として初めて導入した。素数分布論における革新的な論文であったが、厳密な証明が書かれていなかった。同論文内で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%28s%29" alt="\zeta(s)"/>の非自明零点は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3D1%2F2" alt="\Re(s)=1/2"/>の直線上にあると予想(Riemann予想)。</p><p><b>1884</b> Piltzが[Pi1]においてDirichlet <img src="https://chart.apis.google.com/chart?cht=tx&chl=L" alt="L"/>関数に対する一般化されたRiemann予想を定式化。</p><p><b>1896</b> Hadamard[Ha1]とPoussin[Po1]が独立に素数定理を証明。さらに[Po1]の第二部において等差数列中の素数定理が証明された。</p><p><b>1899</b> Poussinが[Po2]において、ある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=c%3E0" alt="c&gt;0"/>に対し<br />
+\begin{equation*}<br />
+\zeta(\sigma+it) \neq 0 \quad \left( \sigma \ge 1-\frac{c}{\log (|t|+2)} \right)<br />
+\end{equation*}を証明(論文内のTheorem31)。これよりPoussinの素数定理が従う。</p><p><h3 id="20世紀">20世紀</h3><b>1914</b> Littlewoodによって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpsi%28x%29%3Dx%2B%5COmega_%7B%5Cpm%7D%28x%5E%7B1%2F2%7D%5Clog%20%5Clog%20%5Clog%20x%29" alt="\psi(x)=x+\Omega_{\pm}(x^{1/2}\log \log \log x)"/>が証明された(cf.[In1])。より弱い評価 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpsi%28x%29%3Dx%2B%5COmega_%7B%5Cpm%7D%28x%5E%7B1%2F2%7D%29" alt="\psi(x)=x+\Omega_{\pm}(x^{1/2})"/>の証明は[Iv1]に乗っている。</p><p><b>1924</b> HardyとLittlewoodによって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%28s%29" alt="\zeta(s)"/>のCritical zeroが無限個存在することが証明された。より詳しく <img src="https://chart.apis.google.com/chart?cht=tx&chl=N_c%28T%29%3D%5C%23%20%5C%7B%20%5Crho%3D%5Cbeta%2Bi%5Cgamma%20%7C%5Cbeta%3D1%2F2%2C%200%3C%20%5Cgamma%20%5Cle%20T%20%5C%7D" alt="N_c(T)=\# \{ \rho=\beta+i\gamma |\beta=1/2, 0&lt; \gamma \le T \}"/>と置けば <img src="https://chart.apis.google.com/chart?cht=tx&chl=N_c%28T%29%5Cgg%20T" alt="N_c(T)\gg T"/>が成り立つことが示された。</p><p><b>1932</b> Inghamによって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%3D%5Csup_%7B%5Crho%7D%5CRe%28%5Crho%29" alt="\theta=\sup_{\rho}\Re(\rho)"/>と置けば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%28x%29%3D%5Cmathrm%7BLi%7D%28x%29%2BO%28x%5E%7B%5Ctheta%7D%5Clog%20x%29%5C" alt="\pi(x)=\mathrm{Li}(x)+O(x^{\theta}\log x)\"/>が成立することが示された。</p><p><b>1936</b> Siegelが[Si1]において <img src="https://chart.apis.google.com/chart?cht=tx&chl=L" alt="L"/>関数の零点に関するSiegelの定理を証明。</p><p><b>1940</b> Selbergが <img src="https://chart.apis.google.com/chart?cht=tx&chl=N_c%28T%29%5Cgg%20N%28T%29" alt="N_c(T)\gg N(T)"/>を証明(Implicit constantに関する研究はConrey(1974)などがある。Dirichlet <img src="https://chart.apis.google.com/chart?cht=tx&chl=L" alt="L"/>関数についてはWu(2018)等がある)。</p><p><b>1948</b> Estermannが[Es1]において <img src="https://chart.apis.google.com/chart?cht=tx&chl=L" alt="L"/>関数の零点に関するSiegelの定理の別証明を発表(cf.[Da1])。</p><p><h3 id="21世紀">21世紀</h3></p><br />
+<p><h3 id="参考文献">参考文献</h3>[Da1] Davenport, Multiplicative number theory<br />
+[Ma1] 松本耕二, リーマンのゼータ関数<br />
+[Mo1] 本橋洋一, 解析的整数論1-素数分布論-<br />
+[Iv1] A. Ivic, The Riemann zeta function<br />
+[In1] Ingham, Dirstribution of prime numbers</p><p><h3 id="参考論文">参考論文</h3>[Ri1] B. Riemann, <i>Uber die Anzahl der Primzahlen unter einer gegedenen Große</i>, Monatsber. Konig. Preuss. Akad. Wiss. berlin, a. d. Jahre 1859. (1860), 671–680.<br />
+[Ha1] J. Hadamard, <i>Sur la distribution de zeros de la fonction <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%28s%29" alt="\zeta(s)"/> et ses consequences arithmetiques</i>, Bull. Soc. Math. France. 24 (1896), 199–220.<br />
+[Po1] de la Vallee Poussin, <i>Recherches analytiques sur la theorie des nombres premiers</i>, Ann. Soc. Sci. Bruxelles, 20 (1896), 183–256.<br />
+[Po2] de la Valleee Poussin, <i>Sur la fonction <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%28s%29" alt="\zeta(s)"/> de Riemann et le nombres des nombres premiers inferieursa une limite donnee</i>, Mem. Courronneds et Autres Mem. Publ. Acad. Roy. Sci. des Letteres Beaux-Arts Belgique. 59 (1899/1900), Nr.1.<br />
+[Di1] P. G. L. Dirichlet, <i>Beweis des Satzes, Daßjede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen onhne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthalt</i>, Abh. Konig. Akad. Wiss. Berlin, Jahrg. 1837, Math. Abh. (1839), 45–71.<br />
+[Si1] C. L. Siegel, <i>Uber die Klassenzahl quadratischer Zahlkorper</i> , Acta Arith. 1 (1936), 83–86.<br />
+[Es1] T. Estermann, <i>On Dirichlet’s L-functions</i>, J. London Math. Soc. 23 (1948), 275–279.</p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-c4c5aabd" name="f-c4c5aabd" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text"> Gaussの1849年の手紙の中で本人により言及された(cf.[Da1] p54) </span></p>
+</div>
+-----
+  </article>
+</body>
+</html>

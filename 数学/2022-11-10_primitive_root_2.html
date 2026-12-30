@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原始根② 指数計算</title>
+  <meta name="date" content="11/10/2022 12:00:00">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="primitive_root_2">
+  <meta name="category" content="数学解説">
+  <meta name="category" content="整数論">
+  <meta name="category" content="素数">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>原始根② 指数計算</h1>
+      <div class="meta">Date: 11/10/2022 12:00:00 | Status: Publish | Category: 数学解説, 整数論, 素数</div>
+    </header>
+<p>前回の原始根における記事で素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>を法とする原始根の存在を示しました。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fprimitive_root" title="原始根① 素数の場合とArtin予想 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/primitive_root">mathnote.info</a></cite><br />
+今回は原始根を用いて乗法群における対数の類似である<strong>指数</strong>を導入し、その性質について紹介します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#indexの定義">indexの定義</a></li>
+    <li><a href="#指数とべき乗剰余">指数とべき乗剰余</a></li>
+    <li><a href="#指数と位数の関係">指数と位数の関係</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3></p><p><strong>(1)Elements of number theory</strong><br />
+</p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"Elements of Number Theory (Dover Books on Mathematics)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/510Pf8HLYDL._SL500_.jpg","\/51db5lgnikL._SL500_.jpg","\/31XKcUAO2iL._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0486781658","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/0486781658","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/Elements%20of%20Number%20Theory%20(Dover%20Books%20on%20Mathematics)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=Elements%20of%20Number%20Theory%20(Dover%20Books%20on%20Mathematics)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"dgJkq","s":"l"});</script><div id="msmaflink-dgJkq">リンク</div></p><p><b>(2)整数論入門</b><br />
+</p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"復刊 整数論入門","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/41VsEMK6BrL._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4320019172","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/4320019172","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/%E5%BE%A9%E5%88%8A%20%E6%95%B4%E6%95%B0%E8%AB%96%E5%85%A5%E9%96%80\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=%E5%BE%A9%E5%88%8A%20%E6%95%B4%E6%95%B0%E8%AB%96%E5%85%A5%E9%96%80","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"G5Fo9","s":"l"});</script><div id="msmaflink-G5Fo9">リンク</div></p><p><h3 id="indexの定義">indexの定義</h3></p><p>まず原始根について簡単に復習します。<br />
+整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cm%29%3D1" alt="(a,m)=1"/>を満たす整数に対して<br />
+\begin{equation*}<br />
+a^r\equiv 1 \; (\text{mod} \; m)<br />
+\end{equation*}を満たす最小の正整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>を<strong><img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>のmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>における位数</strong>と呼び <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bord%7D_m%28a%29" alt="\text{ord}_m(a)"/>と書きます。<br />
+さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bord%7D_m%28a%29%3D%5Cphi%28m%29" alt="\text{ord}_m(a)=\phi(m)"/>を満たす <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>を<strong>mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>の原始根</strong>と呼びます。<br />
+一般にmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>の原始根が存在するかどうかは分かりませんが、冒頭で紹介したように前回の記事で<strong>素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>を法とする原始根の存在</strong>を証明しました<a href="#f-5152bb42" name="fn-5152bb42" title="実際、原始根は法が [tex:2,4,p^k,2p^k]の時に限り存在することが証明できる。ここでは議論しないが素数法の時以外でも原始根が存在するときにここで述べられていることと同様の性質が成立する。">*1</a>。</p><p>以下、素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>をひとつ固定します。</p><p><div class="box"><span class="box-title">Definition1(指数)</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>の原始根とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28a%2Cp%29%3D1" alt=" (a,p)=1"/>を満たす整数とする。このとき<br />
+\begin{equation*}<br />
+g^r \equiv a \; (\text{mod} \; p)<br />
+\end{equation*}を満たす最小の非負整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>を底とする <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>の指数と呼び <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D_g%28a%29" alt="\text{ind}_g(a)"/>と書く。</p></div></p><p><a href="https://mathnote.info/entry/primitive_root">&#x524D;&#x56DE;&#x306E;&#x8A18;&#x4E8B;</a>のlemma 3から <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%20%5Cnmid%20a%2Cb" alt="p \nmid a,b"/>の時<br />
+\begin{equation}<br />
+a\equiv b \; (\text{mod} \; p) \; \Leftrightarrow \; \text{ind}_g(a)=\text{ind}_g(b)　\label{eq2}<br />
+\end{equation}が容易に分かります。</p><p>以下、mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>の原始根 <img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>を一つ固定して議論します<a href="#f-3a07e171" name="fn-3a07e171" title="ここで述べられる事実はすべて原始根の取り方に依らない。">*2</a>。また <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D_g%28a%29" alt="\text{ind}_g(a)"/>を略記して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D%28a%29" alt="\text{ind}(a)"/>と書くことにします。指数は対数と似た次のような性質を持ちます。</p><p><div class="box"><span class="box-title">Proposition 2</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a%2Cb" alt="p\nmid a,b"/>のとき<br />
+\begin{equation*}<br />
+\text{ind}(ab) \equiv \text{ind}(a)+\text{ind}(b) \; (\text{mod}\; p-1)<br />
+\end{equation*}が成立する。 </p></div></p><p><u>証明</u> <a href="https://mathnote.info/entry/primitive_root">&#x524D;&#x56DE;&#x306E;&#x8A18;&#x4E8B;</a>のLemma 3及び<br />
+\begin{equation*}<br />
+g^{\text{ind}(ab)} \equiv ab \equiv g^{\text{ind}(a)} g^{\text{ind}(b)} \; (\text{mod} \; p)<br />
+\end{equation*}より従う。(QED)</p><p>掛け算を行う際に対数表を用いて計算する方法は有名ですが、Proposition 2から<strong>指数表を用意することで対数と同様に掛け算を足し算に変換できる</strong>ことが分かります。</p><p>例として <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%3D37" alt="p=37"/>の指数表を見ていきます。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=g%3D2" alt="g=2"/>としたときの指数表は次のようになります。</p>
+<figure class="figure-image figure-image-fotolife" title="p=37, g=2のときの指数表"><span itemscope itemtype="http://schema.org/Photograph"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/M/MathNote/20221110/20221110084116.jpg" width="615" height="184" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></span><figcaption>p=37, g=2のときの指数表</figcaption></figure><p>この表は</p>
+
+<ul>
+<li>各行の見出しが指数の10の位</li>
+<li>各列の見出しが指数の1の位</li>
+<li>行列の成分が2^(10×行の見出し+列の見出し)をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=37" alt="37"/>で見たときの値</li>
+</ul><p>というように対応しています。この表は指数と整数の相互参照が出来るようになっています。読み方の具体例を挙げます。</p><p>(例1) 26の指数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D%2826%29" alt="\text{ind}(26)"/>を知りたい場合、まず表の成分から26を見つける。26は2行目の3列にあるので見出しを見ることで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D%2826%29%3D12" alt="\text{ind}(26)=12"/>がわかる。</p><p>(例2) 逆に指数が19になる整数を見つけたい場合、表の2行10列目の成分である35が指数19を持つ。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D%2835%29%3D19" alt="\text{ind}(35)=19"/>となる。</p><p>(例3) 26×35をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=37" alt="37"/>で計算したい。指数表からそれぞれの指数が12, 19であることがわかるのでProposition 2から<br />
+\begin{equation*}<br />
+\text{ind}(26\times 35)\equiv 12+19 =31 \; (\text{mod}\; 36)<br />
+\end{equation*}となる。指数が31となる数は指数表から22であることがわかるので\eqref{eq2}から<br />
+\begin{equation*}<br />
+26\times 35 \equiv 22 \; (\text{mod}\; 37)<br />
+\end{equation*}が得られる。</p><br />
+<p><h3 id="指数とべき乗剰余">指数とべき乗剰余</h3></p><p>次に指数を用いて合同方程式<br />
+\begin{equation}<br />
+x^n \equiv a \; ( \text{mod} \; p) \label{eq1}<br />
+\end{equation}について考えます。<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a" alt="p\nmid a"/>で\eqref{eq1}が解をもつとき<strong> <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>乗剰余</strong>であると言います。たとえば平方剰余については<a href="https://ja.wikipedia.org/wiki/%E5%B9%B3%E6%96%B9%E5%89%B0%E4%BD%99%E3%81%AE%E7%9B%B8%E4%BA%92%E6%B3%95%E5%89%87">Gauss&#x306B;&#x3088;&#x308B;&#x6709;&#x540D;&#x306A;&#x5B9A;&#x7406;</a>がありますが、一般の剰余に対して指数を用いて次のことが言えます。</p><p><div class="box"><span class="box-title">Proposition 3</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%3D%28n%2Cp-1%29" alt="d=(n,p-1)"/>と置く。<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a" alt="p\nmid a"/>のとき次の三つは同値</p>
+
+<ol>
+<li>\eqref{eq1}が解を持つ</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7C%5Ctext%7Bind%7D%28a%29" alt="d|\text{ind}(a)"/>  </li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=a%5E%7B%28p-1%29%2Fd%7D%20%5Cequiv%201%20%5C%3B%20%28%5Ctext%7Bmod%7D%5C%3B%20p%29" alt="a^{(p-1)/d} \equiv 1 \; (\text{mod}\; p)"/> <a href="#f-7aab5b46" name="fn-7aab5b46" title="[https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%A4%E3%83%A9%E3%83%BC%E3%81%AE%E8%A6%8F%E6%BA%96:title=Eulerの規準]の一般化">*3</a></p></div></li>
+</ol><p><u>証明</u> (<img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5CLeftrightarrow%202" alt="1 \Leftrightarrow 2"/>) \eqref{eq2}とProposition 2から、\eqref{eq1}が解を持つことは<br />
+\begin{equation*}<br />
+n \; \text{ind} (x) \equiv \text{ind}(a) \; (\text{mod} \; p-1)<br />
+\end{equation*}が解を持つことと同値。この一次合同方程式が解を持つことは <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7C%5Ctext%7Bind%7D%28a%29" alt="d|\text{ind}(a)"/>となることと同値。<br />
+(<img src="https://chart.apis.google.com/chart?cht=tx&chl=2%20%5CLeftrightarrow%203" alt="2 \Leftrightarrow 3"/>) \eqref{eq2}を用いて<br />
+\begin{align*}<br />
+&\text{ind}(a) \equiv 0 \; (\text{mod}\; d) \\<br />
+\Leftrightarrow \quad &\frac{p-1}{d} \text{ind}(a) \equiv 0 \; (\text{mod}\; \frac{p-1}{d}d = p-1) \\<br />
+\Leftrightarrow \quad &a^{(p-1)/d} \equiv 1 \; (\text{mod} \; p)<br />
+\end{align*}となる。(QED)</p><p>Proposition 3から指数表があれば具体的な整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Cn" alt="a,n"/>に対して\eqref{eq1}が解を持つかどうか簡単に判定することが出来ます。</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=p%3D37%2Cg%3D2" alt="p=37,g=2"/>の場合の指数表を再掲して具体例を見てみます。</p>
+<figure class="figure-image figure-image-fotolife" title="p=37, g=2の指数表"><span itemscope itemtype="http://schema.org/Photograph"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/M/MathNote/20221110/20221110084116.jpg" width="615" height="184" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></span><figcaption>p=37, g=2の指数表</figcaption></figure><p>(例1) <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5E%7B14%7D%5Cequiv%2026%20%5C%3B%20%28%5Ctext%7Bmod%7D%5C%3B%2037%29" alt="x^{14}\equiv 26 \; (\text{mod}\; 37)"/>が解を持つかどうか考える。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%3D%2814%2C36%29%3D2" alt="d=(14,36)=2"/>であり、指数表から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D%2826%29%3D12" alt="\text{ind}(26)=12"/>なので <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7C%5Ctext%7Bind%7D%2826%29" alt="d|\text{ind}(26)"/>が成立。Proposition 3からこの方程式は解を持つことがわかる。</p><p>(例2) <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5E%7B14%7D%20%5Cequiv%2015%20%5C%3B%20%28%5Ctext%7Bmod%7D%20%5C%3B%2037%29" alt="x^{14} \equiv 15 \; (\text{mod} \; 37)"/>は解を持たない。なぜなら 指数表から<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D%2815%29%3D13" alt="\text{ind}(15)=13"/>であり <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%5Cnmid%20%5Ctext%7Bind%7D%2815%29" alt="d\nmid \text{ind}(15)"/>となるため。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="指数と位数の関係">指数と位数の関係</h3></p><p>指数について色々と紹介してきましたが、最後に指数と位数の関係について述べて終わりにしたいと思います。</p><p><div class="box"><span class="box-title">Proposition 4</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%7Cp-1" alt="\delta|p-1"/>とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a" alt="p\nmid a"/>に対して<img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>の位数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta" alt="\delta"/>になることと<br />
+\begin{equation*}<br />
+(\text{ind}(a),p-1)=\frac{p-1}{\delta}<br />
+\end{equation*}が成立することは同値。 </p></div></p><br />
+<p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bord%7D_p%28a%29%3D%5Cdelta" alt="\text{ord}_p(a)=\delta"/>とする。定義から<br />
+\begin{equation*}<br />
+a^{\delta} \equiv 1 \; (\text{mod}\; p)<br />
+\end{equation*}が成立。 従ってProp 3から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28p-1%29%2F%5Cdelta" alt="(p-1)/\delta"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Ctext%7Bind%7D%28a%29" alt=" \text{ind}(a)"/>の約数であることがわかる。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bord%7D_p%28a%29" alt="\text{ord}_p(a)"/>の最小性から、<img src="https://chart.apis.google.com/chart?cht=tx&chl=p-1" alt="p-1"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bind%7D%28a%29" alt="\text{ind}(a)"/>の公約数のうち <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28p-1%29%2F%5Cdelta" alt="(p-1)/\delta"/>が最大のものとなる。従って<br />
+\begin{equation*}<br />
+(\text{ind}(a),p-1)=\frac{p-1}{\delta}<br />
+\end{equation*}が成立する。逆に等式が成立しているなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta" alt="\delta"/>は<br />
+\begin{equation*}<br />
+\frac{p-1}{c} |\text{ind}(a)<br />
+\end{equation*}を満たす <img src="https://chart.apis.google.com/chart?cht=tx&chl=c%7Cp-1" alt="c|p-1"/>のうち最小の数である。このときProp 3から<br />
+\begin{equation*}<br />
+a^c \equiv 1 \; ( \text{mod} \; p)<br />
+\end{equation*}となるが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta" alt="\delta"/>の最小性から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bord%7D_p%28a%29%3D%5Cdelta" alt="\text{ord}_p(a)=\delta"/>がわかる。(QED)</p><p>この命題をもちいて<strong>原始根の数を計算</strong>することが出来ます。</p><p><div class="box"><span class="box-title">Corollary 5</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%7C%20p-1" alt="\delta| p-1"/>とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bmod%7D%5C%3B%20p" alt="\text{mod}\; p"/>の元で位数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta" alt="\delta"/>のものはちょうど <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi%28%5Cdelta%29" alt="\phi(\delta)"/>個存在する。特にmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>の原始根はちょうど <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi%28p-1%29" alt="\phi(p-1)"/>個存在する。</p></div></p><p><u>証明</u> Proposition 4から<br />
+\begin{equation*}<br />
+( r,p-1)=\frac{p-1}{\delta}<br />
+\end{equation*}を満たす <img src="https://chart.apis.google.com/chart?cht=tx&chl=r%3D1%2C%5Cdots%20%2C%20p-1" alt="r=1,\dots , p-1"/>を数え上げればよい。そのような <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28p-1%29%2F%5Cdelta" alt="(p-1)/\delta"/>の倍数なので<br />
+\begin{equation*}<br />
+\frac{p-1}{\delta}, \; 2\; \frac{p-1}{\delta}, \dots , \; \delta \; \frac{p-1}{\delta}<br />
+\end{equation*}のうち<br />
+\begin{equation*}<br />
+r=c \; \frac{p-1}{\delta} \quad ((c,\delta)=1)<br />
+\end{equation*}と書ける数で全てである。従って位数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta" alt="\delta"/>の元はちょうど <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi%28%5Cdelta%29" alt="\phi(\delta)"/>個ある。</p><p><h3 id="おわりに">おわりに</h3>原始根を用いた指数計算について紹介しました。次回は原始根の大きさの問題について紹介します。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-5152bb42" name="f-5152bb42" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">実際、原始根は法が <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%2C4%2Cp%5Ek%2C2p%5Ek" alt="2,4,p^k,2p^k"/>の時に限り存在することが証明できる。ここでは議論しないが素数法の時以外でも原始根が存在するときにここで述べられていることと同様の性質が成立する。</span></p>
+<p class="footnote"><a href="#fn-3a07e171" name="f-3a07e171" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">ここで述べられる事実はすべて原始根の取り方に依らない。</span></p>
+<p class="footnote"><a href="#fn-7aab5b46" name="f-7aab5b46" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text"><a href="https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%A4%E3%83%A9%E3%83%BC%E3%81%AE%E8%A6%8F%E6%BA%96">Euler&#x306E;&#x898F;&#x6E96;</a>の一般化</span></p>
+</div>
+  </article>
+</body>
+</html>

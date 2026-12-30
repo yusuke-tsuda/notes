@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>指数和に関するWeylの不等式</title>
+  <meta name="date" content="07/21/2020 23:59:31">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="wyle&#x27;s_inequality">
+  <meta name="category" content="数学解説">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>指数和に関するWeylの不等式</h1>
+      <div class="meta">Date: 07/21/2020 23:59:31 | Status: Publish | Category: 数学解説</div>
+    </header>
+<p>加法的整数論において重要な指数和に関するWeylの不等式を示します。</p>
+<ul class="table-of-contents">
+    <li><a href="#Notation">Notation</a></li>
+    <li><a href="#Weylの不等式">Weylの不等式</a></li>
+    <li><a href="#１次多項式の場合と前進差分">１次多項式の場合と前進差分</a></li>
+    <li><a href="#Weylの補題">Weylの補題</a></li>
+    <li><a href="#Weylの不等式の証明">Weylの不等式の証明</a></li>
+    <li><a href="#参考文献">参考文献</a></li>
+</ul><p><h3 id="Notation">Notation</h3>実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>に対して<br />
+\begin{align*}<br />
+\| \alpha \| :=\min_{n\in \mathbb{Z}} |\alpha -n|<br />
+\end{align*}と定めます。次の諸性質は容易に示せます。</p><p><div class="box"><span class="box-title">Prop1</span><p>(1) <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%5Cle%20%5C%7C%20%5Calpha%20%5C%7C%20%5Cle%201%2F2%20%5Cquad%20%28%5Cforall%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D%29" alt="0 \le \| \alpha \| \le 1/2 \quad (\forall \alpha \in \mathbb{R})"/><br />
+(2) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20%5Calpha%20%2Bn%20%5C%7C%20%3D%5C%7C%20%5Calpha%20%5C%7C%20%5Cquad%20%28%5Cforall%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D%2C%20%5Cforall%20n%20%5Cin%20%5Cmathbb%7BZ%7D%29" alt="\| \alpha +n \| =\| \alpha \| \quad (\forall \alpha \in \mathbb{R}, \forall n \in \mathbb{Z})"/><br />
+(3) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20%5Calpha%20%5Cpm%20%5Cbeta%20%5C%7C%20%5Cle%20%5C%7C%20%5Calpha%20%5C%7C%20%2B%20%5C%7C%20%5Cbeta%20%5C%7C%20%5Cquad%20%28%20%5Cforall%20%5Calpha%2C%20%5Cbeta%20%5Cin%20%5Cmathbb%7BR%7D%29" alt="\| \alpha \pm \beta \| \le \| \alpha \| + \| \beta \| \quad ( \forall \alpha, \beta \in \mathbb{R})"/> <br />
+(4) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20%5Calpha%20%5Cpm%20%5Cbeta%20%5C%7C%20%5Cge%20%5C%7C%20%5Calpha%20%5C%7C%20-%20%5C%7C%20%5Cbeta%20%5C%7C%20%5Cquad%20%28%5Cforall%20%5Calpha%2C%20%5Cbeta%20%5Cin%20%5Cmathbb%7BR%7D%29" alt="\| \alpha \pm \beta \| \ge \| \alpha \| - \| \beta \| \quad (\forall \alpha, \beta \in \mathbb{R})"/><br />
+(5) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20a%20%5Calpha%20%5C%7C%20%5Cle%20%7Ca%7C%20%5Ccdot%20%5C%7C%20%5Calpha%20%5C%7C%20%5Cquad%20%28%5Cforall%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D%2C%20%5Cforall%20a%20%5Cin%20%5Cmathbb%7BZ%7D%29" alt="\| a \alpha \| \le |a| \cdot \| \alpha \| \quad (\forall \alpha \in \mathbb{R}, \forall a \in \mathbb{Z})"/><br />
+(6) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5C%7C%20a%2Fq%20%5C%7C%20%5Cge%201%2Fq%20%5Cquad%20%28%5Cforall%20a%2Cq%20%5Cin%20%20%5Cmathbb%7BZ%7D%2C%20a%20%5Cnot%20%5Cequiv%200%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%20q%29%29" alt=" \| a/q \| \ge 1/q \quad (\forall a,q \in  \mathbb{Z}, a \not \equiv 0 \; (\mathrm{mod} q))"/><br />
+(7) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%20%5Calpha%20%5C%7C%20%5Cle%20%7C%5Calpha%20%7C%20%5Cquad%20%28%5Cforall%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D%20%29" alt="| \alpha \| \le |\alpha | \quad (\forall \alpha \in \mathbb{R} )"/></p></div> </p><p><u>証明</u> (3)と(5)のみ示す。(3)については<br />
+\begin{align*}<br />
+\| \alpha + \beta \| &= \min_{n,m \in \mathbb{Z}} |\alpha +\beta -n-m | \\<br />
+& \le \min_{n,m \in \mathbb{Z}} (|\alpha -n| + | \beta -m | )\\<br />
+& = \| \alpha \| + \| \beta \|<br />
+\end{align*}より成立。(5)については<br />
+\begin{align*}<br />
+\| a \alpha \| &= \min_{n \in \mathbb{Z}} |a\alpha -n | \\<br />
+&= |a| \cdot \min_{n\in \mathbb{Z}} \Big{|} \alpha - \frac{n}{a} \Big{|} \\<br />
+& \le  |a| \cdot \min_{n\in a\mathbb{Z}} \Big{|} \alpha - \frac{n}{a} \Big{|} \\<br />
+& = |a| \cdot \|\alpha \|<br />
+\end{align*}より成立。(QED)</p><p>さらに実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>に対して<br />
+\begin{align*}<br />
+e(\alpha ) :=e^{2\pi i \alpha}<br />
+\end{align*}と定めます。明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=e%28%5Calpha%29" alt="e(\alpha)"/>は周期1の関数です。</p><p><h3 id="Weylの不等式">Weylの不等式 </h3>関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cphi%20%3A%20%5Cmathbb%7BR%7D%20%5Cto%20%5Cmathbb%7BR%7D" alt=" \phi : \mathbb{R} \to \mathbb{R}"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%20%5Cin%20%5Cmathbb%7BN%7D" alt="Q \in \mathbb{N}"/>に対して<br />
+\begin{align*}<br />
+T (\phi ; Q ) := \sum_{x=1}^Q e(\phi (x))<br />
+\end{align*}と定め、これを<b><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi" alt="\phi"/>に関する指数和</b>と呼びます。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>は自然数を走ります。三角不等式から容易に<br />
+\begin{align}<br />
+{|}T(\phi, Q) | \le Q　\label{weyl 1}<br />
+\end{align}という自明な評価を導くことができますが、和はガウス平面の円周上の点を走るため打ち消しあいによって\eqref{weyl 1}よりも良い評価を得られると期待できます。それを実際に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi" alt="\phi"/>が多項式の場合に実行したものが次の<b>Weylの不等式</b>です。</p><p><div class="box"><span class="box-title">Thm2(Weyl's inequality)</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20k%20%5Cin%20%5Cmathbb%7BN%7D" alt=" k \in \mathbb{N}"/>とする。実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/> と既約分数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Fq" alt="a/q"/>は<br />
+\begin{align}<br />
+\Big{|}\alpha - \frac{a}{q} \Big{|} \le \frac{1}{q^2} \label{weyl 2}<br />
+\end{align}を満たしているとする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cforall%20%5Cvarepsilon%20%3E0" alt=" \forall \varepsilon &gt;0"/>と最高次の係数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Calpha" alt=" \alpha"/>の任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>次多項式<br />
+\begin{align*}<br />
+\phi (x) = \alpha x^k +\alpha_1 x^{k-1}+ \cdots + \alpha_k<br />
+\end{align*}に対して<br />
+\begin{align}<br />
+T(\phi ; Q) \ll_k Q^{1+\varepsilon}\Big{(}\frac{1}{q}+\frac{1}{Q}+\frac{q}{Q^k} \Big{)}^{1/2^{k-1}} \label{weyl 3}<br />
+\end{align}が成立。</p></div></p><p>証明はいくつか補題を用意したのち、この記事の最後に行います。ここではWeylの不等式が自明な評価\eqref{weyl 1}と比べて"良い"評価であるかを考えます。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%20%5Cge%20Q%5Ek" alt="q \ge Q^k"/>のとき) このときWeylの不等式\eqref{weyl 3}の右辺の因子について容易に<br />
+\begin{align*}<br />
+\Big{(}\frac{1}{q}+\frac{1}{Q}+\frac{q}{Q^k} \Big{)} \gg 1<br />
+\end{align*}が得られるため、Weylの不等式は自明な評価と比べて弱い評価しか与えていません。したがってこのときはWeylの不等式は自明に成立します。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%20%3C%20Q%5Ek" alt="q &lt; Q^k"/>のとき) このときweylの不等式は自明な不等式よりも良い評価を与えています。実際に、Weylの不等式における <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon" alt="\varepsilon"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%2F2%5E%7Bk-1%7D" alt="\varepsilon /2^{k-1}"/>に置き換えれば<br />
+\begin{align*}<br />
+T(\phi , Q) \ll_k Q\Big{(}\frac{Q^{\varepsilon}}{q}+\frac{1}{Q^{1-\varepsilon}}+\frac{q}{Q^{k-\varepsilon}} \Big{)}^{1/2^{k-1}} <br />
+\end{align*}なので仮に <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%5E%7B2%5Cvarepsilon%20%7D%20%5Cle%20q%20%5Cle%20Q%5E%7Bk-2%5Cvarepsilon%7D" alt="Q^{2\varepsilon } \le q \le Q^{k-2\varepsilon}"/>とするなら<br />
+\begin{align*}<br />
+&\le Q \Big{(} \frac{2}{Q^{\varepsilon}} + \frac{1}{Q^{1-\varepsilon}}\Big{)}^{1/2^{k-1}} \\<br />
+&= Q \cdot o(1) \quad (Q\to \infty )<br />
+\end{align*}となり自明な評価よりも良い評価を与えることがわかります。</p><p>注意として、不等式\eqref{weyl 2}は実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>を有理数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Fq" alt="a/q"/>で近似していることを表していてDiophantus近似の理論やDirichletの近似定理にモチベーションがあります。</p><p><h3 id="１次多項式の場合と前進差分">１次多項式の場合と前進差分</h3>まず最も単純な場合である <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi" alt="\phi"/>が1次多項式である場合を考察します。</p><p><div class="box"><span class="box-title">Prop3</span><p>任意の実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%2C%20%5Cbeta" alt="\alpha, \beta"/>に対して<br />
+\begin{align}<br />
+\sum_{x=1}^Qe(\alpha x +\beta ) \ll \min \{ Q, \|\alpha \|^{-1} \} \label{weyl 4}<br />
+\end{align}が成立。</p></div></p><p><u>証明</u> まず等比数列の和公式より<br />
+\begin{align}<br />
+\Big{|} \sum_{x=1}^Qe(\alpha x +\beta )\Big{|}=\Big{|} \sum_{x=1}^Qe(\alpha)^x\Big{|}\ll \frac{2}{| 1-e(\alpha )|} \label{weyl 5}<br />
+\end{align}が成立。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=e%28%5Calpha%20%29%3De%20%28%5C%7C%20%5Calpha%20%5C%7C%29" alt="e(\alpha )=e (\| \alpha \|)"/>に注意して、Eulerの公式及び三角関数の倍角公式を用いれば<br />
+\begin{align*}<br />
+{|}1-e(\alpha )| =2\sin (\pi \| \alpha \| )<br />
+\end{align*}が得られる。Prop1より <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%5Cle%20%5Cpi%20%5C%7C%20%5Calpha%20%5C%7C%20%5Cle%20%5Cpi%20%2F2" alt="0 \le \pi \| \alpha \| \le \pi /2"/>であるからJordanの不等式<a href="#f-17e661d7" name="fn-17e661d7" title="参照:
+[https://mathtrain.jp/jordan:title]
+">*1</a><br />
+\begin{align*}<br />
+\frac{2}{\pi }x \le \sin x \le x \quad (0 \le x \le \frac{\pi }{2} )<br />
+\end{align*}を用いれば<br />
+\begin{align*}<br />
+{|}1-e(\alpha )| \ge 4 \| \alpha \|<br />
+\end{align*}となる。これを\eqref{weyl 5}に代入して<br />
+\begin{align*}<br />
+\sum_{x=1}^Qe(\alpha x +\beta ) \ll \| \alpha \|^{-1}<br />
+\end{align*}が得られる。指数和の自明な評価を合わせれば主張が成立することがわかる。(QED)</p><p>Prop3の系として、まったく同様の議論をすることで、区間 <img src="https://chart.apis.google.com/chart?cht=tx&chl=I" alt="I"/>に対して<br />
+\begin{align*}<br />
+\sum_{x \in I} e(\alpha x+\beta ) \ll \min \{ |I|, \| \alpha \|^{-1} \}<br />
+\end{align*}も導くことができます。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CI%7C" alt="|I|"/>は区間の長さ、和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=I" alt="I"/>に含まれる自然数を走ります。</p><p>次に実関数に対する <b><img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>回前進差分作用素</b>( <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%20%5Cin%20%5Cmathbb%7BN%7D" alt="j \in \mathbb{N}"/>)を定義します。まず実関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi%20%28%5Calpha%20%29" alt="\phi (\alpha )"/>と実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cbeta_1" alt="\beta_1"/>に対して1回前進差分作用素 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta_1" alt="\Delta_1"/>を<br />
+\begin{align*}<br />
+\Delta_1 (\phi (\alpha ); \beta_1 ):= \phi (\alpha +\beta_1 )-\phi (\alpha )<br />
+\end{align*}と定義します。さらに実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cbeta_1%2C%20%5Cdots%20%2C%5Cbeta_j" alt="\beta_1, \dots ,\beta_j"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>回前進差分作用素 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta_j" alt="\Delta_j"/>を帰納的に<br />
+\begin{align*}<br />
+\Delta_j (\phi (\alpha ) ; \beta_1, \dots , \beta_j ) := \Delta_1 \big{(} \Delta_{j-1}( \phi (\alpha ); \beta_1, \dots ,\beta_{j-1} ) ; \beta_j \big{)}<br />
+\end{align*}と定義します。計算練習として次の命題を示します(計算練習ですがWeylの不等式の証明のアイデアの本質部分を担っています)。</p><p><div class="box"><span class="box-title">Prop4</span><p>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2Cj" alt="k,j"/>と実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cbeta_1%2C%20%5Cdots%20%2C%20%5Cbeta_j" alt="\beta_1, \dots , \beta_j"/>に対して<br />
+\begin{align}<br />
+&\Delta_j(\alpha^k ; \beta_1,\dots ,\beta_j )  \notag \\<br />
+&=\sum_{\substack{l_0 , l_1 , \dots , l_j \\ l_0 \ge 0, l_1 \ge 1 , \dots , l_j \ge 1 \\ l_0 + l_1 +\cdots +l_j =k}}\frac{k!}{l_0! l_1 ! \cdots l_j!}\alpha^{l_0}\beta_1^{l_1}\cdots \beta_j^{l_j}<br />
+\end{align}</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>を固定し<img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>に関する帰納法で示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3D1" alt="j=1"/>の時は二項定理より明らか。<img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>で主張が成立していると仮定すると <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%2B1" alt="j+1"/>回差分の定義より<br />
+\begin{align*}<br />
+&\Delta_{j+1}(\alpha^k ; \beta_1,\cdots ,\beta_{j+1} )\\<br />
+&=\sum_{\substack{l_0 , l_1 , \dots , l_j \\ l_0 \ge 0, l_1 \ge 1 , \dots , l_j \ge 1 \\ l_0 + l_1 +\cdots +l_j =k}}\frac{k!}{l_0! l_1 ! \cdots l_j!}\big{(}(\alpha+\beta_{j+1})^{l_0}-\alpha^{l_0} \big{)}\beta_1^{l_1}\cdots \beta_j^{l_j} \\<br />
+\end{align*}と書ける。<img src="https://chart.apis.google.com/chart?cht=tx&chl=l_0%3D0" alt="l_0=0"/>の項は0になるから無視できて二項定理より<br />
+\begin{align*}<br />
+=\sum_{\substack{l_0 , l_1 , \dots , l_j \\ l_0 \ge 1, l_1 \ge 1 , \dots , l_j \ge 1 \\ l_0 + l_1 +\cdots +l_j =k}}<br />
+\sum_{l_{j+1}=0}^{l_0-1}<br />
+\frac{k!}{l_1 ! \cdots l_j! l_{j+1}!(l_0-l_{j+1})!}\alpha^{l_{j+1}}\beta_1^{l_1}\cdots \beta_j^{l_j}\beta_{j+1}^{l_0-l_{j+1}}<br />
+\end{align*}ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=l_0%27%3Dl_%7Bj%2B1%7D%2C%20l_%7Bj%2B1%7D%27%20%3Dl_0-l_%7Bj%2B1%7D" alt="l_0&#39;=l_{j+1}, l_{j+1}&#39; =l_0-l_{j+1}"/>と置きなおせば和は<br />
+\begin{align*}<br />
+l_0'+l_1+\cdots+l_j+l_{j+1}'=k<br />
+\end{align*}\begin{align*}<br />
+l_0' \ge 0, l_1 \ge 1, \dots , l_j \ge 1, l_{j+1}' \ge 1<br />
+\end{align*}を満たす組を走るから主張の公式が <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%2B1" alt="j+1"/>でも成立する。(QED)</p><p>Prop4より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta_j%28%5Calpha%5Ek%20%3B%20%5Cbeta_1%2C%5Cdots%20%2C%5Cbeta_j%20%29" alt="\Delta_j(\alpha^k ; \beta_1,\dots ,\beta_j )"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=k-j" alt="k-j"/>次の多項式になることがわかります(微分のアナロジー)。特に<br />
+\begin{align*}<br />
+&\Delta_{k-1}(\alpha^k; \beta_1, \dots , \beta_{k-1}) =k!\beta_1 \cdots \beta_{k-1} \Big{(}\alpha +\sum_{i=1}^{k-1}\frac{\beta_i}{2}\Big{)}<br />
+\end{align*} \begin{align*}<br />
+\Delta_k (\alpha^k;\beta_1,\dots ,\beta_k) = k!\beta_1 \cdots \beta_k<br />
+\end{align*}\begin{align*}<br />
+\Delta_{k+1}(\alpha^k; \beta_1, \dots , \beta_{k+1})=0<br />
+\end{align*}などが得られます。</p><p><h3 id="Weylの補題">Weylの補題</h3>Weylの不等式の証明のアイデアは</p>
+
+<ol>
+<li>まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=T%28%5Cphi%20%3BQ%29" alt="T(\phi ;Q)"/>と前進差分をつなげる式を証明する(Weylの補題)。</li>
+<li>前進差分を繰り返して多項式 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi" alt="\phi"/>の次数を1次まで落とす。</li>
+<li>1次多項式についてはProp3の式\eqref{weyl 4}を用いることでWeylの不等式を得る。</li>
+</ol><p>というストーリーからなります。ここでは一つ目のステップで <img src="https://chart.apis.google.com/chart?cht=tx&chl=T%28%5Cphi%20%3BQ%29" alt="T(\phi ;Q)"/>を前進差分とつなげるために必要なWeylの補題を証明します。</p><p><div class="box"><span class="box-title">Lem5(Weylの補題)</span><p>任意の関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi" alt="\phi"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%2Cj%20%5Cin%20%5Cmathbb%7BN%7D" alt="Q,j \in \mathbb{N}"/>に対して<br />
+\begin{align}<br />
+{|}T(\phi ; Q)|^{2^j} \le (2Q)^{2^j-j-1}\sum_{\substack{h_1,\dots ,h_j \\ |h_i|{<}Q \; (\forall i)}}T_j(\phi; h_1,\dots ,h_j) \label{weyl 7}<br />
+\end{align}が成立。ここで<br />
+\begin{align*}<br />
+T_j(\phi; h_1,\dots ,h_j) := \sum_{x\in I_j(h_1,\dots ,h_j)}e\Big{(}\Delta_j\big{(}\phi (x);h_1,\dots ,h_j\big{)}\Big{)}<br />
+\end{align*}であり、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20I_j%28h_1%2C%5Cdots%20%2Ch_j%29" alt=" I_j(h_1,\dots ,h_j)"/>は<br />
+\begin{align*}<br />
+I_1(h_1) \subset [1,Q]<br />
+\end{align*}\begin{align*}<br />
+I_j (h_1,\dots ,h_j) \subset I_{j-1}(h_1, \dots ,h_{j-1})<br />
+\end{align*}を満たすある区間である。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>に関する帰納法で証明する。まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3D1" alt="j=1"/>のときは<br />
+\begin{align*}<br />
+{|}T(\phi ;Q)|^2 = \sum_{h_1=1}^Q \sum_{x=1}^Q e(\phi (h_1)-\phi (x))<br />
+\end{align*}<img src="https://chart.apis.google.com/chart?cht=tx&chl=h_1%20%5Cto%20h_1%2Bx" alt="h_1 \to h_1+x"/>と変数変換すると<br />
+\begin{align*}<br />
+=\sum_{x=1}^Q \sum_{h_1=1-x}^{Q-x} e\big{(}\Delta_1(\phi (x);h_1)\big{)}<br />
+\end{align*}和の順序を交換すれば<br />
+\begin{align*}<br />
+=\sum_{h_1=1-Q}^{Q-1} \sum_{\substack{1 \le x \le Q \\ 1-h_1 \le x \le Q-h_1}}e\big{(}\Delta_1(\phi (x);h_1)\big{)}<br />
+\end{align*}となるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=I_1%28h_1%29%3D%5B1%2CQ%5D%20%5Ccap%20%5B1-h_1%2CQ-h_1%5D%20" alt="I_1(h_1)=[1,Q] \cap [1-h_1,Q-h_1] "/>と置けば<br />
+\begin{align*}<br />
+=\sum_{|h_1| {<} Q} \sum_{x \in I_1(h_1)}e\big{(}\Delta_1(\phi (x);h_1)\big{)}=\sum_{|h_1| {<}Q} T_1(\phi ;h_1)<br />
+\end{align*}が得られる。次に<img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>で成立していると仮定すると<br />
+\begin{align}<br />
+{|}T(\phi; Q)|^{2^{j+1}} \le (2Q)^{2^{j+1}-2j-2}\Big{(}\sum_{\substack{h_1,\dots ,h_k \\ |h_i| {<} Q \; (\forall i)}}T_j(\phi; h_1,\dots ,h_j) \Big{)}^2 \label{weyl 8}<br />
+\end{align}と評価できる。和の部分はCauchyの不等式を用いれば<br />
+\begin{align*}<br />
+&\Big{(}\sum_{\substack{h_1,\dots ,h_k \\ |h_i| {<} Q \; (\forall i)}}T_j(\phi; h_1,\dots ,h_j) \Big{)}^2 \\<br />
+&\le \Big{(}\sum_{\substack{h_1,\dots ,h_k \\ |h_i| {<} Q \; (\forall i)}}1\Big{)}\cdot \Big{(}\sum_{\substack{h_1,\dots ,h_k \\ |h_i| {<} Q \; (\forall i)}}|T_j(\phi; h_1,\dots ,h_j) |^2 \Big{)} \\<br />
+&\le (2Q)^j \sum_{\substack{h_1,\dots ,h_k \\ |h_i| {<} Q \; (\forall i)}}|T_j(\phi; h_1,\dots ,h_j) |^2<br />
+\end{align*}であるからこれを\eqref{weyl 8}に代入して<br />
+\begin{align}<br />
+{|}T(\phi; Q)|^{2^{j+1}} \le  (2Q)^{2^{j+1}-j-2}\sum_{\substack{h_1,\dots ,h_k \\ |h_i| {<} Q \; (\forall i)}}|T_j(\phi; h_1,\dots ,h_j) |^2 \label{weyl 9}<br />
+\end{align}を得る。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=T_j" alt="T_j"/>の定義から<br />
+\begin{align*}<br />
+&{|}T_j(\phi; h_1,\dots ,h_j) |^2 \\<br />
+&= \sum_{h_{j+1} \in I_j(h_1,\dots ,h_j)}\sum_{x \in I_j (h_1,\dots ,h_j)}e\Big{(}\Delta_j \big{(} \phi (h_{j+1})-\phi (x);h_1, \dots h_j \big{)}\Big{)}<br />
+\end{align*}であり<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20h_%7Bj%2B1%7D%20%5Cto%20h_%7Bj%2B1%7D%2Bx" alt=" h_{j+1} \to h_{j+1}+x"/>と変数変換すれば前進差分の定義より<br />
+\begin{align*}<br />
+=\sum_{x \in I_j (h_1,\dots ,h_j)} \sum_{h_{j+1}+x \in I_j (h_1,\dots ,h_j)}e\Big{(}\Delta_{j+1}\big{(} \phi (x);h_1,\dots ,h_{j+1} \big{)}\Big{)}<br />
+\end{align*}さらに定義(と帰納法の仮定)より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20I_j%20%5Csubset%20%5B1%2CQ%5D%20" alt=" I_j \subset [1,Q] "/>であるから和の順序を交換して<br />
+\begin{align*}<br />
+=\sum_{h_{j+1}=1-Q}^{Q-1} \sum_{\substack{x \in I_j (h_1,\dots ,h_j)\\ x+h_{j+1} \in I_j (h_1,\dots ,h_j)}}e\Big{(}\Delta_{j+1}\big{(} \phi (x);h_1,\dots ,h_{j+1} \big{)}\Big{)}<br />
+\end{align*}を得る。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=I_%7Bj%2B1%7D%28h_1%2C%5Cdots%20%2Ch_%7Bj%2B1%7D%29%3A%3DI_j%28h_1%2C%5Cdots%20%2Ch_j%29%20%5Ccap%20%5C%7Bx%20%7C%20x%2Bh_%7Bj%2B1%7D%20%5Cin%20I_j%28h_1%2C%5Cdots%20%2Ch_j%29%20%5C%7D" alt="I_{j+1}(h_1,\dots ,h_{j+1}):=I_j(h_1,\dots ,h_j) \cap \{x | x+h_{j+1} \in I_j(h_1,\dots ,h_j) \}"/><br />
+と定めて\eqref{weyl 9}に代入すれば主張の式\eqref{weyl 7}が得られる。(QED)</p><p><h3 id="Weylの不等式の証明">Weylの不等式の証明</h3>最後に一つ補題を示したのち、Weylの不等式Thm2の証明に取り掛かります。</p><p><div class="box"><span class="box-title">Lem6</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=X%2CY%20%5Cge%201" alt="X,Y \ge 1"/>とし実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>と既約分数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Fq" alt="a/q"/>は不等式\eqref{weyl 2}を満たすとする。このとき<br />
+\begin{align*}<br />
+S=\sum_{x\le X}\min \Big{\{ }\frac{XY}{x}, \| \alpha x \|^{-1} \Big{ \} }<br />
+\end{align*}と置くと<br />
+\begin{align}<br />
+S \ll XY\Big{(} \frac{1}{q}+\frac{1}{Y}+\frac{q}{XY} \Big{)} \log (2 Xq)<br />
+\end{align}が成立する。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=S" alt="S"/>における和をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の剰余類ごとに分けることで<br />
+\begin{align*}<br />
+S&=\sum_{r=1}^q \sum_{\substack{x \equiv r \; (q) \\ x \le X}}\min \Big{\{ }\frac{XY}{x}, \| \alpha x \|^{-1} \Big{ \} } \\<br />
+&=\sum_{r=1}^q \sum_{0 \le j \le (X-r)/q} \min \Big{\{ }\frac{XY}{qj+r}, \| \alpha (qj+r)\|^{-1} \Big{ \} } \\<br />
+&\le \sum_{0\le j \le X/q} \sum_{r=1}^q \min \Big{\{ }\frac{XY}{qj+r}, \| \alpha (qj+r)\|^{-1} \Big{ \} }<br />
+\end{align*}と評価できる。次に不等式\eqref{weyl 2}をモチベーションに<br />
+\begin{align*}<br />
+\alpha (qj+r) &= \alpha q j +\alpha r - \frac{a}{q}r +\frac{a}{q}r \\<br />
+&=\frac{\alpha q^2j +ar}{q} + \frac{(\alpha q^2 - aq)r}{q^2}<br />
+\end{align*}と変形し <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_j%3D%5B%20%5Calpha%20q%5E2j%20%5D%2C%20%5Ctheta%20%3D%20%5Calpha%20q%5E2%20-aq%20" alt="y_j=[ \alpha q^2j ], \theta = \alpha q^2 -aq "/>と置けば<br />
+\begin{align*}<br />
+\alpha (qj+r)=\frac{y_j+ar}{q}+\frac{ \{\alpha q^2 j \} }{q}+ \frac{\theta r}{q^2}<br />
+\end{align*}と書ける。<img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3D0" alt="j=0"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=r%20%5Cle%20q%2F2" alt="r \le q/2"/>のときはProp1の(4)から<br />
+\begin{align*}<br />
+\| \alpha r \| \ge \Big{\|} \frac{ar}{q} \Big{\|} - \Big{\|} \frac{\theta r}{q^2} \Big{\|}<br />
+\end{align*}Prop1の(5)と不等式\eqref{weyl 2}より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20%5Ctheta%20r%20%2Fq%5E2%20%5C%7C%20%5Cle%201%2F2q" alt="\| \theta r /q^2 \| \le 1/2q"/>であるから<br />
+\begin{align*}<br />
+\ge \Big{\|} \frac{ar}{q} \Big{\|} - \frac{1}{2q}<br />
+\end{align*} Prop1の(6)より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5C%7C%20ar%2Fq%20%5C%7C%20%5Cge%201%2Fq" alt=" \| ar/q \| \ge 1/q"/>だから<br />
+\begin{align}<br />
+\ge \frac{1}{2}\Big{\|} \frac{ar}{q} \Big{ \|} \label{weyl 11}<br />
+\end{align}と評価できる。次に各 <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%20%5Cge%200" alt="j \ge 0"/>に対して\eqref{weyl 11}と同種の不等式<br />
+\begin{align}<br />
+\| \alpha (qj +r) \| \ge \frac{1}{2} \Big{\|} \frac{y_j+ar}{q}\Big{\|} \label{weyl 12}<br />
+\end{align}が成立するかどうかを考える。もし\eqref{weyl 12}が成立しない、つまり<br />
+\begin{align*}<br />
+\| \alpha (qj +r) \| {<} \frac{1}{2} \Big{\|} \frac{y_j+ar}{q}\Big{\|}<br />
+\end{align*}となっていると仮定すると <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3D0" alt="j=0"/>のときと同様の議論により<br />
+\begin{align*}<br />
+\frac{1}{2}\Big{\|} \frac{y_j+ar}{q}\Big{\|} {<} \Big{\|} \frac{ \{\alpha q^2 j \} }{q}+ \frac{\theta r}{q^2} \Big{\|}<br />
+\end{align*}さらにProp1の(7)に注意して<br />
+\begin{align*}<br />
+\le \frac{1}{q}+\frac{1}{2q} = \frac{3}{2q}<br />
+\end{align*}が成立。つまり\eqref{weyl 12}が成立しないなら<br />
+\begin{align}<br />
+\Big{\|} \frac{y_j+ar}{q}\Big{\|} {<}\frac{3}{q} \label{weyl 13}<br />
+\end{align}が成立する。今、<img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>は<img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>と互いに素であることより <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_j%2Bar%20%5C%3B%20%281%5Cle%20r%20%5Cle%20q%29" alt="y_j+ar \; (1\le r \le q)"/>は法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の完全剰余系である。したがって\eqref{weyl 13}が成立するような <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>によらず多くとも五つしか存在しない。また <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%20%3E%200" alt="j &gt; 0"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20qj%2Br%20%5Cge%20qj%20%3E0" alt=" qj+r \ge qj &gt;0"/>である。以上の議論よりSの和を</p>
+
+<ul>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3D0" alt="j=0"/>かつ\eqref{weyl 12}が成立しない <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/> (このとき<img src="https://chart.apis.google.com/chart?cht=tx&chl=r%20%3Eq%2F2" alt="r &gt;q/2"/>)</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3D0" alt="j=0"/>かつ\eqref{weyl 12}が成立する <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=j%5Cge%201" alt="j\ge 1"/>かつ \eqref{weyl 12}が成立しない <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=j%20%5Cge%201" alt="j \ge 1"/>かつ\eqref{weyl 12}が成立する <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/></li>
+</ul><p>の四つに分けて評価すれば<br />
+\begin{align*}<br />
+S \ll &\frac{XY}{q} +\sum_{1\le r \le q-1}\Big{\|} \frac{ar}{q} \Big{\|}^{-1}\\<br />
+&+\sum_{1 \le j \le X/q}\frac{XY}{qj} + \sum_{1 \le j \le X/q} \sum_{\substack{r=1 \\ q \nmid y_j+ar }}^q \Big{\|} \frac{y_j+ar}{q} \Big{\|}^{-1} <br />
+\end{align*} を得る。さらに各項は<br />
+\begin{align*}<br />
+&\mathrm{第2項} \le \sum_{r=1}^{q-1}\Big{\|} \frac{ar}{q} \Big{\|}^{-1}\ll \sum_{1\le h \le q/2} \frac{q}{h}\\<br />
+&\mathrm{第3項} \le \frac{XY}{q}\sum_{1\le j \le X} \frac{1}{j}\\<br />
+&\mathrm{第4項} \ll \sum_{1\le j\le X/q} \sum_{1\le h \le q/2} \frac{q}{h} \le \frac{X}{q} \sum_{1\le h \le q/2} \frac{q}{h} <br />
+\end{align*}と評価できるから<br />
+\begin{align*}<br />
+S &\ll \frac{XY}{q}\log (2X) +q \log (2q) + X\log (2q) \\<br />
+&\ll XY\Big{(} \frac{1}{q}+ \frac{1}{Y} +\frac{q}{XY} \Big{)}\log (2Xq)<br />
+\end{align*}が得られる。(QED)</p><p>それではWeylの不等式の証明を行います。</p><p><u>Weylの不等式Thm2の証明</u> 目標の不等式\eqref{weyl 3}を示すためには<br />
+\begin{align*}<br />
+{|}T(\phi ;Q)|^{2^{k-1}} \ll_k Q^{2^{k-1}+\varepsilon }\Big{(}\frac{1}{q}+\frac{1}{Q}+\frac{q}{Q^k}\Big{)}<br />
+\end{align*}を示せばよい。Weylの補題Lem5を <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3Dk-1" alt="j=k-1"/>として用いれば<br />
+\begin{align}<br />
+{|}T(\phi ;Q)|^{2^{k-1}} \ll_k Q^{2^{k-1}-k}\sum_{\substack{h_1,\dots , h_{k-1} \\ |h_i| {<} Q \; (\forall i)}}T_{k-1} (\phi ; h_1,\dots ,h_{k-1}) \label{weyl 14}<br />
+\end{align}が得られる。ここで和の部分は <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%3Dk%21h_1%5Ccdots%20h_%7Bk-1%7D%2C%20I_%7Bk-1%7D%3DI_%7Bk-1%7D%28h_1%2C%5Cdots%20%2Ch_%7Bk-1%7D%29" alt="h=k!h_1\cdots h_{k-1}, I_{k-1}=I_{k-1}(h_1,\dots ,h_{k-1})"/>と置けば具体的に <br />
+\begin{align*}<br />
+\sum_{\substack{h_1,\dots , h_{k-1} \\ |h_i| {<} Q \; (\forall i)}}\sum_{x\in I_{k-1}}e \Big{(}h \alpha \big{(}x+\sum_{i=1}^{k-1} \frac{h_i}{2}\big{)}+\frac{(k-1)!}{k!}h \alpha_1 \Big{)} <br />
+\end{align*}と書くことができる。この和のうち <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%3D0" alt="h=0"/>となる項の影響は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CI_%7Bk-1%7D%7C%20%5Cle%20Q" alt="|I_{k-1}| \le Q"/>に注意すれば<br />
+\begin{align}<br />
+\ll Q\sum_{\substack{ h_1, \dots ,h_{k-1} \\ |h_i| < Q \; (\forall i) \\ h=0}} \ll Q^{k-1} \label{weyl 15}<br />
+\end{align} <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%5Cneq%200" alt="h\neq 0"/>となる項の影響はProp3(及びその後の系)より<br />
+\begin{align*}<br />
+\ll \sum_{\substack{ h_1, \dots ,h_{k-1} \\ |h_i| < Q \; (\forall i) \\ h\neq 0}} \min \{Q, \| \alpha h \| \}^{-1}<br />
+\end{align*}となる。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20%5Calpha%20h%5C%7C%20%3D%5C%7C%20-%5Calpha%20h%20%5C%7C" alt="\| \alpha h\| =\| -\alpha h \|"/>に注意して <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5Cle%20h%20%5Cle%20k%21Q%5E%7Bk-1%7D" alt="1 \le h \le k!Q^{k-1}"/>の和にまとめなおせば<br />
+\begin{align*}<br />
+\ll \sum_{h=1}^{k!Q^{k-1}}\rho (h) \min  \{Q, \| \alpha h \| \}^{-1}<br />
+\end{align*}ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%28h%29" alt="\rho (h)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=h" alt="h"/>に対して<br />
+\begin{align*}<br />
+k!h_1 \cdots h_{k-1} =h , |h_i| {<}Q<br />
+\end{align*}を満たす整数の組 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h_1%2C%20%5Cdots%20%2Ch_%7Bk-1%7D" alt="h_1, \dots ,h_{k-1}"/>の個数である。<img src="https://chart.apis.google.com/chart?cht=tx&chl=h_i" alt="h_i"/>の正負の符号の選び方は高々 <img src="https://chart.apis.google.com/chart?cht=tx&chl=O_k%281%29" alt="O_k(1)"/>個なので約数関数の評価を考えれば<a href="#f-3bcf37af" name="fn-3bcf37af" title="参照:[https://www.mathnote.info/entry/the-number-of-product-expression:title]
+">*2</a>\begin{align*}<br />
+\rho (h) \ll d (h) \ll h^{\varepsilon /(k-1)}<br />
+\end{align*}となるから結局 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%5Cneq%200" alt="h\neq 0"/>なる項の影響は<br />
+\begin{align}<br />
+\ll Q^{\varepsilon} \sum_{h=1}^{k!Q^{k-1}}\min \{Q, \| \alpha h \| \}^{-1} \label{weyl 16}<br />
+\end{align}となる。評価\eqref{weyl 15} \eqref{weyl 16}を\eqref{weyl 14}に代入すれば<br />
+\begin{align*}<br />
+{|}T(\phi ;Q)|^{2^{k-1}} &\ll_k Q^{2^{k-1}-k+\varepsilon} \Big{(}Q^{k-1}+\sum_{h=1}^{k!Q^{k-1}} \min \{ Q, \| \alpha h \|^{-1} \} \\<br />
+& \ll Q^{2^{k-1}-k+\varepsilon} \Big{(}Q^{k-1}+\sum_{h=1}^{k!Q^{k-1}} \min \Big{\{} \frac{k!Q^k}{h}, \| \alpha h \|^{-1} \Big{ \} } \Big{)}<br />
+\end{align*}最後の和にLem6を <img src="https://chart.apis.google.com/chart?cht=tx&chl=X%3Dk%21Q%5E%7Bk-1%7D%2CY%3DQ" alt="X=k!Q^{k-1},Y=Q"/>として適用すれば<br />
+\begin{align*}<br />
+\ll Q^{2^{k-1}+\varepsilon} \Big{(}\frac{1}{q}+\frac{1}{Q}+\frac{q}{Q^k} \Big{)} \log (2qQ^{k-1})<br />
+\end{align*}が得られる。ここでもし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%20%3C%20Q%5Ek" alt="q &lt; Q^k"/>と仮定するなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog%20%282qQ%5E%7Bk-1%7D%29%20%5Cll%20Q%5E%7B%5Cvarepsilon%7D" alt="\log (2qQ^{k-1}) \ll Q^{\varepsilon}"/>となるので<br />
+\begin{align*}<br />
+\ll Q^{2^{k-1}+2\varepsilon} \Big{(}\frac{1}{q}+\frac{1}{Q}+\frac{q}{Q^k} \Big{)}<br />
+\end{align*}となり証明が完了する。一方 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5Cge%20Q%5Ek" alt="q\ge Q^k"/>なら先の議論よりWeylの不等式は自明に成立。以上よりThm2が証明された。(QED)</p><p><h3 id="参考文献">参考文献</h3><b>The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)","b":"","t":"black \u0026 white illustrations","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ZAW0MBM1L.jpg","\/312aq7M6cwL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0521573475","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"usxmb","s":"l"});</script><div id="msmaflink-usxmb">リンク</div></p><div class="footnote">
+<p class="footnote"><a href="#fn-17e661d7" name="f-17e661d7" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:
+<a href="https://mathtrain.jp/jordan">&#x30B8;&#x30E7;&#x30EB;&#x30C0;&#x30F3;&#x306E;&#x4E0D;&#x7B49;&#x5F0F;&#x3068;&#x305D;&#x306E;&#xFF13;&#x901A;&#x308A;&#x306E;&#x8A3C;&#x660E; | &#x9AD8;&#x6821;&#x6570;&#x5B66;&#x306E;&#x7F8E;&#x3057;&#x3044;&#x7269;&#x8A9E;</a>
+</span></p>
+<p class="footnote"><a href="#fn-3bcf37af" name="f-3bcf37af" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:<a href="https://www.mathnote.info/entry/the-number-of-product-expression">&#x81EA;&#x7136;&#x6570;&#x3092;&#x3044;&#x304F;&#x3064;&#x304B;&#x306E;&#x81EA;&#x7136;&#x6570;&#x306E;&#x7A4D;&#x3067;&#x8868;&#x3059;&#x65B9;&#x6CD5;&#x306E;&#x6570;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>
+</span></p>
+</div>
+  </article>
+</body>
+</html>

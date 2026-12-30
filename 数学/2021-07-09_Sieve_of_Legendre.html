@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legendreの篩と篩法入門</title>
+  <meta name="date" content="07/09/2021 12:00:00">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="Sieve_of_Legendre">
+  <meta name="category" content="素数">
+  <meta name="category" content="解析的整数論">
+  <meta name="category" content="篩法">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Legendreの篩と篩法入門</h1>
+      <div class="meta">Date: 07/09/2021 12:00:00 | Status: Publish | Category: 素数, 解析的整数論, 篩法</div>
+    </header>
+<p>前回はEratosthenesの篩について考えました。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2FEratosthenes_sieve" title="Eratosthenesの篩(ふるい)と篩法 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/Eratosthenes_sieve">mathnote.info</a></cite><br />
+今回はEratosthenesの篩における”素数をふるい出す”という操作のLegendreによる数式表現を与え、篩が双子素数やGoldbach予想などと関連する様子を紹介します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#素数の場合">素数の場合</a></li>
+    <li><a href="#Legendreによる定式化">Legendreによる定式化</a></li>
+    <li><a href="#素数の場合2">素数の場合(2)</a></li>
+    <li><a href="#Legendreの篩の欠点">Legendreの篩の欠点</a></li>
+    <li><a href="#双子素数の場合">双子素数の場合</a></li>
+    <li><a href="#Goldbach予想の場合">Goldbach予想の場合</a></li>
+    <li><a href="#篩法とはなにか">篩法とはなにか</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3>篩法の入門的なテキストをいくつか紹介します。とくにHalberstam&Richertは篩法の伝統的なテキストで、リーズナブルなうえに情報量が豊富でkindre版もあるのでおすすめです。日本語だと内山先生のテキストが有名ですが絶版のようなので図書館の蔵書検索のリンクを載せておきます。</p><p><b>(1)Sieve Methods (Dover Books on Mathematics) (English Edition)</b></p><p><b>kindre版</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"Sieve Methods (Dover Books on Mathematics) (English Edition)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/416fErLbmYL._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/B00F0WWKNS","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/B00F0WWKNS","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/Sieve%20Methods%20(Dover%20Books%20on%20Mathematics)%20(English%20Edition)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=Sieve%20Methods%20(Dover%20Books%20on%20Mathematics)%20(English%20Edition)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"IjKro","s":"l"});</script><div id="msmaflink-IjKro">リンク</div></p><p><b>ペーパーバック版</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"Sieve Methods (Dover Books on Mathematics)","b":"Dover Publications","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/413ZtfjwulL._SL500_.jpg","\/31RpgWA6pvL._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0486479390","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/0486479390","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/Sieve%20Methods%20(Dover%20Books%20on%20Mathematics)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=Sieve%20Methods%20(Dover%20Books%20on%20Mathematics)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"xIY1N","s":"l"});</script><div id="msmaflink-xIY1N">リンク</div></p><p><b>(2)Sieves in Number Theory (A Series of Modern Surveys in Mathematics, 43)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"Sieves in Number Theory (Ergebnisse der Mathematik und ihrer Grenzgebiete. 3. Folge \/ A Series of Modern Surveys in Mathematics, 43)","b":"Springer","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/319f7fVXCkL._SL500_.jpg","\/21Ym2n2TtFL._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/3642074952","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/3642074952","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/Sieves%20in%20Number%20Theory%20(Ergebnisse%20der%20Mathematik%20und%20ihrer%20Grenzgebiete.%203.%20Folge%20%2F%20A%20Series%20of%20Modern%20Surveys%20in%20Mathematics%2C%2043)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=Sieves%20in%20Number%20Theory%20(Ergebnisse%20der%20Mathematik%20und%20ihrer%20Grenzgebiete.%203.%20Folge%20%2F%20A%20Series%20of%20Modern%20Surveys%20in%20Mathematics%2C%2043)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"PPdOf","s":"l"});</script><div id="msmaflink-PPdOf">リンク</div></p><p><b>(3)内山三郎 素数の分布(宝文館出版)</b><br />
+<a href="https://ci.nii.ac.jp/ncid/BN06333282">CiNii &#x56F3;&#x66F8; - &#x7D20;&#x6570;&#x306E;&#x5206;&#x5E03;</a></p><p><h3 id="素数の場合">素数の場合</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5Cge2" alt="x\ge2"/>とします。Eratosthenesの篩によって次の同値性が保証されます。</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csqrt%7Bx%7D%20%5C%3B%20%7B%3C%7D%5C%3B%20n%5Cle%20x" alt="\sqrt{x} \; {&lt;}\; n\le x"/>が素数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cle%20%5Csqrt%7Bx%7D" alt="p\le \sqrt{x}"/>なる任意の素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>と互いに素</li>
+</ol><p>後の応用を考えて変数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=z" alt="z"/>を導入します。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csqrt%7Bx%7D%20%5Cle%20z%20%3C%20x" alt="\sqrt{x} \le z &lt; x"/>を仮定すると次の同値性がわかります。</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5C%3B%7B%3C%7D%5C%3Bn%20%5Cle%20x" alt="z\;{&lt;}\;n \le x"/>が素数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cle%20z" alt="p\le z"/>なる任意の素数<img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>と互いに素</li>
+</ol><p>さらに<img src="https://chart.apis.google.com/chart?cht=tx&chl=P%28z%29" alt="P(z)"/>を<br />
+\begin{equation*}<br />
+P(z)=\prod_{\substack{p\; : \; \mathbb{素数}\\ p \le z }}p <br />
+\end{equation*}と定めれば最後の条件は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2CP%28z%29%29%3D1" alt="(n,P(z))=1"/>と同値です。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%28x%29" alt="\pi(x)"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>以下の素数の個数とすると<br />
+\begin{equation}<br />
+\pi(x)-\pi(z)+1=\sum_{(n,P(z))=1}1 \quad (\sqrt{x} < z \le x)　\label{Le1}<br />
+\end{equation}と書くことができます。ここで左辺の1は右辺の和において <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3D1" alt="n=1"/>を足してしまう分を調節するための項です。こうして得られた<b>\eqref{Le1}はEratosthenesの篩のもっともシンプルな数式化</b>と考えられます。</p><p>続いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%20%5Cle%20z%20%5Cle%20%5Csqrt%7Bx%7D" alt="2 \le z \le \sqrt{x}"/>の場合を考えます。この場合は<br />
+\begin{equation*}<br />
+\sum_{(n,P(z))=1}1 = 1+\sum_{\substack{z{<} n \le x \\ (n,P(z))=1}}1 \ge 1+\pi(x)-\pi(z)<br />
+\end{equation*}となるので<br />
+\begin{equation}<br />
+\pi(x)-\pi(z)+1 \le \sum_{(n,P(z))=1}1 \quad (2\le z\le \sqrt{x}) \label{Le2}<br />
+\end{equation}が得られます。</p><p>以上の議論からEratosthenesの篩を素数に用いる際<br />
+\begin{equation*}<br />
+\sum_{(n,P(z))=1}1<br />
+\end{equation*}を調べる必要があることがわかりました。</p><p><h3 id="Legendreによる定式化">Legendreによる定式化</h3>より一般の場合を考察するために整数列 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を考えます。この <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>は篩にかける数表に対応していて、同じ整数が複数回現れても良いこととします。さらに整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>に対し<br />
+\begin{align*}<br />
+&S(\mathcal{A},z)=\sum_{\substack{a\in \mathcal{A} \\ (a,P(z))=1}}1 \\<br />
+&\mathcal{A}_d =\{ a \in \mathcal{A} | a\equiv 0 \; （\mathbb{mod} \; d)\}<br />
+\end{align*}と定めます<a href="#f-02508fd7" id="fn-02508fd7" name="fn-02508fd7" title="[tex:\mathcal{A}]を篩にかけるとはすなわち [tex:S(\mathcal{A},z)]を考察することである。その意味で [tex:S]を [tex:\mathcal{A}]を引数に持つSieving function(直訳は篩関数)などと呼ぶことがある。">*1</a>。目標は <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>の評価です。</p><p>Legendreによる定式化を導入するためにMöbius関数<br />
+\begin{align*}<br />
+\mu(n)=<br />
+\begin{cases}<br />
+1 \quad &(n=1)\\<br />
+0 \quad &(\exists p \; \mathrm{s.t.} \; p^2|n) \\<br />
+(-1)^k \quad &(n=p_1 \cdots p_k,\; p_i \neq p_j \; (i\neq j)) <br />
+\end{cases}<br />
+\end{align*}を用います。ここで定義中の <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_i" alt="p_i"/>は素数です。</p><p><div class="box"><span class="box-title">Lemma1(Möbius関数の基本公式)</span><p>\begin{equation*}<br />
+\sum_{d|n}\mu (d)=<br />
+\begin{cases}<br />
+1 \quad &(n=1)\\<br />
+0 \quad &(n>1)<br />
+\end{cases}<br />
+\end{equation*}</p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3D1" alt="n=1"/>のときは明らか。<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3E1" alt="n&gt;1"/>のときはMöbiusの定義から <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3Dp_1%5Ccdots%20p_k%2C" alt="n=p_1\cdots p_k,"/> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28p_i%20%5Cneq%20p_j%2C%20%5C%3B%20i%5Cneq%20j%29" alt=" (p_i \neq p_j, \; i\neq j)"/>と素因数分解できるときに示せば十分である。このとき約数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7Cn" alt="d|n"/>の選び方は <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個の素因数の中から <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%5Cle%20m%20%5Cle%20k" alt="0\le m \le k"/>個選ぶ組み合わせの数だけある。<img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>の素因数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>個のとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28d%29%3D%28-1%29%5Em" alt="\mu(d)=(-1)^m"/>なので二項定理を用いれば<br />
+\begin{align*}<br />
+\sum_{d|n}\mu(d)=\sum_{m=0}^k\binom{k}{m}(-1)^m =(1-1)^k =0<br />
+\end{align*}となり主張が示される。(QED)</p><p>次の定理がLegendreによるEratosthenesの篩の定式化で、一般にLegendreの篩と呼ばれるものです<a href="#f-f11223db" id="fn-f11223db" name="fn-f11223db" title="より多くの条件の下でさらに計算をすすめたものをLegendreの篩と呼ぶ方が一般的だがここではTheorem2をLegendreの篩と呼ぶ。">*2</a>。</p><p><div class="box"><span class="box-title">Theorem2 (Legendreの篩)</span><p>\begin{equation*}<br />
+S(\mathcal{A},z)=\sum_{d|P(z)}\mu (d)|\mathcal{A}_d|<br />
+\end{equation*}</p></div></p><p><u>証明</u> Lemma1を用いれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>は<br />
+\begin{align*}<br />
+S(\mathcal{A},z)=\sum_{\substack{a\in \mathcal{A} \\ (a,P(z))=1}}1=\sum_{a \in \mathcal{A}}\sum_{d|(a,P(z))}\mu (d)<br />
+\end{align*}<img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7C%28a%2CP%28z%29%29%20%5CLeftrightarrow%20d%7Ca%2Cd%7CP%28z%29" alt="d|(a,P(z)) \Leftrightarrow d|a,d|P(z)"/>なので<br />
+\begin{align*}<br />
+=\sum_{a \in \mathcal{A}}\sum_{d|a,P(z)}\mu(d)=\sum_{d|P(z)}\mu(d) \sum_{\substack{a\in \mathcal{A} \\ d|a}}1=\sum_{d|P(z)}\mu(d)|\mathcal{A}_d|<br />
+\end{align*}と計算できる。(QED)</p><p><h3 id="素数の場合2">素数の場合(2)</h3>Legendreの篩を先の素数の場合に用いてみます。つまり<br />
+\begin{equation*}<br />
+\mathcal{A}=\{ n\in \mathbb{N}|1\le n \le x\}<br />
+\end{equation*}の場合を計算します。応用として<br />
+\begin{equation*}<br />
+\pi(x) \ll \frac{x}{\log \log x} \quad (x\to \infty)<br />
+\end{equation*}を導きます。</p><p>これ以降の議論では <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5Cge%202" alt="z\ge 2"/>とし整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28d%29%5Cneq%200" alt="\mu(d)\neq 0"/>を満たすこととします。Legendreの篩よりこの仮定の下でも一般性が保たれています。</p><p><div class="box"><span class="box-title">Prop3</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28d%29%20%5Cneq%200" alt="\mu(d) \neq 0"/>なる任意の整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>に対して<br />
+\begin{equation*}<br />
+{|}\mathcal{A}_d|=\frac{x}{d}+R_d<br />
+\end{equation*}が成立。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=R_d" alt="R_d"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CR_d%7C%5Cle%201" alt="|R_d|\le 1"/>を満たす関数とする。特に<br />
+\begin{equation*}<br />
+S(\mathcal{A},z)=x\prod_{p\le z}\left( 1-\frac{1}{p}\right) +O\left(2^{\pi(z)}\right)<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u> \begin{equation*}<br />
+{|}\mathcal{A}_d|=\sum_{0{<} k \le x/d} 1=\left[ \frac{x}{d} \right]=\frac{x}{d}+\left\{ \frac{x}{d}\right\} <br />
+\end{equation*}より <img src="https://chart.apis.google.com/chart?cht=tx&chl=R_d%3D%5C%7B%20x%2Fd%20%5C%7D" alt="R_d=\{ x/d \}"/>に対して一つ目の等式が従う。これをLegendreの篩に代入すれば<br />
+\begin{align}<br />
+S(\mathcal{A},z)&=\sum_{d|P(z)}\mu(d) \left( \frac{x}{d}+R_d \right)\notag \\<br />
+&=x\sum_{d|P(z)}\frac{\mu(d)}{d} +O\left( \sum_{d|P(z)}1 \right) \label{Le3}<br />
+\end{align}\eqref{Le3}の第一項の和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28d%29" alt="\mu(d)"/>が乗法的なので<br />
+\begin{equation*}<br />
+\sum_{d|P(z)}\frac{\mu(d)}{d}=\prod_{p\le z} \left( 1-\frac{\mu(p)}{p}\right)=\prod_{p\le z}\left(1-\frac{1}{p}\right)<br />
+\end{equation*}と分解できる。第二項は二項定理から<br />
+\begin{equation*}<br />
+\sum_{d|P(z)}1=\sum_{m=0}^{\pi(z)} \binom{\pi(z)}{m} =2^{\pi(z)}<br />
+\end{equation*}と計算できる。したがって\eqref{Le3}は<br />
+\begin{equation*}<br />
+S(\mathcal{A},z)=x\prod_{p\le z}\left( 1-\frac{1}{p}\right) +O\left( 2^{\pi(z)} \right)<br />
+\end{equation*}となる。(QED)</p><p><div class="box"><span class="box-title">Lemma４</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5Cge%202" alt="z\ge 2"/>に対して<br />
+\begin{equation*}<br />
+\prod_{p\le z}\left( 1-\frac{1}{p} \right) \ll \frac{1}{\log z} \quad (z\to \infty)<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u> 逆数を下から評価する。等比数列の和の公式より<br />
+\begin{equation*}<br />
+\prod_{p{<}z} \left( 1-\frac{1}{p}\right)^{-1} =\prod_{p{<}z} \left( 1+\frac{1}{p}+\frac{1}{p^2}+\cdots \right)<br />
+\end{equation*}<br />
+右辺の積を展開して得られる和において、少なくとも <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2Fn%20%5C%3B%20%28n%20%5Cle%20z%29" alt="1/n \; (n \le z)"/>なる項は全て現れるから<br />
+\begin{equation*}<br />
+> \sum_{n\le z} \frac{1}{n} \gg \log z \quad (z\to \infty)<br />
+\end{equation*}となり<a href="#f-b642a870" id="fn-b642a870" name="fn-b642a870" title="最後の不等式は [tex:\sum n^{-1}]と [tex:\int x^{-1}\; dx]を比較すれば得られる。">*3</a>主張が得られる。(QED)</p><p><div class="box"><span class="box-title">Theorem5</span><p>\begin{equation*}<br />
+\pi(x)\ll \frac{x}{\log \log x} \quad (x\to \infty)<br />
+\end{equation*}</p></div></p><p><u>証明</u> \eqref{Le2}より<br />
+\begin{equation*}<br />
+\pi(x) \le S(\mathcal{A},z)+\pi(z)-1 \quad (2\le z <\sqrt{x})<br />
+\end{equation*}Prop3、Prop4及び自明な不等式 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%28z%29%5Cle%20z" alt="\pi(z)\le z"/>を用いれば<br />
+\begin{equation}<br />
+\ll \frac{x}{\log z} +2^z+z \quad (z< \sqrt{x}, z\to \infty) \label{Le4}<br />
+\end{equation}が得られる。この不等式において <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%3D%5Clog%20x" alt="z=\log x"/>と取ると<br />
+\begin{equation*}<br />
+\pi(x) \ll \frac{x}{\log \log x} +x^{\log 2} + \log x<br />
+\end{equation*}したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog%202%3C1" alt="\log 2&lt;1"/>に注意すれば所望の評価が得られる。(QED)</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="Legendreの篩の欠点">Legendreの篩の欠点</h3>Legendreの定式化によってEratosthenesの篩を用いて素数に関する定量的な評価であるTheorem5を得ることができました。しかし一方でTheorem5の評価は<b>実際の素数の個数とくらべて非常に荒い評価</b>になっています。Chebyshevは初等的な方法で<br />
+\begin{equation*}<br />
+\frac{x}{\log x} \ll \pi(x) \ll \frac{x}{\log x}<br />
+\end{equation*}を示していますからLegendreの方法はChebyshevの方法と比較してはるかに劣った評価しか得られないことがわかります。</p><p>Legendreの方法において何が問題になっているかを考えてみます。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%28x%29" alt="\pi(x)"/>の評価のために\eqref{Le4}を用いましたが明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Ez" alt="2^z"/>の項が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%28x%29" alt="\pi(x)"/>の評価を邪魔していることがわかります。例えばChebyshvの評価が得たいのなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%3Dx%5E%7B%5Cvarepsilon%7D" alt="z=x^{\varepsilon}"/>と取りたいものですがこれでは <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Ez" alt="2^z"/>があまりに大きくなりすぎるため有効な結果が得られません。一方で <img src="https://chart.apis.google.com/chart?cht=tx&chl=z" alt="z"/>が小さすぎると今度は <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%2F%5Clog%20z" alt="x/\log z"/>の項が大きくなってしまいます。</p><p>この邪魔な <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Ez" alt="2^z"/>はそもそも\eqref{Le3}における <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum_%7Bd%7CP%28z%29%7D1" alt="\sum_{d|P(z)}1"/>から生じています。<b>この和が長すぎるがゆえに <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5E%7B%5Cpi%28z%29%7D" alt="2^{\pi(z)}"/>が現れてしまう</b>ことで最終的な評価に対する誤差項の影響が大きくなってしまうというわけです。せっかくLegendreの篩という等式が得られているのに、それを単純に用いてしまうと良い評価が得られなくなってしまいます。</p><p>先にネタバレですが、この問題点を解決する方法がBrunの篩と呼ばれるものです。簡単に説明すると<b>BrunはLegendreの篩における等式を不等式に置き換える</b>ことで、Legendreの篩を用いるよりもはるかに良い結果を生み出すことに成功しました。等式を不等式に置き換えると評価が良くなるというなんとも不思議なことが起こるわけです<a href="#f-030f91f6" id="fn-030f91f6" name="fn-030f91f6" title="ちなみに問題によってはLegendreの篩と同等の方法が有効なときもある。例えば[https://en.wikipedia.org/wiki/Vinogradov%27s_theorem:title=三素数定理]のVinogradovによる証明など。">*4</a>。</p><p>Brunの篩についてはいずれ別記事で紹介します。</p><p>(追記)Brunの純正篩についての記事を公開しました<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2FBrun%2527s_pure_sieve" title="Brunの純正篩 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/Brun%27s_pure_sieve">mathnote.info</a></cite></p><p><h3 id="双子素数の場合">双子素数の場合</h3>Legendreによる篩の定式化は数列 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を任意に取ることができるという意味において一般的です。ここでは素数の例を参考にして<b>適切な <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を選択することで <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>が双子素数の個数とつながる</b>様子を計算します。</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が双子素数とは <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2B2" alt="n+2"/>の両方が素数になることを言います。素数の場合と同様にEratosthenesの篩を用いれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csqrt%7Bx%2B2%7D%20%5Cle%20z%20%3C%20x" alt="\sqrt{x+2} \le z &lt; x"/>に対して</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5C%3B%20%7B%3C%7D%5C%3B%20n%20%5Cle%20x" alt="z\; {&lt;}\; n \le x"/>が双子素数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2CP%28z%29%29%3D1" alt="(n,P(z))=1"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2B2%2CP%28z%29%29%3D1" alt="(n+2,P(z))=1"/></li>
+</ol><p>が同値であることがわかります。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=z" alt="z"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2B2" alt="n+2"/>が素数であるかを判定するために <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csqrt%7Bx%2B2%7D%5Cle%20z" alt="\sqrt{x+2}\le z"/>を満たすようにとる必要があります。最後の条件は明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%28n%2B2%29%2CP%28z%29%29%3D1" alt="(n(n+2),P(z))=1"/>と同値です。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi_2%28x%29" alt="\pi_2(x)"/>を<br />
+\begin{align*}<br />
+\pi_2(x)=\# \{ p\le x | p:\mathbf{双子素数} \}<br />
+\end{align*}とし数列 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を<br />
+\begin{equation*}<br />
+\mathcal{A}=\{ n(n+2)| n \le x\}<br />
+\end{equation*}と定めれば<br />
+\begin{equation*}<br />
+\pi_2(x)-\pi_2(z)= S(\mathcal{A},z) \quad (\sqrt{x+2} \le z \;{<} \;x)<br />
+\end{equation*}が得られます<a href="#f-cfe95e5d" id="fn-cfe95e5d" name="fn-cfe95e5d" title="この場合は右辺の和に1が現れないので調節は不要。">*5</a>。</p><p>一方で <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%20%5Cle%20z%20%3C%5Csqrt%7Bx%2B2%7D" alt="2 \le z &lt;\sqrt{x+2}"/>に対しては\eqref{Le2}と同様に<br />
+\begin{equation*}<br />
+\pi_2(x)-\pi_2(z) \le S(\mathcal{A},z)<br />
+\end{equation*}となります。</p><p><div class="box"><span class="box-title">Prop6</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%20%28d%29%20%5Cneq%200" alt="\mu (d) \neq 0"/>なる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>に対して<br />
+\begin{equation*}<br />
+\rho (d)= \# \{ 1\le m \le d| m(m+2)\equiv 0 \;(\mathrm{mod}\; d) \}<br />
+\end{equation*}とする。このとき<br />
+\begin{equation*}<br />
+{|}\mathcal{A}_d|=x\frac{\rho (d)}{d}+R_d<br />
+\end{equation*}が成立する。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=R_d" alt="R_d"/>は<br />
+\begin{equation*}<br />
+{|}R_d|\le \rho (d)\quad (\mu(d)\neq 0)<br />
+\end{equation*}を満たす。</p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Cmathcal%7BA%7D_d%7C" alt="|\mathcal{A}_d|"/>の定義より<br />
+\begin{align*}<br />
+{|}\mathcal{A}_d{|}&=\sum_{\substack{n\le x \\ n(n+2)\equiv 0 \; (\mathrm{mod}\; d)}}1 \\<br />
+&=\sum_{\substack{1\le m \le d \\ m(m+2)\equiv 0 \; (\mathrm{mod}\; d)}}\sum_{\substack{n \le x\\ n \equiv m \; (\mathrm{mod}\; d)}}1 \\<br />
+&= \sum_{\substack{1\le m \le d \\ m(m+2)\equiv 0 \; (\mathrm{mod}\; d)}}\left( \left[ \frac{x-m}{d} \right]+1 \right) \\<br />
+&= \sum_{\substack{1\le m \le d \\ m(m+2)\equiv 0 \; (\mathrm{mod}\; d)}} \left( \frac{x}{d}+r(m) \right)<br />
+\end{align*}と書ける。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=r%28m%29" alt="r(m)"/>は<br />
+\begin{equation*}<br />
+{|}r(m)|=\left| 1- \left\{ \frac{x-m}{d} \right\} -\frac{m}{d} \right| \le 1<br />
+\end{equation*}を満たす。従って<br />
+\begin{equation*}<br />
+R_d= \sum_{\substack{1\le m \le d \\ m(m+2)\equiv 0 \; (\mathrm{mod}\; d)}}r(m)<br />
+\end{equation*}とすれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CR%28d%29%7C%20%5Cle%20%5Crho%28d%29" alt="|R(d)| \le \rho(d)"/>であり<br />
+\begin{equation*}<br />
+{|}\mathcal{A}_d| =x\frac{\rho(d)}{d}+R_d<br />
+\end{equation*}が成立する。(QED)</p><p>この公式をLegendreの篩に代入すれば双子素数の場合も素数と似たような議論ができそうです。そのためには <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>についての乗法性が必要になります。</p><p><div class="box"><span class="box-title">Prop7</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%28d%29" alt="\rho(d)"/>は乗法的な数論的関数である。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1%2Cd_2" alt="d_1,d_2"/>を互いに素な整数とする。Euclidの互除法より <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1x_1%2Bd_2x_2%3D1" alt="d_1x_1+d_2x_2=1"/>となる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=x_1%2Cx_2" alt="x_1,x_2"/>が存在する。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m_1%20%2Cm_2" alt="m_1 ,m_2"/>を<br />
+\begin{equation}<br />
+m_i(m_i+2)\equiv 0 \; (\mathrm{mod}\; d_i ) \quad (i=1,2) \label{Le5}<br />
+\end{equation}を満たす整数とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3Dm_1d_2x_2%2Bm_2d_1x_1" alt="n=m_1d_2x_2+m_2d_1x_1"/>と置く。このとき<br />
+\begin{equation*}<br />
+n\equiv m_i(1-d_ix_i) \equiv m_i \; (\mathrm{mod}\; d_i) \quad (i=1,2)<br />
+\end{equation*}であるから\eqref{Le5}より<br />
+\begin{equation*}<br />
+n(n+2)\equiv 0 \; (\mathrm{mod}\; d_1d_2)<br />
+\end{equation*}が成立する。<br />
+一方で整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%28n%2B2%29%5Cequiv%200%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%20%5C%3B%20d_1d_2%29" alt="n(n+2)\equiv 0 \; (\mathrm{mod} \; d_1d_2)"/>を満たすなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=m_1%3Dm_2%3Dn" alt="m_1=m_2=n"/>とすれば\eqref{Le5}が成立する。さらに<br />
+\begin{equation*}<br />
+m_1d_2x_2+m_2d_1x_1 \equiv n \; ( \mathrm{mod}\; d_1 d_2)<br />
+\end{equation*}が成立する。<br />
+以上よりそれぞれの法における解が一対一に対応するので<br />
+\begin{equation*}<br />
+\rho(d_1d_2)=\rho(d_1)\rho(d_2)<br />
+\end{equation*}が示された<a href="#f-77ce326d" id="fn-77ce326d" name="fn-77ce326d" title="中国剰余定理と同一の議論。">*6</a>。(QED)</p><p>Legendreの篩を用いて素数の場合の計算と同じことを双子素数に対して行ってみます。</p><p><div class="box"><span class="box-title">Theorem8<a href="#f-9117d90d" id="fn-9117d90d" name="fn-9117d90d" title="この結果と後述のTheorem10は素数定理を考えれば文字通り自明な結果。Legendreの篩ではこの程度の結果が限界である。">*7</a></span><p>\begin{equation*}<br />
+\pi_2(x) \ll \frac{x}{(\log\log x)^2} \quad (x\to \infty)<br />
+\end{equation*}</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>の乗法性と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CR_d%7C%5Cle%20%5Crho%28d%29" alt="|R_d|\le \rho(d)"/>を用いればLegendreの篩から<br />
+\begin{align*}<br />
+S(A,z)&= x\sum_{d|P(z)}\frac{\mu(d)\rho(d)}{d}+O\left(\sum_{d|P(z)}\rho(d) \right)<br />
+\end{align*}が成立。簡単に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%282%29%3D1%2C%20%5Crho%28p%29%3D2%20%5C%3B%20%28p%5Cneq%202%29" alt="\rho(2)=1, \rho(p)=2 \; (p\neq 2)"/>がわかるので<br />
+\begin{align*}<br />
+\sum_{d|P(z)}\frac{\mu(d)\rho(d)}{d} &=\frac{1}{2} \prod_{3\le p\le z}\left(1-\frac{2}{p}\right) \\<br />
+&=\frac{1}{2}\prod_{3\le p \le z} \left(1-\frac{1}{(p-1)^2}\right) \left(1-\frac{1}{p}\right)^2\\<br />
+&=2\prod_{3\le p \le z}\left( 1-\frac{1}{(p-1)^2}\right) \prod_{p\le z}\left(1-\frac{1}{p}\right)^2 \\<br />
+&\ll \frac{\mathfrak{S}_2}{(\log z)^2}<br />
+\end{align*}ここで<br />
+\begin{equation*}<br />
+\mathfrak{S}_2=2\prod_{p\ge 3} \left(1-\frac{1}{(p-1)^2}\right)<br />
+\end{equation*}と置いた<a href="#f-99ae772a" id="fn-99ae772a" name="fn-99ae772a" title="[tex:\mathfrak{S}]はフラクトゥールのS。[tex:\mathfrak{S}_2]は定数なのでここでの議論には関係しないが、素数の理論において重要な定数なので明記した。">*8</a>。さらに<br />
+\begin{equation*}<br />
+\sum_{d|P(z)}\rho(d)=\prod_{p\le z} (1+\rho(p)) \le 3^{\pi(z)} \le 3^z<br />
+\end{equation*}が成立する。したがって<br />
+\begin{equation*}<br />
+S(A,z) \ll \mathfrak{S}_2\frac{x}{(\log z)^2}+3^{z}<br />
+\end{equation*}が得られる。先の議論より<br />
+\begin{equation*}<br />
+\pi_2(x) \le S(A,z)+\pi_2(z) \ll \frac{x}{(\log x)^2}+3^{z}+z<br />
+\end{equation*}が成立するので <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%3D%28%5Clog%20x%29%2F%28%5Clog%209%29" alt="z=(\log x)/(\log 9)"/>とすれば所望の評価が得られる。(QED)</p><p>以上で篩を用いて双子素数の評価ができました。しかしヒューリスティックには <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%2B2" alt="p+2"/>が素数である確率は <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2F%5Clog%20x" alt="1/\log x"/>であるため<br />
+\begin{equation*}<br />
+\pi_2(x) \sim \frac{\pi(x)}{\log x} \ll \frac{x}{(\log x)^2}<br />
+\end{equation*}であると期待できます。さらに、証明をすることはできないものの上述の証明において<br />
+\begin{equation*}<br />
+\mathfrak{S}_2\frac{x}{(\log z)^2}<br />
+\end{equation*}の項が <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>の大きさを支配していると期待できます。実際次のような予想があります。</p><p><div class="box"><span class="box-title">Hardy-Lettlewood予想</span><p>\begin{equation*}<br />
+\pi_2(x)\sim \mathfrak{S}_2\frac{x}{(\log x)^2}\quad (x\to \infty)<br />
+\end{equation*}</p></div></p><p>Hardy-Littlewood予想(と素数定理)によると双子素数の素数に対する相対漸近密度は0である<a href="#f-9fda0c92" id="fn-9fda0c92" name="fn-9fda0c92" title="自然数全体において素数が現れることが''レア''であることと同じくらい、素数全体において双子素数が現れることは''レア''と言える">*9</a>、つまり<br />
+\begin{equation*}<br />
+\frac{\pi_2(x)}{\pi(x)}\sim \frac{\mathfrak{S}_2}{\log x} =o(1) \quad (x\to \infty)<br />
+\end{equation*}が得られますがTheorem8からはこれを導出することはできません。</p><p>Theorem8の評価はHardy-Littlewood予想と比較してはるかに弱いものですが、それでも<b>Legendreの篩を発展させれば双子素数を数えることができる</b>という可能性を見出すには十分な結果だと思います。</p><p>コメントとして上述の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D_2" alt="\mathfrak{S}_2"/>は<b>双子素数に対する特異級数</b>と呼ばれる定数です。特異級数は問題設定によって取り換えられますが、いずれも素数分布の理論においてそれ単体が研究対象になる重要な定数です。この後Goldbach予想についても議論しますが、そこでもGoldbach予想に関する特異級数が現れます。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="Goldbach予想の場合">Goldbach予想の場合</h3>つぎに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を取り換えることでGoldbach予想についても篩を用いることができることを紹介します。Goldbach予想とは4以上の任意の偶数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=N" alt="N"/>を<br />
+\begin{equation*}<br />
+N=p+p'<br />
+\end{equation*}と二つの素数の和で表すことができるかという問題です。</p><p>原理的には <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20n%20%20%5Cle%20N" alt="1\le n  \le N"/>に対して<center><img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=N-n" alt="N-n"/>がどちらも素数</center><br />
+となることを確かめれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=N" alt="N"/>を二つの素数の和に分解できることかどうかがわかります。従ってこの場合に篩にかける数列は<br />
+\begin{align*}<br />
+\mathcal{A}=\mathcal{A}(N)=\{ n(N-n)| 1\le n\le N\}<br />
+\end{align*}と定めます。</p><p><div class="box"><span class="box-title">Prop9</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28d%29%5Cneq%200" alt="\mu(d)\neq 0"/>なる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>に対して乗法的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%28d%29" alt="\rho(d)"/>を<br />
+\begin{equation*}<br />
+\rho(d)=\rho_N(d)=\# \{ 1\le m \le d| m(N-m) \equiv 0 \; (\mathrm{mod}\; d)\}<br />
+\end{equation*}とする。このとき<br />
+\begin{equation*}<br />
+{|}\mathcal{A}_d|=N\frac{\rho(d)}{d}+R_d<br />
+\end{equation*}が成立する。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=R_d" alt="R_d"/>は<br />
+\begin{equation*}<br />
+{|}R_d|\le \rho (d) \quad (\mu (d)\neq 0)<br />
+\end{equation*}を満たす。</p></div></p><p><u>証明</u> Prop6 及びProp7と同様に示される。(QED)</p><p>Eratosthenesの篩を用いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=N-n" alt="N-n"/>が素数か判定する場合、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2CN-n%20%3E%5Csqrt%7BN%7D" alt="n,N-n &gt;\sqrt{N}"/>である、つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csqrt%7BN%7D%20%3C%20n%20%3C%20N-%5Csqrt%7BN%7D" alt="\sqrt{N} &lt; n &lt; N-\sqrt{N}"/>であるような <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2CN-n" alt="n,N-n"/>はどちらも素数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%28N-n%29%2CP%28%5Csqrt%7BN%7D%29%29%3D1" alt="(n(N-n),P(\sqrt{N}))=1"/></li>
+</ol><p>が同値です。さらにパラメータ <img src="https://chart.apis.google.com/chart?cht=tx&chl=z" alt="z"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csqrt%7BN%7D%20%5Cle%20z%20%3C%20N%2F2" alt="\sqrt{N} \le z &lt; N/2"/>を満たすようにとれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%20%3C%20n%20%3C%20N-z" alt="z &lt; n &lt; N-z"/>に対して </p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2CN-n" alt="n,N-n"/>がどちらも素数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%28N-n%29%2CP%28z%29%29%3D1" alt="(n(N-n),P(z))=1"/></li>
+</ol><p>が同値になります。つまり<br />
+\begin{equation*}<br />
+S(\mathcal{A},z)=\# \{(p,p')| N=p+p' , p,p' > z\}+O(1)<br />
+\end{equation*}です<a href="#f-e0b291b0" id="fn-e0b291b0" name="fn-e0b291b0" title="この操作については[https://mathnote.info/entry/Eratosthenes_sieve:title]の最後のGifが理解の参考になるかも。">*10</a>。ここで最後の <img src="https://chart.apis.google.com/chart?cht=tx&chl=O%281%29" alt="O(1)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3D1" alt="n=1"/>もしくは <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3DN-1" alt="n=N-1"/>のときに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%28N-n%29%2CP%28z%29%29%3D1" alt="(n(N-n),P(z))=1"/>となる可能性分の誤差です。</p><p>したがって<img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28N%29" alt="G(N)"/>を<br />
+\begin{equation*}<br />
+G(N)=\# \{ (p,p')| N=p+p'\}<br />
+\end{equation*}と定めれば<br />
+\begin{align*}<br />
+G(N)&=S(A,z)+O(1)+\# \{ (p,p')| N=p+p',p\; \mathrm{or} \; p' \le z\} \\<br />
+\\<br />
+&=S(\mathcal{A},z)+O(z) \quad (\sqrt{N}\le z < N/2)<br />
+\end{align*}が成立します。</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5Cle%20%5Csqrt%7BN%7D" alt="z\le \sqrt{N}"/>のときは\eqref{Le2}と同様に<br />
+\begin{align*}<br />
+S(\mathcal{A},z)=\sum_{\substack{z\le n \le N-z \\ (n(N-n),P(z))=1}}1+O(1) \ge G(N)-O(z)<br />
+\end{align*}となります。したがって<br />
+\begin{equation}<br />
+G(N) \le S(\mathcal{A},z) +O(z) \quad (2\le z < N/2) \label{Le6}<br />
+\end{equation}を得ることができます。</p><p>以下Legendreの篩を用いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>を評価しますが、計算の大略はTheorem8とほとんど同じなのでGoldbach予想に関する特異級数の導出のみ確かめていきます。</p><p><div class="box"><span class="box-title">Theorem10</span><p>\begin{equation*}<br />
+G(N) \ll \mathfrak{S}(N) \frac{N}{(\log \log N)^2} \quad (2|N\ge 4)<br />
+\end{equation*}ここで<br />
+\begin{equation*}<br />
+\mathfrak{S}(N)=2\left(\prod_{\substack{p\ge 3 \\ p|N}} \frac{p-1}{p-2} \right)\prod_{p\ge 3} \left( 1-\frac{1}{(p-1)^2} \right)<br />
+\end{equation*}</p></div></p><p><u>証明</u> 素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対して<br />
+\begin{equation*}<br />
+m(N-m)\equiv 0 \; (\mathrm{mod}\; p) \Leftrightarrow m\equiv 0 \; \mathrm{or} \; N-m \equiv 0<br />
+\end{equation*}なので <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7CN" alt="p|N"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Crho%20%28p%29%3D1" alt=" \rho (p)=1"/>でそうでないなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%28p%29%3D2" alt="\rho (p)=2"/>となる。したがってLegendreの篩を用いるときに現れる素数積は<br />
+\begin{align*}<br />
+\prod_{p\le z} \left(1-\frac{\rho(p)}{p} \right)&= \frac{1}{2} \prod_{\substack{3\le p \le z \\ p|N}}\left(1-\frac{1}{p}\right) \prod_{\substack{3\le p\le z  \\ p\nmid N}}\left( 1-\frac{2}{p}\right)\\<br />
+&= \frac{1}{2}\prod_{\substack{3\le p \le z \\ p|N}}\frac{p-1}{p-2} \prod_{3\le p \le z }\left(1-\frac{2}{p}\right)  \\<br />
+&=\frac{1}{2}\prod_{\substack{3\le p \le z \\ p|N}}\frac{p-1}{p-2} \prod_{3\le p \le z }\left(1-\frac{1}{p-1)^2}\right) \\<br />
+&\quad \times \prod_{3\le p \le z}\left(1-\frac{1}{p}\right)^2\\<br />
+&=2\prod_{\substack{3\le p \le z \\ p|N}}\frac{p-1}{p-2} \prod_{3\le p \le z }\left(1-\frac{1}{(p-1)^2}\right) \\<br />
+&\quad \times \prod_{p \le z}\left(1-\frac{1}{p}\right)^2<br />
+\end{align*}したがって<br />
+\begin{align*}<br />
+\prod_{p\le z} \left(1-\frac{\rho(p)}{p} \right) \ll \frac{\mathfrak{S}(N)}{(\log z)^2}<br />
+\end{align*}が成立する。残りの議論はTheorem8と同様に済む。(QED)</p><p>Goldbach予想は偶数が二つの素数の和で書けるかという予想ですが、より強く <img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28N%29" alt="G(N)"/>の漸近式が予想されています。</p><p><div class="box"><span class="box-title">Hardy-Lettlewood予想</span><p>\begin{equation*}<br />
+G(N)\sim \mathfrak{S}(N)\frac{N}{(\log N)^2} \quad (2|N, N\to \infty)<br />
+\end{equation*}</p></div></p><p><h3 id="篩法とはなにか">篩法とはなにか</h3>ここまで素数、双子素数、Goldbach予想について計算してきましたが、総じて次のような問題に集約されます。</p><p><div class="box"><span class="box-title">篩法の問題設定</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を整数列とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D_d%3D%5C%7B%20a%5Cin%20%5Cmathcal%7BA%7D%7C%20a%5Cequiv%200%20%5C%3B%20%28%5Cmathrm%7Bmod%7D%5C%3B%20d%29%5C%7D%20" alt="\mathcal{A}_d=\{ a\in \mathcal{A}| a\equiv 0 \; (\mathrm{mod}\; d)\} "/>とする。さらにある <img src="https://chart.apis.google.com/chart?cht=tx&chl=X%3E0" alt="X&gt;0"/>と乗法的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%28d%29" alt="\rho (d)"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CR_d%7C%20%5Cle%20%5Crho%28d%29" alt="|R_d| \le \rho(d)"/>を満たす関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=R_d" alt="R_d"/>に対して<br />
+\begin{equation*}<br />
+{|} \mathcal{A}_d|=\frac{\rho(d)}{d} X+R_d \quad (\mu(d) \neq 0)<br />
+\end{equation*}が成立していると仮定する。このとき<br />
+\begin{equation*}<br />
+S(\mathcal{A},z)=\sum_{\substack{a\in \mathcal{A}\\ (a,P(z))=1}}1=\sum_{d|P(z)}\mu(d)|\mathcal{A}_d|<br />
+\end{equation*}の良い評価を得よ。</p></div></p><p>これが最も基本的な問題設定であり、この問題に取り組む過程で篩法は一大理論として発展していきました。現状では篩法は双子素数予想などに有効なほとんど唯一の方法として存在感を高めており、さらには素数への応用だけでなくゼータ関数の理論などにも応用されています。</p><p><h3 id="おわりに">おわりに</h3>いかがでしたか。もしかすると篩法に興味がわいてきたのではないでしょうか...!<br />
+篩法のBrunによる発展はごく初等的な計算のみによるもので大学一年生程度の知識があれば概ね理解可能です。それにもかかわらず篩法の発見はRiemann zeta関数による素数定理の証明より20年以上後のことであることも面白い点だと思います。もしかすると数学にはまだまだ人類の知らない簡単かつ強力な理論が隠されているのかもしれないと思うとわくわくしますね!</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-02508fd7" id="f-02508fd7" name="f-02508fd7" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text"><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を篩にかけるとはすなわち <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>を考察することである。その意味で <img src="https://chart.apis.google.com/chart?cht=tx&chl=S" alt="S"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を引数に持つSieving function(直訳は篩関数)などと呼ぶことがある。</span></p>
+<p class="footnote"><a href="#fn-f11223db" id="f-f11223db" name="f-f11223db" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">より多くの条件の下でさらに計算をすすめたものをLegendreの篩と呼ぶ方が一般的だがここではTheorem2をLegendreの篩と呼ぶ。</span></p>
+<p class="footnote"><a href="#fn-b642a870" id="f-b642a870" name="f-b642a870" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text">最後の不等式は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%20n%5E%7B-1%7D" alt="\sum n^{-1}"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cint%20x%5E%7B-1%7D%5C%3B%20dx" alt="\int x^{-1}\; dx"/>を比較すれば得られる。</span></p>
+<p class="footnote"><a href="#fn-030f91f6" id="f-030f91f6" name="f-030f91f6" class="footnote-number">*4</a><span class="footnote-delimiter">:</span><span class="footnote-text">ちなみに問題によってはLegendreの篩と同等の方法が有効なときもある。例えば<a href="https://en.wikipedia.org/wiki/Vinogradov%27s_theorem">&#x4E09;&#x7D20;&#x6570;&#x5B9A;&#x7406;</a>のVinogradovによる証明など。</span></p>
+<p class="footnote"><a href="#fn-cfe95e5d" id="f-cfe95e5d" name="f-cfe95e5d" class="footnote-number">*5</a><span class="footnote-delimiter">:</span><span class="footnote-text">この場合は右辺の和に1が現れないので調節は不要。</span></p>
+<p class="footnote"><a href="#fn-77ce326d" id="f-77ce326d" name="f-77ce326d" class="footnote-number">*6</a><span class="footnote-delimiter">:</span><span class="footnote-text">中国剰余定理と同一の議論。</span></p>
+<p class="footnote"><a href="#fn-9117d90d" id="f-9117d90d" name="f-9117d90d" class="footnote-number">*7</a><span class="footnote-delimiter">:</span><span class="footnote-text">この結果と後述のTheorem10は素数定理を考えれば文字通り自明な結果。Legendreの篩ではこの程度の結果が限界である。</span></p>
+<p class="footnote"><a href="#fn-99ae772a" id="f-99ae772a" name="f-99ae772a" class="footnote-number">*8</a><span class="footnote-delimiter">:</span><span class="footnote-text"><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D" alt="\mathfrak{S}"/>はフラクトゥールのS。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D_2" alt="\mathfrak{S}_2"/>は定数なのでここでの議論には関係しないが、素数の理論において重要な定数なので明記した。</span></p>
+<p class="footnote"><a href="#fn-9fda0c92" id="f-9fda0c92" name="f-9fda0c92" class="footnote-number">*9</a><span class="footnote-delimiter">:</span><span class="footnote-text">自然数全体において素数が現れることが''レア''であることと同じくらい、素数全体において双子素数が現れることは''レア''と言える</span></p>
+<p class="footnote"><a href="#fn-e0b291b0" id="f-e0b291b0" name="f-e0b291b0" class="footnote-number">*10</a><span class="footnote-delimiter">:</span><span class="footnote-text">この操作については<a href="https://mathnote.info/entry/Eratosthenes_sieve">Eratosthenes&#x306E;&#x7BE9;(&#x3075;&#x308B;&#x3044;)&#x3068;&#x7BE9;&#x6CD5; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>の最後のGifが理解の参考になるかも。</span></p>
+</div>
+  </article>
+</body>
+</html>

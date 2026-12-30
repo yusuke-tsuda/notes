@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リーマンゼータ関数の関数等式を証明する</title>
+  <meta name="date" content="04/28/2020 10:59:40">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="Riemann-zeta-functional-equation">
+  <meta name="category" content="ゼータ関数">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>リーマンゼータ関数の関数等式を証明する</h1>
+      <div class="meta">Date: 04/28/2020 10:59:40 | Status: Publish | Category: ゼータ関数, 解析的整数論</div>
+    </header>
+<p>リーマンゼータ関数は素数の分布を調べる際に最も重要な関数の一つです。そしてリーマンゼータ関数を調べるための強力な武器が<b>関数等式</b>です。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20" alt=" "/><br />
+今回はリーマンゼータ関数の関数等式<div class="wide-scroll">\begin{align}<br />
+\pi^{-s/2}\Gamma \Big{(}\frac{s}{2}\Big{)}\zeta (s) = \pi^{-(1-s)/2}\Gamma \Big{(}\frac{1-s}{2}\Big{)}\zeta (1-s)  \notag<br />
+\end{align}</div>を証明します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#リーマンゼータ関数の定義">リーマンゼータ関数の定義</a></li>
+    <li><a href="#ガンマ関数">ガンマ関数</a></li>
+    <li><a href="#キー公式">キー公式</a></li>
+    <li><a href="#関数等式の証明">関数等式の証明</a></li>
+    <li><a href="#関数等式から簡単にわかること">関数等式から簡単にわかること</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1) リーマンのゼータ関数 (開かれた数学)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"リーマンのゼータ関数 (開かれた数学)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/51P5XRTK2AL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4254117310","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"eLmNP","s":"l"});</script><div id="msmaflink-eLmNP">リンク</div></p><p><b>(2) Multiplicative Number Theory (Graduate Texts in Mathematics 74)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"Multiplicative Number Theory (Graduate Texts in Mathematics 74)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41XIjlZthFL.jpg","\/41nfAyiP78L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387950974","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"JqKLt","s":"l"});</script><div id="msmaflink-JqKLt">リンク</div></p><p><h3 id="リーマンゼータ関数の定義">リーマンゼータ関数の定義</h3>ここではリーマンのゼータ関数を定義しその性質を簡単に紹介します。</p><p>以下複素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>の実部を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma" alt="\sigma"/>、虚部を <img src="https://chart.apis.google.com/chart?cht=tx&chl=t" alt="t"/>で表します。独特な表記ですがこれは解析数論の場でよく用いられていてLandauの記法で有名なEdmund Landauに由来するそうです。</p><p>さて、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>なる複素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>に対して<br />
+\begin{align}<br />
+\zeta (s)=\sum_{n=1}^{\infty}\frac{1}{n^s} \label{1}<br />
+\end{align}と定義しこれを<b>リーマンゼータ関数</b>と言います。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29" alt="\zeta (s)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%5Cin%20%5Cmathbb%7BR%7D" alt="s\in \mathbb{R}"/>のときはEulerによってよく調べられていて、<img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>で発散することは<b>調和級数の発散</b>として古くから知られていました。</p><p>関数等式はBernhart Riemannの論文「<a href="https://ja.wikipedia.org/wiki/%E4%B8%8E%E3%81%88%E3%82%89%E3%82%8C%E3%81%9F%E6%95%B0%E3%82%88%E3%82%8A%E5%B0%8F%E3%81%95%E3%81%84%E7%B4%A0%E6%95%B0%E3%81%AE%E5%80%8B%E6%95%B0%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">&#x4E0E;&#x3048;&#x3089;&#x308C;&#x305F;&#x6570;&#x3088;&#x308A;&#x5C0F;&#x3055;&#x3044;&#x7D20;&#x6570;&#x306E;&#x500B;&#x6570;&#x306B;&#x3064;&#x3044;&#x3066; - Wikipedia</a>」において初めて証明されました。関数等式にフォーカスを当てるとこの論文には</p>
+
+<ul>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29" alt="\zeta (s)"/>を初めて複素関数として扱った</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29" alt="\zeta (s)"/>を<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Csigma%20%5Cle%201" alt=" \sigma \le 1"/>に対しても定義(解析接続)した</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29" alt="\zeta (s)"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%281-s%29" alt="\zeta (1-s)"/>の値の関係式である関数等式を二通りの方法で証明した</li>
+</ul><p>といったことが書かれています。<br />
+もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%3C0" alt="\sigma&lt;0"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=1-%5Csigma%20%3E1" alt="1-\sigma &gt;1"/>となります。リーマンゼータ関数は<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>のときは絶対収束する級数表示\eqref{1}から簡単に計算できます。したがって<b>関数等式とはリーマンゼータ関数のよくわからない <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3C0" alt="\sigma &lt;0"/>での値を簡単な <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>の値から計算できる</b>ことを意味しています。<br />
+ちなみに<img src="https://chart.apis.google.com/chart?cht=tx&chl=0%5Cle%20%5Csigma%20%5Cle%201" alt="0\le \sigma \le 1"/>のときは <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%5Cle%201-%5Csigma%20%5Cle%201" alt="0 \le 1-\sigma \le 1"/>となってしまいますので級数表示は使えません。これが理由で <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%5Cle%20%5Csigma%20%5Cle%201" alt="0 \le \sigma \le 1"/>における <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29" alt="\zeta (s)"/>の振る舞いは調べるのが難しく、この帯領域には特別に<b>critical strip</b>という名前がついています。</p><p>今回この記事では有名な証明の一つである<b>Riemannの第二証明</b>と呼ばれる手法で関数等式を証明します。</p><p><h3 id="ガンマ関数">ガンマ関数</h3>関数等式に出てくるガンマ関数と証明で必要な公式について簡単に紹介します。</p><p>まずガンマ関数とは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E0" alt="\sigma &gt;0"/>なる複素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>に対して<br />
+\begin{align}<br />
+\Gamma (s)=\int_0^{\infty}e^{-x}x^{s-1} \; dx \notag<br />
+\end{align}で定義される正則関数です。ガンマ関数は簡単にその定義域を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BC%7D" alt="\mathbb{C}"/>上に広げることができます。</p><p><div class="box"><span class="box-title">補題(ガンマ関数の解析接続)</span><p>ガンマ関数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0%2C-1%2C-2%2C%5Cdots" alt="s=0,-1,-2,\dots"/>を除く <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BC%7D" alt="\mathbb{C}"/>上に解析接続される。除かれた点はガンマ関数の単純極となり非負整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D-n" alt="s=-n"/>での留数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28-1%29%5En%2F%28n%21%29" alt="(-1)^n/(n!)"/>となる。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28s%2B1%29" alt="\Gamma (s+1)"/>の定義式を部分積分することにより<br />
+\begin{align}<br />
+\Gamma (s)=\frac{\Gamma (s+1)}{s} \quad (\sigma >0) \notag<br />
+\end{align}が成立することがわかる。この右辺は明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0" alt="s=0"/>を除いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%E3%80%80%7B%3E%7D%20-1%20" alt="\sigma&#x3000;{&gt;} -1 "/>で正則である。したがってこの右辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28s%29" alt="\Gamma (s)"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%7B%3E%7D-1" alt="\sigma {&gt;}-1"/>への解析接続を与え、さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0" alt="s=0"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28s%29" alt="\Gamma (s)"/>の単純極になることがわかる。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28s%2B2%29%3D%28s%2B1%29%5CGamma%20%28s%2B1%29" alt="\Gamma (s+2)=(s+1)\Gamma (s+1)"/>であるからこれを(2)に代入して<br />
+\begin{align}<br />
+\Gamma (s)=\frac{\Gamma (s+2)}{s(s+1)}\notag<br />
+\end{align}を得るが、同様にこの式は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28s%29" alt="\Gamma (s)"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E-2" alt="\sigma &gt;-2"/>への解析接続を与え <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D-1" alt="s=-1"/>が単純極であることもわかる。この議論を繰り返すことで、非負整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対してガンマ関数の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E%20-n-1" alt="\sigma &gt; -n-1"/>への解析接続を<br />
+\begin{align}<br />
+\Gamma(s)=\frac{\Gamma (s+n+1)}{s(s+1)\cdots (s+n)} \notag<br />
+\end{align}というように得ることができる。この式から明らかに極が単純極であることがわかり、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%281%29%3D1" alt="\Gamma (1)=1"/>より留数も容易に計算できる。(QED)</p><p>もう一つ重要な性質に<b>ガンマ関数は零点を持たない</b>というものがあります。これはガンマ関数の無限積表示からわかることですが長くなるのでここでは割愛します。</p><p><b>ガンマ関数がリーマンゼータ関数とつながる理由</b>を説明します。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28s%2F2%29" alt="\Gamma (s/2)"/>の定義の積分変数を自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%20%5Cto%20n%5E2%5Cpi%20x" alt="x \to n^2\pi x"/>と置き換えてみると<div class="wide-scroll">\begin{align}<br />
+\Gamma \Big{(}\frac{s}{2}\Big{)}=n^s \pi ^{s/2}\int_0^{\infty}e^{-n^2\pi x }x^{s/2-1} \; dx\notag<br />
+\end{align}</div>となります。両辺 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Es%5Cpi%5E%7Bs%2F2%7D" alt="n^s\pi^{s/2}"/>で割って自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>について足し合わせればリーマンゼータ関数の定義式\eqref{1}より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\pi^{-s/2}\Gamma\Big{(}\frac{s}{2}\Big{)} \zeta (s) =\int_0^{\infty}x^{s/2-1}\sum_{n=1}^{\infty}e^{-n^2\pi x }\; dx \label{3}<br />
+\end{align}</div>となります。この式によってリーマンゼータ関数とガンマ関数がつながります。この左辺は関数等式の左辺と一致するので右辺を調べていけばよさそうですね。そこでこの式の右辺の和の部分を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%20%28x%29" alt="\omega (x)"/>とおいて\eqref{3}を<div class="horizontal-scroll">\begin{align}<br />
+\pi^{-s/2}\Gamma\Big{(}\frac{s}{2}\Big{)} \zeta (s) =\int_0^{\infty}x^{s/2-1}\omega (x) \; dx \label{4}<br />
+\end{align}</div>と書き換えておきます。</p><p><h3 id="キー公式">キー公式</h3></p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%20%28x%29" alt="\omega (x)"/>を調べるために次の補題を用います。</p><p><div class="box"><span class="box-title">補題1</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%20%7B%3E%7D0" alt="x {&gt;}0"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\in \mathbb{Z}} e^{-n^2\pi /x}= x^{1/2}\sum_{n\in \mathbb{Z}} e^{-n^2\pi x} \notag<br />
+\end{align}</div>が成立。</p></div></p><p>この補題は以下の記事で証明しました。</p><p><iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fpoisson_summation" title="Poissonの和公式とテータ関数のモジュラー関係式 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/poisson_summation">mathnote.info</a></cite></p><p>この補題を使うと簡単に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%20%28x%29" alt="\omega (x)"/>の関係式を得ることができます。この公式をキーとしてリーマンゼータ関数の関数等式が示されます。</p><p><div class="box"><span class="box-title">補題2</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%20%7B%3E%7D0" alt="x {&gt;}0"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\omega \Big{(} \frac{1}{x}\Big{)}=-\frac{1}{2}+\frac{1}{2}x^{1/2}+x^{1/2}\omega (x) \notag<br />
+\end{align}</div>が成り立つ。</p></div></p><p><u>証明</u> 関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu%20%28x%29" alt="\nu (x)"/>を<br />
+\begin{align}<br />
+\nu (x)=\sum_{n\in \mathbb{Z}}e^{-n^2\pi x} \notag<br />
+\end{align}と置けば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu%20%28x%29%20%3D%201%2B%202%5Comega%20%28x%29" alt="\nu (x) = 1+ 2\omega (x)"/>となるので <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2Fx" alt="1/x"/>に置き換えれば<br />
+\begin{align}<br />
+\nu \Big{(}\frac{1}{x}\Big{)} =1+2\omega \Big{(} \frac{1}{x} \Big{)} \notag<br />
+\end{align}を得る。補題1は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu%20%28x%29" alt="\nu (x)"/>を使って<br />
+\begin{align}<br />
+\nu \Big{(} \frac{1}{x} \Big{)}=x^{1/2}\nu (x) \notag<br />
+\end{align}と表すことができるのでこれらの式を合わせて<br />
+\begin{align}<br />
+\omega \Big{(} \frac{1}{x} \Big{)} &= -\frac{1}{2} +\frac{1}{2}\nu \Big{(} \frac{1}{x} \Big{)} \notag \\<br />
+&= -\frac{1}{2}+\frac{1}{2}x^{1/2}\nu(x) \notag \\<br />
+&=-\frac{1}{2}+\frac{1}{2}x^{1/2}+x^{1/2}\omega (x) \notag<br />
+\end{align}となる。(QED)</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="関数等式の証明">関数等式の証明</h3>以上で準備が完了しました。リーマンゼータ関数の関数等式を証明しましょう。正確な主張は以下の通りです。</p><p><div class="box"><span class="box-title">定理(リーマンゼータ関数の関数等式)</span><p>リーマンゼータ関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29" alt="\zeta (s)"/>は<img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>を除いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BC%7D" alt="\mathbb{C}"/>上に解析接続され、<img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>は留数1の単純極となる。さらに任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%20%5Cin%5Cmathbb%7BC%7D" alt="s \in\mathbb{C}"/>に対して等式<div class="horizontal-scroll">\begin{align}<br />
+\pi^{-s/2}\Gamma \Big{(}\frac{s}{2}\Big{)}\zeta (s) = \pi^{-(1-s)/2}\Gamma \Big{(}\frac{1-s}{2}\Big{)}\zeta (1-s) \notag<br />
+\end{align}</div>が成り立つ。</p></div></p><p><u>証明</u> まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>のとき式\eqref{4}を<div class="wide-scroll">\begin{align}<br />
+&\pi^{-s/2}\Gamma\Big{(}\frac{s}{2}\Big{)} \zeta (s) \notag \\<br />
+&=\int_0^1x^{s/2-1}\omega (x)\; dx+\int_1^{\infty}x^{s/2-1}\omega (x)\; dx \label{5}<br />
+\end{align}</div>と変形する。右辺の一つ目の積分は変数を <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5Cto%201%2Fx" alt="x\to 1/x"/>と変換して補題2を用いれば<br />
+\begin{align}<br />
+\int_0^1x^{s/2-1}\omega (x) \; dx&=\int_1^{\infty} x^{-s/2-1}\omega \Big{(} \frac{1}{x} \Big{)} \; dx \notag \\<br />
+&= \int_1^{\infty} \Big{(}-\frac{x^{-s/2-1}}{2}+\frac{x^{-(s+1)/2}}{2}\Big{)}\; dx\notag \\ &\quad +\int_1^{\infty}x^{-(s+1)/2}\omega (x)\; dx \label{6}<br />
+\end{align}を得る。\eqref{6}の一つ目の積分は計算すると <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>より<div class="horizontal-scroll">\begin{align}<br />
+\int_1^{\infty} \Big{(}-\frac{x^{-s/2-1}}{2}+\frac{x^{-(s+1)/2}}{2}\Big{)}\; dx =\frac{1}{s(s-1)} \notag<br />
+\end{align}</div>となるので\eqref{6}は<br />
+\begin{align}<br />
+=\frac{1}{s(s-1)}+\int_1^{\infty}x^{-(s+1)/2}\omega (x)\; dx \notag<br />
+\end{align}となる。これを\eqref{5}に代入すれば<br />
+\begin{align}<br />
+&\pi^{-s/2}\Gamma \Big{(}\frac{s}{2}\Big{)}\zeta (s) \notag \\<br />
+&=\frac{1}{s(s-1)}+\int_1^{\infty}(x^{-(s+1)/2}+x^{s/2-1})\omega (x)\; dx \label{7}<br />
+\end{align}を得る。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%20%28x%29" alt="\omega (x)"/>の大きさを見積もってみると<div class="horizontal-scroll">\begin{align}<br />
+\omega (x) \le \sum_{n=1}^{\infty} \Big{(}e^{-\pi x}\Big{)}^n = \frac{1}{e^{\pi x}-1} \ll e^{-\pi x} \notag<br />
+\end{align}</div>と言えるので\eqref{7}の右辺の積分は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20" alt="\sigma "/>の大きさによらずに絶対収束する。\eqref{7}の第一項は明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0%2C1" alt="s=0,1"/>を除いて正則である。したがって\eqref{7}の右辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0%2C1" alt="s=0,1"/>を除いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BC%7D" alt="\mathbb{C}"/>上で正則となりこれは関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%5E%7B-s%2F2%7D%20%5CGamma%28s%2F2%29%20%5Czeta%20%28s%29" alt="\pi^{-s/2} \Gamma(s/2) \zeta (s)"/>の解析接続を与える。ガンマ関数は前述の補題において解析接続が与えられたので、これよりリーマンゼータ関数が解析接続が得られた。式\eqref{7}において右辺の極 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0" alt="s=0"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28s%2F2%29" alt="\Gamma (s/2)"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0" alt="s=0"/>での極と打ち消しあう。したがって\eqref{7}よりリーマンゼータ関数の極は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>のみであり、さらにそれが単純かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%281%2F2%29%3D%5Csqrt%7B%5Cpi%20%7D" alt="\Gamma (1/2)=\sqrt{\pi }"/>より留数が1であることも容易に計算できる。残るは関数等式のみであるが、これは\eqref{7}に <img src="https://chart.apis.google.com/chart?cht=tx&chl=1-s" alt="1-s"/>を代入すればその成立を確かめることができる。(QED)</p><p><h3 id="関数等式から簡単にわかること">関数等式から簡単にわかること</h3>関数等式が証明できたので観察してみましょう！関数等式によって<b>critical strip以外の情報</b>を得ることができます。<br />
+まずリーマンゼータ関数はEuler積表示<br />
+\begin{align}<br />
+\zeta (s)=\prod_{p:\mathrm{素数}} \frac{1}{1-p^{-s}} \quad (\sigma >1) \notag<br />
+\end{align}を持っています。無限積は収束するなら0にはならないのでリーマンゼータ関数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>では零点を持たないことがわかります。そこで関数等式を眺めてみます。<div class="horizontal-scroll">\begin{align}<br />
+\pi^{-s/2}\Gamma \Big{(}\frac{s}{2}\Big{)}\zeta (s) = \pi^{-(1-s)/2}\Gamma \Big{(}\frac{1-s}{2}\Big{)}\zeta (1-s)  \notag<br />
+\end{align}</div>上述のガンマ関数の補題を合わせると関数等式の両辺に関して</p>
+
+<ul>
+<li>左辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0%2C-2%2C-4%2C%5Cdots%20" alt="s=0,-2,-4,\dots "/>で単純極を持つ</li>
+<li>左辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3E1" alt="\sigma &gt;1"/>で零点を持たない</li>
+<li>右辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D0" alt="s=0"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1%2C3%2C5%2C%5Cdots" alt="s=1,3,5,\dots"/>で単純極を持つ</li>
+<li>右辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3C0" alt="\sigma &lt;0"/>で零点を持たない</li>
+</ul><p>ことがわかります。しかし関数等式は等式ですから<b>両辺の極と零点の位置は一致</b>していなければなりません。したがって例えば左辺に注目して、右辺とずれている極を打ち消すためには<br />
+\begin{align}<br />
+\zeta (s)=0 \quad (s=-2,-4,-6,\dots ) \notag<br />
+\end{align}とならなければいけないことがわかります。さらに右辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D-2%2C-4%2C-6%2C%5Cdots" alt="s=-2,-4,-6,\dots"/>で零点を持たないので、これらは<b>リーマンゼータ関数の1位の零点となる</b>ことがわかります。 この零点は<b>リーマンゼータ関数の自明な零点</b>と呼ばれています。<br />
+一方で、もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3C0" alt="\sigma &lt;0"/>であって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29%3D0" alt="\zeta (s)=0"/>となる複素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>が存在するなら関数等式の左辺が0にならなければなりません。しかし関数等式の右辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3C0" alt="\sigma &lt;0"/>で零点を持たないので矛盾します。したがって<b>リーマンゼータ関数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3C0" alt="\sigma &lt;0"/>で零点を持たない</b>ことがわかります。<br />
+以上の議論をまとめておきます。</p><p><div class="box"><span class="box-title">定理(リーマンゼータ関数の零点分布)</span><p>リーマンゼータ関数は負の偶数において1位の零点を持ち、それらをリーマンゼータ関数の自明な零点と呼ぶ。もし非自明な零点が存在するなら、それらはすべてcritical strip <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%5Cle%20%5Csigma%20%5Cle%201" alt="0 \le \sigma \le 1"/>の上にある。</p></div></p><p>そうして現れたのがRiemann予想です。</p><p><div class="box"><span class="box-title">未解決問題(Riemann予想)</span><p>リーマンゼータ関数の非自明な零点はすべて <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3D1%2F2" alt="\sigma =1/2"/>を満たす。</p></div></p><p>リーマンゼータ関数の非自明な零点が集中しているであろう直線 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%3D1%2F2" alt="\sigma =1/2"/>はcritical lineと呼ばれます。既にRiemannによる予想の発表から160年がたちますがいまだに解決していません。</p><p><h3 id="おわりに">おわりに</h3>Riemann予想はその系として多種多様な結果を導くことが知られており一刻も早く解かれることが望まれています。Riemann予想を目指したリーマンゼータ関数の研究は現在では膨大に膨れ上がっていますが、参考文献(1)ではその研究を浅く広く俯瞰することができるので興味のある方は一読をおすすめします。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+  </article>
+</body>
+</html>

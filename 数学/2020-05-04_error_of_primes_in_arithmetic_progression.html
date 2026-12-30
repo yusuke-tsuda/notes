@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>等差数列中の素数の個数について</title>
+  <meta name="date" content="05/04/2020 18:50:21">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="error_of_primes_in_arithmetic_progression">
+  <meta name="category" content="数学小話">
+  <meta name="category" content="素数">
+  <meta name="category" content="篩法">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>等差数列中の素数の個数について</h1>
+      <div class="meta">Date: 05/04/2020 18:50:21 | Status: Publish | Category: 数学小話, 素数, 篩法, 解析的整数論</div>
+    </header>
+<p>素数分布論において重要な結果である<b>算術級数の素数定理</b>について調べていきます。算術級数の素数定理自体はすでに証明されているのですが、等差数列中の素数分布についてより深く調べていくと双子素数予想などとも関係が深いことがわかります。今回は等差数列中の素数の個数に関する話題を証明なしで紹介します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#算術級数の素数定理とその誤差項">算術級数の素数定理とその誤差項</a></li>
+    <li><a href="#Siegel-Walfiszの定理とGRH">Siegel-Walfiszの定理とGRH</a></li>
+    <li><a href="#Brun-Titchmarshの定理">Brun-Titchmarshの定理</a></li>
+    <li><a href="#平均誤差とBombieri-Vinogradovの定理">平均誤差とBombieri-Vinogradovの定理</a></li>
+    <li><a href="#Montgomeryの予想">Montgomeryの予想</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1) Multiplicative Number Theory (Graduate Texts in Mathematics 74) </b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"Multiplicative Number Theory (Graduate Texts in Mathematics 74)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41XIjlZthFL.jpg","\/41nfAyiP78L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387950974","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"fSOuY","s":"l"});</script><div id="msmaflink-fSOuY">リンク</div></p><p><b>(2) 解析的整数論〈1〉素数分布論 (朝倉数学大系)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"解析的整数論〈1〉素数分布論 (朝倉数学大系)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ItWGmtI7L.jpg","\/41X16Yj0B6L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/425411821X","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"0GZrV","s":"l"});</script><div id="msmaflink-0GZrV">リンク</div></p><p><b>(3) <a href="https://arxiv.org/abs/1406.1375">Levels of distribution and the affine sieve</a></b><br />
+等差数列中の素数に関するSurvey論文</p><p><h3 id="算術級数の素数定理とその誤差項">算術級数の素数定理とその誤差項</h3>等差数列中の素数に関する基本事項を紹介します。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>なる自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%2Ca" alt="q,a"/>に対して<br />
+\begin{align}<br />
+\pi (x;q,a) := \sum_{\substack{p\le x \\ p \equiv a \pmod{q}}}1<br />
+\end{align}と定めます。ただし右辺の和は素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に渡って走ります。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cvarphi%20%28n%29" alt=" \varphi (n)"/>でEulerのトーシェント関数、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathrm%7BLi%7D%28x%29" alt="\mathrm{Li}(x)"/>を<br />
+\begin{align}<br />
+\mathrm{Li} (x)=\int_2^{x}\frac{dt}{\log t}<br />
+\end{align}と置きます。<b>算術級数の素数定理</b>とは次のような素数定理の類似です。</p><p><div class="box"><span class="box-title">定理(算術級数の素数定理)</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%2Ca" alt="q,a"/>に対し <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>ならば<div class="horizontal-scroll">\begin{align}<br />
+\pi (x;q,a)=\frac{\mathrm{Li} (x)}{\varphi (x)} (1+o(1)) \quad (x\to \infty )<br />
+\end{align}</div>が成り立つ。</p></div></p><p>算術級数の素数定理の誤差項 <img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28x%3Bq%2Ca%29" alt="E(x;q,a)"/>を<div class="wide-scroll">\begin{align}<br />
+E(x;q,a):= \pi (x;q,a)-\frac{\mathrm{Li}(x)}{\varphi (q)}<br />
+\end{align}</div>と置きます。上述の定理は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>に対し<div class="horizontal-scroll">\begin{align}<br />
+E(x;q,a )=o(\mathrm{Li(x)}) \quad (x\to \infty)<br />
+\end{align}</div>となることと書き直せます。<br />
+この関数 <b><img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28x%3Bq%2Ca%29" alt="E(x;q,a)"/>のより鋭い評価をあたえよう</b>というのは素数分布論の主題のひとつであって、実際に上述の評価よりもっと鋭い評価が得られています。</p><p><div class="box"><span class="box-title">定理(Poussinの誤差項)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+E(x;q,a) \ll x \; \mathrm{exp} (-c_q \sqrt{\log x})<br />
+\end{align}</div>が成り立つ。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=c_q" alt="c_q"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に依存する定数。</p></div></p><p>さて、ここまでは素数定理と大体同じように話がすすむのですが<b>法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に関する誤差項の一様な評価を求める</b>なら難易度がグッと上がります。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>を調べて分かったことを何か他のことに応用するとき、<b>いくつかの法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に対する <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>及び <img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28x%3Bq%2Ca%29" alt="E(x;q,a)"/>を一度に扱わなければならない</b>ことがあります。そのような状況で法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に関して一様な評価が得られているととても便利です。</p><p><h3 id="Siegel-Walfiszの定理とGRH">Siegel-Walfiszの定理とGRH</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28x%3Bq%2Ca%29" alt="E(x;q,a)"/>の一様な評価について、<img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>と比較してある程度小さいときには次のような定理が知られています。</p><p><div class="box"><span class="box-title">定理(Siegel-Walfiszの定理)</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%3E0" alt="A&gt;0"/>に対してある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=c_A" alt="c_A"/>が存在して<div class="horizontal-scroll">\begin{align}<br />
+E(x;q,a) \ll x\; \mathrm{exp}(-c_A \sqrt{\log x})<br />
+\end{align}</div>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%20%5Cle%20%28%5Clog%20x%20%29%5E%7BA%7D" alt="q \le (\log x )^{A}"/>, <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>で一様に成り立つ。</p></div></p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=e%5Ex" alt="e^x"/>のテイラー展開から簡単に任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=B%3E0" alt="B&gt;0"/>に対して<div class="wide-scroll">\begin{align}<br />
+\mathrm{exp}(c_A \sqrt{\log x}) \gg_A (\log x)^{A+B} \ge q (\log x)^B<br />
+\end{align}</div>がわかるのでSiegel-Walfiszの定理から任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%2CB%3E0" alt="A,B&gt;0"/>に対し<br />
+\begin{align}<br />
+E(x;q,a) \ll_A \frac{x}{q(\log x)^B}<br />
+\end{align}が同じ範囲で成立することが言えます。この形で出てくることも多いです。ただ扱える<b> <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>と比較してかなり小さい</b>ので少々応用が限られるようです。</p><p>算術級数の素数定理を証明するためによく知られている方法が<b>DirichletのL関数</b>を用いた方法です。特にL関数の零点分布が非常に重要でSiegel-Walfiszの定理もL関数の零点分布に関するある定理から従います。<br />
+L関数の零点分布に対しては大きな未解決予想「<b>一般化されたリーマン予想(GRH)</b>」があります。これはすべてのDirichlet L関数の非自明零点は実部が1/2だろうという予想ですが、この予想から <img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28x%3Bq%2Ca%29" alt="E(x;q,a)"/>に関して次が言えます。</p><p><div class="box"><span class="box-title">定理(GRH下の誤差項の評価)</span><p>GRHを仮定すると<div class="horizontal-scroll">\begin{align}<br />
+E(x;q,a) \ll x^{1/2}(\log x)^2<br />
+\end{align}</div>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%7B%3C%7Dx" alt="q{&lt;}x"/>, <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>で一様に成立。</p></div></p><p>ただしGRH下での上の評価は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28q%29%20%5Cgg%20x%5E%7B1%2F2%7D%20%28%5Clog%20x%29%5E3" alt="\varphi (q) \gg x^{1/2} (\log x)^3"/>を満たすくらい大きければ、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathrm%7BLi%7D%28x%29%20%5Cll%20x%2F%20%5Clog%20x" alt="\mathrm{Li}(x) \ll x/ \log x"/>と合わせて自明に成り立つことがわかります。したがってGRH下での上記の評価は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5Cll%20x%5E%7B1%2F2%7D" alt="q\ll x^{1/2}"/>くらいのときに強い評価を与えています。</p><p><h3 id="Brun-Titchmarshの定理">Brun-Titchmarshの定理</h3>上述の結果はかなり精密な漸近公式について調べていました。Siegel-Walfitzの定理から少し計算をすると <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%20%5Cle%20%28%5Clog%20x%29%5EA" alt="q \le (\log x)^A"/>なら漸近公式<br />
+\begin{align}<br />
+\pi (x;q,a)=\frac{x}{\varphi (q)\log x}(1+o(1))<br />
+\end{align}が成立すると言い換えることができます。これはとても精密な <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>の評価ですが <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の範囲はそれほど広くありません。そこで評価を荒くして <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>の上界だけに的を絞ることで <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の範囲をもっと広くとることを考えてみると次が成立します。</p><p><div class="box"><span class="box-title">定理(Brun-Titchmarshの定理)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q%7B%3C%7Dx%2C%20%28a%2Cq%29%3D1" alt="q{&lt;}x, (a,q)=1"/>のとき<br />
+\begin{align}<br />
+\pi (x;q,a) \le \frac{2x}{\varphi (q)\log (x/q)}<br />
+\end{align}が成立。</p></div></p><p>もちろん <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>を固定した場合は算術級数の素数定理の方が良い評価をあたえますが、Brun-Titchmarshの定理は多くの法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>を一度に扱えることが特徴です。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="平均誤差とBombieri-Vinogradovの定理">平均誤差とBombieri-Vinogradovの定理</h3>GRHがかなり鋭い評価を与えるとは言ったものの、GRHを証明することはまだまだ難しいところ。こういうとき平均値を考えることで応用上は十分な結果を導くことができることがあります。<br />
+平均と言ってもいろいろありますが、ここでは単純に<b>誤差項の和に関する性質</b>を考えたいと思います。<img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%3E0" alt="Q&gt;0"/>は後で定めるとして誤差項の和<br />
+\begin{align}<br />
+\sum_{q\le Q} \max_{(q,a)=1} |E(x;q,a)|<br />
+\end{align}を考えます。GRHを仮定すると先の定理から任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%3E1" alt="A&gt;1"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%3Dx%5E%7B1%2F2%7D%28%5Clog%20x%29%5E%7B-A-2%7D" alt="Q=x^{1/2}(\log x)^{-A-2}"/>と置けば容易に<div class="horizontal-scroll">\begin{align}<br />
+\sum_{q\le Q} \max_{(q,a)=1} |E(x;q,a)| \ll \frac{x}{(\log x)^A}<br />
+\end{align}</div>が言えます。じゃあとりあえずGRHを仮定しないでこれが証明できればすごいうれしいのですが、なんと<b>GRH下とほとんど同じ評価が無条件で証明されています。</b></p><p><div class="box"><span class="box-title">定理(Bombieri-Vinogradovの定理)</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%3E0" alt="A&gt;0"/>に対してある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=B" alt="B"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%3Dx%5E%7B1%2F2%7D%28%5Clog%20x%29%5E%7B-B%7D" alt="Q=x^{1/2}(\log x)^{-B}"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\sum_{q\le Q} \max_{(q,a)=1} |E(x;q,a)| \ll \frac{x}{(\log x)^A}<br />
+\end{align}</div>が成立する。</p></div></p><p>これは本当に驚くべき結果で、<b>応用上GRHを回避することができる可能性を示唆</b>しています。たとえばJames Maynard(2015)によって証明された<br />
+\begin{align}<br />
+\liminf_{n\to \infty} (p_{n+1}-p_n) \le 600<br />
+\end{align}という結果はBombieri-Vinogradovの定理から証明されました。ただし <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_n" alt="p_n"/>は昇順に並べたときの <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>番目の素数を表しています。</p><p>GRHは個別の <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%2Ca" alt="q,a"/>に対する <img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28x%3Bq%2Ca%29" alt="E(x;q,a)"/>の評価の一つの目標地点と言えますが、平均誤差に関してはGRHを超えた目標が与えられています。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%20%3E0" alt="\theta &gt;0"/>に対して素数が分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%20" alt="Q "/>を持つとは、任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%20%3E0" alt="A &gt;0"/>に対し<div class="wide-scroll">\begin{align}<br />
+\sum_{q\le Q} \max_{(q,a)=1} |E(x;q,a)| \ll \frac{x}{(\log x)^A}<br />
+\end{align}</div>が成立することを言います。たとえばBombieri-Vinogradovの定理から任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>に対して素数が分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%3Dx%5E%7B1%2F2-%5Cvarepsilon%7D" alt="Q=x^{1/2-\varepsilon}"/>を持っているといえます。GRHを仮定しても上述の通りこの分布レベルを超えません。分布レベルに関して次が予想されています。</p><p><div class="box"><span class="box-title">未解決問題(Elliott-Halberstam予想)</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%3E0" alt="\varepsilon&gt;0"/>に対して素数は分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%3Dx%5E%7B1-%5Cvarepsilon%7D" alt="Q=x^{1-\varepsilon}"/>を持つ。</p></div></p><p>実は素数の分布レベルは <img src="https://chart.apis.google.com/chart?cht=tx&chl=Q%3Dx%28%5Clog%20x%29%5E%7B-B%7D" alt="Q=x(\log x)^{-B}"/>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=B%3E0" alt="B&gt;0"/>は任意の数)にはなりえないことが証明されています<a href="#f-96acd608" id="fn-96acd608" name="fn-96acd608" title="参照 : [https://www.jstor.org/stable/1971450?origin=crossref&amp;seq=1#metadata_info_tab_contents:title=Limitations to the equi-distribution of primes I]">*1</a>。したがって<b>Elliott-Halberstam予想は誤差の平均値に関する究極の予想</b>であるといえます。</p><p><h3 id="Montgomeryの予想">Montgomeryの予想</h3>最後にMontgomeryの予想を紹介します。</p><p><div class="box"><span class="box-title">未解決問題(Montgomery予想)</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>に対して<br />
+\begin{align}<br />
+\pi (x;q,a)=\frac{\mathrm{Li}(x)}{\varphi (q)}+O\Big{(}\frac{x^{1/2+\varepsilon}}{q^{1/2}}\Big{)}<br />
+\end{align}が成立。</p></div></p><p>Montgomery予想を仮定すればElliott-Halberstam予想は容易に導くことができますが、ここまでくるともはや夢のまた夢って感じでしょうか。</p><p><h3 id="おわりに">おわりに</h3>算術級数の素数定理に関連する話題は現在も活発に研究されています。どれも非常に重要な定理で、様々なところで応用されているのでぜひ勉強してみてください。いずれ各定理の証明を記事にしたいと思います。</p><br />
+<p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-96acd608" id="f-96acd608" name="f-96acd608" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照 : <a href="https://www.jstor.org/stable/1971450?origin=crossref&seq=1#metadata_info_tab_contents">Limitations to the equi-distribution of primes I</a></span></p>
+</div>
+  </article>
+</body>
+</html>

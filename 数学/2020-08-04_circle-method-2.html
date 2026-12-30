@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自然数の分割とHardy-Littlewoodの円周法②</title>
+  <meta name="date" content="08/04/2020 12:55:19">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="circle-method-2">
+  <meta name="category" content="円周法">
+  <meta name="category" content="数学解説">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>自然数の分割とHardy-Littlewoodの円周法②</h1>
+      <div class="meta">Date: 08/04/2020 12:55:19 | Status: Publish | Category: 円周法, 数学解説</div>
+    </header>
+<p>前回に引き続きHardy-Littlewoodの円周法を学びます。</p><p>前回の記事はこちら↓↓<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fcircle-method-1" title="自然数の分割とHardy-Littlewoodの円周法① - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/circle-method-1">mathnote.info</a></cite><br />
+</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#前回の復習">前回の復習</a></li>
+    <li><a href="#どう積分を分割するか">どう積分を分割するか</a></li>
+    <li><a href="#Major-arcとMinor-arc">Major arcとMinor arc</a></li>
+    <li><a href="#Minor-arc上の評価">Minor arc上の評価</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)","b":"","t":"black \u0026 white illustrations","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ZAW0MBM1L.jpg","\/312aq7M6cwL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0521573475","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"beovS","s":"l"});</script><div id="msmaflink-beovS">リンク</div></p><p><h3 id="前回の復習">前回の復習</h3>考察対象は自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を<br />
+\begin{align*}<br />
+n=m_1^k+\cdots +m_s^k<br />
+\end{align*}と <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数で表す方法についてです。自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Ck%2Cs" alt="n,k,s"/>を取り<img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>を<br />
+\begin{align*}<br />
+R(n)=\# \{ (m_1,\dots ,m_s)\in \mathbb{N}^s | n=m_1^k+\cdots +m_s^k \}<br />
+\end{align*}と定め、さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%3D%5B%20n%5E%7B1%2Fk%7D%20%5D%20" alt="N=[ n^{1/k} ] "/>に対して<br />
+\begin{align*}<br />
+f(\alpha )=\sum_{m=1}^Ne(\alpha m^k) \quad (\alpha \in \mathbb{R})<br />
+\end{align*}と定めます。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=e%28%5Calpha%20%29%3D%5Cmathrm%7Bexp%7D%282%5Cpi%20i%20%5Calpha%20%29" alt="e(\alpha )=\mathrm{exp}(2\pi i \alpha )"/>です。このとき前回の記事において<br />
+\begin{align}<br />
+R(n)=\int_0^1 f(\alpha )^s e(-\alpha n)d \alpha \label{rev1}<br />
+\end{align}が成立することを確かめました。最終的にこの公式から、 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>なら<br />
+\begin{align*}<br />
+R(n) \ge 1 \quad (n\to \infty )<br />
+\end{align*}を示すことが目標です。今回は右辺の積分についてより深い議論をします。基本的な流れは</p>
+
+<ol>
+<li>積分を簡単なところ(Minor arc)と難しいところ(Major arc)に分ける</li>
+<li>簡単なところはWeylの不等式やHuaの補題などを用いてさらっと評価する</li>
+<li>難しいところは <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>の挙動を詳しく調べ漸近公式を証明する。</li>
+</ol><p>というような感じです。</p><p><h3 id="どう積分を分割するか">どう積分を分割するか</h3>基本的な流れはふむふむなるほどと納得するとして、実際どう\eqref{rev1}を難しいところと簡単なところに分けるかは議論が必要です。そして残念ながらどう分けるかのモチベーションはあまり詳しく書かれていないみたいです...。したがって以下の議論は<b>私の想像によるもの</b>になります。間違っている部分やもっと良いアイデアがあるかもしれないので、お気づきの点がありましたらご指摘ください。</p><p>まずモチベーションのために二つ補題を用意します。これらの補題は実際に <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>の議論において用いることになります。</p><p><div class="box"><span class="box-title">Lem1(Dirichletの近似定理)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D" alt=" \alpha \in \mathbb{R}"/>とする。このとき任意の正の数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=X%5Cge%201" alt="X\ge 1"/>に対し、ある自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20q%20%5Cle%20X" alt="1\le q \le X"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>と互いに素な整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>が存在して<br />
+\begin{align*}<br />
+\Big{|} \alpha - \frac{a}{q}\Big{|} \le \frac{1}{qX}\le \frac{1}{q^2}<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> インテジャーズさんの記事<a href="http://integers.hatenablog.com/entry/2016/07/27/184728">&#x30C7;&#x30A3;&#x30EA;&#x30AF;&#x30EC;&#x306E;&#x8FD1;&#x4F3C;&#x5B9A;&#x7406; - INTEGERS</a>などを参照。</p><p><div class="box"><span class="box-title">Lem2(Weylの不等式)</span><p>実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>と既約分数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Fq" alt="a/q"/>は<br />
+\begin{align*}<br />
+\Big{|}\alpha - \frac{a}{q}\Big{|} \le \frac{1}{q^2}<br />
+\end{align*}を満たすとする。このとき任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>に対し<br />
+\begin{align*}<br />
+f(\alpha ) \ll_k N^{1+\varepsilon}\Big{(}\frac{1}{q}+\frac{1}{N}+\frac{q}{N^k}\Big{)}^{1/2^{k-1}}<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> <a href="https://mathnote.info/entry/wyle%27s_inequality">&#x6307;&#x6570;&#x548C;&#x306B;&#x95A2;&#x3059;&#x308B;Weyl&#x306E;&#x4E0D;&#x7B49;&#x5F0F; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>を参照。</p><p>上記の記事内でも考えたようにWeylの不等式は十分小さい <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu%20%3E0" alt="\nu &gt;0"/>に対して<a href="#f-ed366d27" name="fn-ed366d27" title="[tex:\varepsilon]は他で使いたいところがあるので [tex:\nu]を用いる。">*1</a><br />
+\begin{align}<br />
+N^{\nu} \le q \le N^{k-\nu} \label{rev2}<br />
+\end{align}のときに自明な評価と比べて良い評価を与えます。今、適当に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cin%20%280.1%5D" alt="\alpha \in (0.1]"/>を取ってきます。Dirichletの近似定理において <img src="https://chart.apis.google.com/chart?cht=tx&chl=X%3DN%5E%7Bk-%5Cnu%7D" alt="X=N^{k-\nu}"/>と取ることで<br />
+\begin{align}<br />
+\Big{|} \alpha- \frac{a}{q}\Big{|} \le \frac{1}{qN^{k-\nu}}  \quad (1 \le  \exists q \le N^{k-\nu}, (a,q)=1 ) \label{rev3}<br />
+\end{align}となるのでWeylの不等式を\eqref{rev2}の右側の不等式を成立させながら用いることができます。したがって次は\eqref{rev2}の左側の不等式を成立させるように <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>の取り方を制限する必要が出てきます。これを実行するために、あらかじめ <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5Cle%20N%5E%7B%5Cnu%7D" alt="q\le N^{\nu}"/>なる有理数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Fq" alt="a/q"/>で近似できる <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>を除いておけば良いわけです。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20a%20%5Cle%20q%20%5Cle%20N%5E%5Cnu%2C%20%28a%2Cq%29%3D1" alt="1\le a \le q \le N^\nu, (a,q)=1"/>に対して<br />
+\begin{align*}<br />
+\mathfrak{M}(q,a)=\{ \alpha \; | \; |\alpha -a/q| \le N^{\nu -k} \}<br />
+\end{align*}と定めて <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cnot%20%5Cin%20%5Cmathfrak%7BM%7D%28q%2Ca%29%20%5C%3B%20%28%5Cforall%20a%2Cq%29" alt="\alpha \not \in \mathfrak{M}(q,a) \; (\forall a,q)"/>とすると\eqref{rev3}の不等式の下で<br />
+\begin{align*}<br />
+\Big{|} \alpha- \frac{a}{q}\Big{|} \le \frac{1}{N^{k-\nu}} <br />
+\end{align*}となるので<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cnot%20%5Cin%20%5Cmathfrak%7BM%7D%28q%2Ca%29" alt="\alpha \not \in \mathfrak{M}(q,a)"/>より <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%20%5Cge%20N%5E%7B%5Cnu%7D" alt="q \ge N^{\nu}"/>でなくてはならないことがわかります。これで\eqref{rev2}の左側の不等式も手に入れることができ、Weylの不等式を意味あるものとして用いることができるようになります。<br />
+まとめると<center><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cnot%20%5Cin%20%5Cmathfrak%7BM%7D%28q%2Ca%29%20%5C%3B%20%28%5Cforall%20a%2Cq%29" alt="\alpha \not \in \mathfrak{M}(q,a) \; (\forall a,q)"/> ならWeylの不等式が使えてめっちゃ簡単！</center></p><p><h3 id="Major-arcとMinor-arc">Major arcとMinor arc</h3>上述のモチベーションを数学的に定式化していきます。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=k%5Cin%20%5Cmathbb%7BN%7D" alt="k\in \mathbb{N}"/>を固定し、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cin%20%5Cmathbb%7BN%7D" alt="n\in \mathbb{N}"/>に対し <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%3D%5Bn%5E%7B1%2Fk%7D%5D" alt="N=[n^{1/k}]"/>と定めます。十分小さい<a href="#f-0a09cd1a" name="fn-0a09cd1a" title="今後の議論がすべてうまくいく程度に小さくとる。">*2</a> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu%20%3E0" alt="\nu &gt;0"/>を取り<img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20a%20%5Cle%20q%20%5Cle%20N%5E%7B%5Cnu%7D" alt="1\le a \le q \le N^{\nu}"/>に対し<br />
+\begin{align*}<br />
+\mathfrak{M}(q,a)=\{ \alpha \in \mathbb{R}\; | \; |\alpha -a/q | \le N^{\nu -k} \}<br />
+\end{align*}と定義すると次が成立します。</p><p><div class="box"><span class="box-title">Prop3</span><p>(1) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D%28q%2Ca%29" alt="\mathfrak{M}(q,a)"/>は互いに交わらない区間である。<br />
+(2) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7Bu%7D%3D%28N%5E%7B%5Cnu-k%7D%2C%201%2BN%5E%7B%5Cnu-k%7D%20%5D" alt="\mathfrak{u}=(N^{\nu-k}, 1+N^{\nu-k} ]"/>とおくと <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D%28q%2Ca%29%20%5Csubset%20%5Cmathfrak%7Bu%7D" alt="\mathfrak{M}(q,a) \subset \mathfrak{u}"/>が任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20a%20%5Cle%20q%20%5Cle%20N%5E%7B%5Cnu%7D" alt="1\le a \le q \le N^{\nu}"/>で成立。</p></div></p><p><u>証明</u>　(1) <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5E%7B%5Cnu%7D%3C2" alt="N^{\nu}&lt;2"/>なら自明なので <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5E%7B%5Cnu%7D%5Cge%202" alt="N^{\nu}\ge 2"/>と仮定する。相異なる既約分数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a_1%2Fq_1" alt="a_1/q_1"/>,<img src="https://chart.apis.google.com/chart?cht=tx&chl=a_2%2Fq_2" alt="a_2/q_2"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5Cle%20a_i%20%5Cle%20q_i%20%5Cle%20N%5E%7B%5Cnu%7D" alt="1 \le a_i \le q_i \le N^{\nu}"/>を満たすようにとる。このとき主張を示すためには<br />
+\begin{align}<br />
+\Big{|}\frac{a_1}{q_1}-\frac{a_2}{q_2}\Big{|} >2N^{\nu-k} \label{mm1}<br />
+\end{align}を示せばよい。仮定より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7Ca_1q_2-a_2q_1%7C%20%5Cge%201" alt="|a_1q_2-a_2q_1| \ge 1"/>なので<br />
+\begin{align*}<br />
+\Big{|}\frac{a_1}{q_1}-\frac{a_2}{q_2}\Big{|} \ge \frac{1}{|q_1q_2|} \ge N^{-2\nu }<br />
+\end{align*}が成立。一方で仮定より<br />
+\begin{align*}<br />
+2N^{\nu-k} \le N^{2\nu -k}<br />
+\end{align*}であり<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu" alt="\nu"/>が十分小さければ <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Cnu-k%20%5Cle%20-2%5Cnu" alt="2\nu-k \le -2\nu"/>となるので\eqref{mm1}が成立する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D%28q_1.a_1%29%20%5Ccap%20%5Cmathfrak%7BM%7D%28q_2.a_2%29%3D%5Cemptyset%20" alt="\mathfrak{M}(q_1.a_1) \cap \mathfrak{M}(q_2.a_2)=\emptyset "/>が従う。</p><p>(2) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu" alt="\nu"/>が十分小さければ <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5Cle%202" alt="N\le 2"/>のときは自明。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%3E2" alt="N&gt;2"/>する。任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20a%20%5Cle%20q%20%5Cle%20N%5E%7B%5Cnu%7D" alt="1\le a \le q \le N^{\nu}"/>に対し<br />
+\begin{align*}<br />
+N^{\nu-k} {<} \frac{a}{q}-N^{\nu-k} \; , \; \frac{a}{q}+N^{\nu-k} \le 1+N^{\nu-k} \<br />
+\end{align*}を示せばよい。二つ目の不等式は自明であり、一つ目の不等式は<br />
+\begin{align*}<br />
+\frac{a}{q}-N^{\nu -k} &\ge \frac{1}{N^\nu}-N^{\nu-k} \\<br />
+&=N^{\nu -k} \big{(}N^{k-2\nu}-1 \big{)} > N^{\nu -k}<br />
+\end{align*}となる。したがって題意が成立。(QED)</p><p>難しいところ(Major arc)と簡単なところ(Minor arc)を定義します。</p><p><div class="box"><span class="box-title">Def4(Major arcとMinor arc)</span><p>上記の設定の下<br />
+\begin{align*}<br />
+\mathfrak{M}:=\bigcup_{\substack{1\le a \le q \le N^{\nu} \\ (a,q)=1}}\mathfrak{M}(q,a)<br />
+\end{align*}と定め、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D" alt="\mathfrak{M}"/>をMajor arcという。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7Bm%7D%3A%3D%5Cmathfrak%7Bu%7D%20%5Csetminus%20%5Cmathfrak%7BM%7D" alt="\mathfrak{m}:=\mathfrak{u} \setminus \mathfrak{M}"/>をMinor arcという。</p></div></p><p>二点注意ですが、まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D" alt="\mathfrak{M}"/>も <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7Bm%7D" alt="\mathfrak{m}"/>もどう見てもintervalなのにarcと呼ばれているのは前回の記事で紹介したように歴史上の理由によるものです。また、今回はWaringの問題を対象及び上述の関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>を対象として議論しているためMajor arcとMinor arcはこの定義になりますが、問題や関数を取り換えることでその都度新たに適切なMajor arcとMinor arcが定義されます。</p><p>\eqref{rev1}における被積分関数が周期1であることとProp3より次が従います。</p><p><div class="box"><span class="box-title">Prop5</span><p>\begin{align*}<br />
+R(n)=\int_{\mathfrak{M}}f(\alpha )^se(-\alpha n )d\alpha +\int_{\mathfrak{m}}f(\alpha )^se(-\alpha n)d\alpha<br />
+\end{align*}</p></div></p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="Minor-arc上の評価">Minor arc上の評価</h3>Minor arcの上での積分はモチベーションのセクションで少し議論したようにWeylの不等式を用いて評価することができます。途中で前回証明したHuaの補題を用いるので再掲しておきます。</p><p><div class="box"><span class="box-title">Lem6(Huaの補題)</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20j%20%5Cle%20k" alt="1\le j \le k"/>と任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>に対して<br />
+\begin{align}<br />
+\int_0^1 |f(\alpha )|^{2^j} d\alpha \ll_k N^{2^j-j+\varepsilon} \quad (N\to \infty )<br />
+\end{align}が成立</p></div></p><p>Minor arcの上での積分は次のように評価されます。</p><p><div class="box"><span class="box-title">Thm7</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=s%20%7B%3E%7D%202%5E%7Bk%7D" alt="s {&gt;} 2^{k}"/>と仮定する。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>にのみ依存するある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%3D%5Cdelta_k%3E0" alt="\delta=\delta_k&gt;0"/>が存在して<br />
+\begin{align*}<br />
+\int_{\mathfrak{m}}f(\alpha )^s e(-\alpha n)d\alpha \ll_k n^{s/k-1-\delta } \quad (n\to \infty )<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> 明らかに<br />
+\begin{align*}<br />
+\int_{\mathfrak{m}}|f(\alpha )|^sd\alpha \ll n^{s/k-1-\delta }<br />
+\end{align*}を示せば主張が従う。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>を任意の正の実数とする。容易に<br />
+\begin{align}<br />
+\int_{\mathfrak{m}}|f(\alpha )|^s d\alpha \le \Big{(}\sup_{\alpha \in \mathfrak{m}}|f(\alpha )|\Big{)}^{s-2^k}\int_0^1|f(\alpha )|^{2^k} d\alpha \label{mi1}<br />
+\end{align}と評価でき、この右辺積分項はHuaの補題を <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3Dk" alt="j=k"/>として適用すれば<br />
+\begin{align}<br />
+\int_0^1 |f(\alpha )|^{2^k} d\alpha \ll_k N^{2^k-k+\varepsilon} \label{mi2}<br />
+\end{align}と評価できる。\eqref{mi1}の右辺 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csup" alt="\sup"/>の項を評価するために任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cin%20%5Cmathfrak%7Bm%7D" alt="\alpha \in \mathfrak{m}"/>を取りDirichletの近似定理を <img src="https://chart.apis.google.com/chart?cht=tx&chl=X%3DN%5E%7Bk-%5Cnu%7D" alt="X=N^{k-\nu}"/>に適用すれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20q%20%5Cle%20N%5E%7Bk-%5Cnu%7D%2C%20%28a%2Cq%29%3D1" alt="1\le q \le N^{k-\nu}, (a,q)=1"/>なる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%2Ca" alt="q,a"/>が存在して<br />
+\begin{align*}<br />
+\Big{|}\alpha - \frac{a}{q} \Big{|} \le \frac{1}{qN^{k-\nu}} \le \frac{1}{N^{k-\nu}}<br />
+\end{align*}が成立。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>の取り方より <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5E%7B%5Cnu-k%7D%3C%5Calpha%20%5Cle%201-N%5E%7B%5Cnu-k%7D" alt="N^{\nu-k}&lt;\alpha \le 1-N^{\nu-k}"/>となることに注意すれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5Cle%20a%20%5Cle%20q" alt="1 \le a \le q"/>となる。したがって、もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%20%5Cle%20N%5E%7B%5Cnu%7D" alt="q \le N^{\nu}"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Calpha%20%5Cin%20%5Cmathfrak%7Bm%7D" alt=" \alpha \in \mathfrak{m}"/>に矛盾するので <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5E%7B%5Cnu%7D%20%7B%3C%7D%20q%20%5Cle%20N%5E%7Bk-%5Cnu%7D" alt="N^{\nu} {&lt;} q \le N^{k-\nu}"/>となる。 この <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>に対してWeylの不等式を適用すれば<a href="#f-863981b2" name="fn-863981b2" title="[tex:s-2^k&gt;0]を仮定しているので [tex:\varepsilon]の代わりに [tex:\varepsilon /(s-2^k)]を用いることができる。こう取り換えることで評価式がきれいになるため。">*3</a><br />
+\begin{align*}<br />
+f(\alpha ) &\ll_k N^{1+\varepsilon /(s-2^k)}\Big{(}\frac{1}{q}+\frac{1}{N}+\frac{q}{N^k}\Big{)}^{1/2^{k-1}} \notag \\<br />
+&\le N^{1+\varepsilon /(s-2^k) -\nu /2^{k-1}} <br />
+\end{align*}が成立。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cin%20%5Cmathfrak%7Bm%7D" alt="\alpha \in \mathfrak{m}"/>は任意だったので<br />
+\begin{align}<br />
+\Big{(}\sup_{\alpha \in \mathfrak{m}}|f(\alpha )|\Big{)}^{s-2^k} \ll N^{s-2^k +\varepsilon -s\nu /2^{k-1}+2\nu} \le N^{s-2^k+\varepsilon-\nu /2^{k-1}} \label{mi3}<br />
+\end{align}が得られる。\eqref{mi2} \eqref{mi3}を \eqref{mi1}に適用すれば<br />
+\begin{align*}<br />
+\int_{\mathfrak{m}}|f(\alpha )|^sd\alpha \ll N^{s-k-(\nu/2^{k-1}-2\varepsilon)} \le n^{s/k-1-(\nu /2^{k-1}-2\varepsilon )/k}<br />
+\end{align*}が得られる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>が十分小さければ<br />
+\begin{align*}<br />
+\delta := \frac{\nu /2^{k-1}-2\varepsilon}{k} >0<br />
+\end{align*}となるので主張が証明された。(QED)</p><p>Prop5より次の公式が得られます。</p><p><div class="box"><span class="box-title">Cor8</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>のみに依存するある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%3D%5Cdelta_k%3E0" alt="\delta=\delta_k&gt;0"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>に対し\begin{align*}<br />
+R(n)=\int_{\mathfrak{M}}f(\alpha )^se(-\alpha n) d\alpha +O_k(n^{s/k-1-\delta}) \quad (n\to \infty )<br />
+\end{align*}が成り立つ。</p></div></p><p><h3 id="おわりに">おわりに</h3>次回「<a href="https://mathnote.info/entry/circle-method-3">Major arc&#x306E;&#x8A08;&#x7B97;</a>」につづく。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-ed366d27" name="f-ed366d27" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text"><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon" alt="\varepsilon"/>は他で使いたいところがあるので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu" alt="\nu"/>を用いる。</span></p>
+<p class="footnote"><a href="#fn-0a09cd1a" name="f-0a09cd1a" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">今後の議論がすべてうまくいく程度に小さくとる。</span></p>
+<p class="footnote"><a href="#fn-863981b2" name="f-863981b2" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text"><img src="https://chart.apis.google.com/chart?cht=tx&chl=s-2%5Ek%3E0" alt="s-2^k&gt;0"/>を仮定しているので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon" alt="\varepsilon"/>の代わりに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%2F%28s-2%5Ek%29" alt="\varepsilon /(s-2^k)"/>を用いることができる。こう取り換えることで評価式がきれいになるため。</span></p>
+</div>
+  </article>
+</body>
+</html>

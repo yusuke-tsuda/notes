@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J. Pintz : A note on the distribution of primes in short intervals</title>
+  <meta name="date" content="05/13/2020 22:40:04">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="A_note_on_the_distribution_of_primes_in_short_intervals">
+  <meta name="category" content="論文">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>J. Pintz : A note on the distribution of primes in short intervals</h1>
+      <div class="meta">Date: 05/13/2020 22:40:04 | Status: Draft | Category: 論文</div>
+    </header>
+<p>タイトルの論文を読んでいきます。<br />
+素数定理の誤差項の平均値に関する結果です。</p>
+<ul class="table-of-contents">
+    <li><a href="#背景">背景</a></li>
+    <li><a href="#主定理">主定理</a></li>
+    <li><a href="#主定理の証明">主定理の証明</a></li>
+    <li><a href="#おまけ">おまけ</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+    <li><a href="#参考文献">参考文献</a></li>
+</ul><p><h3 id="背景">背景</h3>von Mangoldt関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLambda%20%28n%29" alt="\Lambda (n)"/>に対し<br />
+\begin{align}<br />
+\psi (x)=\sum_{n \le x}\Lambda (n)<br />
+\end{align}とします。この関数は素数分布論において非常に重要で、たとえば素数定理は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpsi%20%28x%29%20%5Csim%20x" alt="\psi (x) \sim x"/>と同値です。しかし素数の個数を直接扱うよりも <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpsi%28x%29" alt="\psi(x)"/>を扱う方が簡単なことが多いため素数分布に関する話は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpsi%20%28x%29" alt="\psi (x)"/>の言葉で書かれることが多いです。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpsi%20%28x%29" alt="\psi (x)"/>の言葉で素数定理をおさらいします。</p><p><div class="box"><span class="box-title">定理(素数定理)</span><p>\begin{align}<br />
+\psi (x) = x +o(x) \quad (x\to \infty )<br />
+\end{align}</p></div></p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta%20%28x%29%3D%5Cpsi%20%28x%29-x" alt="\Delta (x)=\psi (x)-x"/>を<b>素数定理の誤差項</b>と呼びます。素数定理は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta%20%28x%29%20%3Do%28x%29" alt="\Delta (x) =o(x)"/>を表しています。素数定理の誤差項は素数分布論における重要な研究対象の一つで、次の定理がその重要性を物語っていると思われます。</p><p><div class="box"><span class="box-title">定理</span><p>リーマンゼータ関数に対するリーマン予想が成り立つことと<br />
+\begin{align}<br />
+\Delta (x) =O(x^{1/2}(\log x)^2)<br />
+\end{align}が成り立つことは同値である。</p></div></p><p>まぁでもやっぱり <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta%20%28x%29" alt="\Delta (x)"/>を各点 <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>での振る舞いを調べるのは相当難しい。そこで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta%20%28x%29" alt="\Delta (x)"/>の平均値を考えよう！となります。関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28x%29%2CD%28x%29" alt="E(x),D(x)"/>をそれぞれ<br />
+\begin{align}<br />
+&E(x) = \frac{1}{x}\int_1^{\infty} \Delta (t) dt \\<br />
+&D(x)= \frac{1}{x}\int_1^{\infty} |\Delta (t) | dt<br />
+\end{align}と置きます。このとき次が知られています。</p><p><div class="box"><span class="box-title">定理</span><p>リーマン予想を仮定すると\begin{align}<br />
+E(x),D(x)=O(\sqrt{x})<br />
+\end{align}が成り立つ。</p></div></p><p>平均的には先のリーマン予想下の評価よりも良い結果が得られています。</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=D%28x%29" alt="D(x)"/>についてはPintzによって無条件で<br />
+\begin{align}<br />
+D(x) {>} \frac{\sqrt{x}}{22000} \quad (x {>}2)<br />
+\end{align}というおもしろい結果も得られていて、上記の <img src="https://chart.apis.google.com/chart?cht=tx&chl=D%28x%29" alt="D(x)"/>の評価を合わせればリーマン予想下では <img src="https://chart.apis.google.com/chart?cht=tx&chl=D%28x%29" alt="D(x)"/>の増大度はほぼ決定したと言えるでしょう。</p><p><h3 id="主定理">主定理</h3>もうすこし視点を変えて短区間における平均値を考えてみます。つまり<br />
+\begin{align}<br />
+D\Big{(} \frac{x}{H},x\Big{)}=\frac{1}{(x/H)}\int_{x-x/H}^x |\Delta (t)| dt \quad \end{align}を考えてみます。<img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>に近づくほど <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta%20%28x%29" alt="\Delta (x)"/>の一点での値に近づいていくと考えられ、もしリーマン予想を仮定するなら先の評価によって<br />
+\begin{align}<br />
+\int_{x-1}^x |\Delta (t)|dt =O(x^{1/2}(\log x)^2)<br />
+\end{align}が成り立つことになります。<br />
+表題の論文における主定理は上記 <img src="https://chart.apis.google.com/chart?cht=tx&chl=D%28x%29" alt="D(x)"/>の評価の一般化にあたる次の定理です。</p><p><div class="box"><span class="box-title">主定理</span><p>リーマン予想を仮定すると<br />
+\begin{align}<br />
+\frac{1}{(x/H)}\int_{x-x/H}^x|\Delta (t)|^2 dt \ll x (\log (H+1))^4<br />
+\end{align}が成り立つ。さらにこれより<img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5Cle%20H%20%5Cle%20x" alt="1 \le H \le x"/>に対して<br />
+\begin{align}<br />
+D\Big{(}x-\frac{x}{H},x\Big{)} \ll \sqrt{x}(\log (H+1))^2<br />
+\end{align}が成り立つ</p></div></p><p><h3 id="主定理の証明">主定理の証明</h3>主定理の証明をしていきます。主定理の後半部分は前半部分の系として示されるので、ここでは主定理の前半部分の証明を見ていきましょう。議論の過程でリーマンゼータ関数の零点分布に関するいくつかの結果を認めて使いますので以下に補題としてまとめておきます。<br />
+以下、リーマンゼータ関数の非自明零点を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%3D%5Cbeta%20%2Bi%5Cgamma" alt="\rho=\beta +i\gamma"/>と表します。</p><p><div class="box"><span class="box-title">補題1</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5Cge%201" alt="x\ge 1"/>で\begin{align}<br />
+\sum_{0 {<} \gamma {<}x} \frac{1}{\gamma} \ll (\log x)^2 ,\quad<br />
+\sum_{0 {<} \gamma {<}x} \frac{1}{\gamma^2} \ll1<br />
+\end{align}が成り立つ。ここで和はリーマンゼータ関数の非自明零点に渡る。</p></div></p><p><div class="box"><span class="box-title">補題2</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=H%5Cge%201" alt="H\ge 1"/>で<br />
+\begin{align}<br />
+\sum_{\gamma {>}H}\frac{1}{\gamma^2} \ll \frac{\log (H+1)}{H}<br />
+\end{align}\begin{align}<br />
+\sum_{\gamma {>}H}\frac{\log \gamma }{\gamma^2}\ll \frac{(\log(H+1))^2}{H}<br />
+\end{align} が成り立つ。</p></div></p><p>次の補題に限りでは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma" alt="\gamma"/>は任意の実数を表しているとします(主定理の証明の中ではリーマンゼータ関数の非自明零点の虚部として用いますが)。</p><p><div class="box"><span class="box-title">補題3</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%5Cge%203%2CH%5Cge%201" alt="\gamma \ge 3,H\ge 1"/>で\begin{align}<br />
+\sum_{\gamma {<} \gamma' \le \gamma +H}\frac{1}{\gamma'} \ll \frac{H\log \gamma}{\gamma}<br />
+\end{align}がなりたつ。</p></div></p><p>これらの補題はすべて同じ手法で示すことができるので、後ほどおまけで証明を与えたいと思います。詳しくは参考文献を読んでみてください。<br />
+では主定理の証明を見ていきます。</p><p><u>主定理の証明</u> リーマン予想を仮定しているのでリーマンゼータ関数の零点は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%3D1%2F2%2Bi%5Cgamma%20%5C%3B%20%28%5Cgamma%20%5Cin%20%5Cmathbb%7BR%7D%29" alt="\rho =1/2+i\gamma \; (\gamma \in \mathbb{R})"/>とかける。<br />
+明示公式とリーマンゼータ関数の零点が実軸対称に分布していることより<br />
+\begin{align}<br />
+\Delta (t) =-\sum_{0 {<} \gamma {<}x }\Big{(}\frac{t^{\rho}}{\rho}+\frac{t^{\bar{\rho}}}{\bar{\rho}}\Big{)}+O({(}\log x)^2{)} \label{1}<br />
+\end{align}が <img src="https://chart.apis.google.com/chart?cht=tx&chl=t%5Cle%20x" alt="t\le x"/>で成立する。ここで和はリーマンゼータ関数の非自明零点に渡って走る。\eqref{1}の2乗を計算すれば補題1より<br />
+\begin{align}<br />
+\Delta (x)^2=\sum_{0 {<} \gamma ,\gamma' {<}x}\frac{t^{1+i(\gamma -\gamma')}}{\rho \bar{\rho'}} +O(\sqrt{x} (\log x)^4) \label{2}<br />
+\end{align}と計算できる。<br />
+主定理の前半の積分は\eqref{2}を代入すれば<br />
+\begin{align}<br />
+\frac{1}{(x/H)}\int_{x-x/H}^x |\Delta (t)|^2 dt =S(x,H) +O(\sqrt{x}(\log x)^4)<br />
+\end{align}となる。ここで<br />
+\begin{align}<br />
+S(x,H)=\frac{1}{(x/H)}\sum_{0{<}\gamma ,\gamma' {<}x}\frac{1}{\rho \bar{\rho'}} \int_{x-x/H}^x t^{1+i(\gamma -\gamma' )}dt<br />
+\end{align}と置いた。<img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28x%2CH%29" alt="S(x,H)"/>の積分の部分は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%5Cneq%20%5Cgamma%27" alt="\gamma \neq \gamma&#39;"/>なら<br />
+\begin{align}<br />
+\frac{1}{2+i(\gamma -\gamma')}\Big{(}x^{2+i(\gamma -\gamma')}-\Big{(}x-\frac{x}{H}\Big{)}^{2+i(\gamma -\gamma')}\Big{)} \notag<br />
+\end{align}\begin{align}<br />
+\ll \frac{x^2}{H|2+i(\gamma -\gamma')|}<br />
+\ll \min\Big\{{} \frac{x^2}{H}, \frac{x^2}{|\gamma -\gamma'|}\Big{\}}<br />
+\end{align}と計算できる<a href="#f-7666d2f5" name="fn-7666d2f5" title="1個目の評価が理解できていない。一般化された二項定理[https://mathtrain.jp/genenikou:title]が使えそうだけど展開して残った項の評価ができない...">*1</a>。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%3D%5Cgamma%27" alt="\gamma =\gamma&#39;"/>となる部分の影響は <img src="https://chart.apis.google.com/chart?cht=tx&chl=O%28x%29" alt="O(x)"/>程度なので主張の評価を示すためには<br />
+\begin{align}<br />
+\frac{1}{(x/H)}\sum_{0 {<} \gamma \neq \gamma' {<}x}\frac{1}{\gamma \gamma'}\min\Big\{{} \frac{x^2}{H}, \frac{x^2}{|\gamma -\gamma'|}\Big{\}} \ll x(\log (H+1))^4<br />
+\end{align}示せばよい。これは整理すると<br />
+\begin{align}<br />
+\sum_{0 {<} \gamma \neq \gamma' {<}x}\frac{1}{\gamma \gamma'}\min\Big\{{} 1, \frac{H}{|\gamma -\gamma'|}\Big{\}} \ll (\log (H+1))^4 <br />
+\end{align}となるが、和を<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%3C%20%5Cgamma%20%27" alt="\gamma &lt; \gamma &#39;"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%3E%5Cgamma%27" alt="\gamma &gt;\gamma&#39;"/>の二つに分けるとどちらも同様に評価できる。したがって主定理の主張は<br />
+\begin{align}<br />
+\sum_{0{<} \gamma {<} \gamma' {<} x}\frac{1}{\gamma \gamma'}\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}} \ll (\log (H+1))^4 \label{3}<br />
+\end{align}に帰着される。\eqref{3}を証明するために和を次の五つに分けて考える。ただし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%2C%20%5Cgamma%27" alt="\gamma , \gamma&#39;"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>未満であるという条件は省略する。</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=0%7B%3C%7D%5Cgamma%20%5Cle%20H" alt="0{&lt;}\gamma \le H"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%7B%3C%7D%20%5Cgamma%27%20%5Cle%20%5Cgamma%20%2BH" alt="\gamma {&lt;} \gamma&#39; \le \gamma +H"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=0%7B%3C%7D%5Cgamma%20%5Cle%20H" alt="0{&lt;}\gamma \le H"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%2BH%20%7B%3C%7D%5Cgamma%20%27" alt="\gamma +H {&lt;}\gamma &#39;"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=H%7B%3C%7D%5Cgamma%20" alt="H{&lt;}\gamma "/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cgamma%20%7B%3C%7D%20%5Cgamma%27%20%5Cle%20%5Cgamma%20%2BH" alt=" \gamma {&lt;} \gamma&#39; \le \gamma +H"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=H%7B%3C%7D%5Cgamma%20" alt="H{&lt;}\gamma "/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%2BH%7B%3C%7D%5Cgamma%27%20%5Cle%202%5Cgamma" alt="\gamma +H{&lt;}\gamma&#39; \le 2\gamma"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=H%20%7B%3C%7D%5Cgamma%20" alt="H {&lt;}\gamma "/>かつ<img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Cgamma%20%7B%3C%7D%5Cgamma%27" alt="2\gamma {&lt;}\gamma&#39;"/></li>
+</ol><p>(場合分け1の評価) 場合分け1のとき<br />
+\begin{align}<br />
+\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=1<br />
+\end{align}であるから、\eqref{3}の和の場合分け1の部分は補題1より<br />
+\begin{align}<br />
+=\sum_{0 {<}\gamma \le H} \frac{1}{\gamma} \sum_{\gamma {<} \gamma ' \le \gamma +H}\frac{1}{\gamma'} \le \Big{(}\sum_{0 {<}\gamma \le 2H}\frac{1}{\gamma}\Big{)}^2 \ll (\log (H+1))^4 <br />
+\end{align}と評価できる。<a href="#f-c6d14b2d" name="fn-c6d14b2d" title="注意として [tex:H+1]にしてあるのは [tex:\log1=0]を避けるためである。">*2</a></p><p>(場合分け2の評価) 場合分け2のとき条件より<br />
+\begin{align}<br />
+\gamma' -\gamma {>}H \ge \gamma<br />
+\end{align}であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%7B%3C%7D%20%5Cgamma%27%20%2F2" alt="\gamma {&lt;} \gamma&#39; /2"/>となる。このとき<br />
+\begin{align}<br />
+\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=\frac{H}{\gamma'- \gamma }\le \frac{H}{(\gamma'/2)}<br />
+\end{align}であるから\eqref{3}の和の場合分け2の部分は補題2より<br />
+\begin{align}<br />
+\ll \sum_{0 {<} \gamma \le H} \frac{1}{\gamma} \sum_{\gamma ' {>}H}\frac{H}{(\gamma'^2/2)} \ll (\log (H+1))^3<br />
+\end{align} となる。</p><p>(場合分け3の評価) 場合分け3の条件より<br />
+\begin{align}<br />
+\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=1<br />
+\end{align}であるから\eqref{3}の和の場合分け3の部分は補題2と補題3より<br />
+\begin{align}<br />
+\sum_{\gamma >H}\frac{1}{\gamma} \sum_{\gamma {<} \gamma' \le \gamma +H}\frac{1}{\gamma'} \ll \sum_{\gamma {>}H} \frac{H\log \gamma}{\gamma^2} \ll (\log (H+1))^2<br />
+\end{align}となる。</p><p>(場合分け4の評価) 場合分け4の条件より<br />
+\begin{align}<br />
+\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=\frac{H}{\gamma' -\gamma}<br />
+\end{align}である。したがって\eqref{3}の和の場合分け4の部分は<br />
+\begin{align}<br />
+&\sum_{\gamma {>}H}\frac{1}{\gamma} \sum_{ \gamma +H {<} \gamma' \le 2\gamma} \frac{H}{\gamma' (\gamma' -\gamma)}\notag \\<br />
+&\ll \sum_{\gamma {>}H} \sum_{1 \le n \le [\gamma /H]}\frac{H\log \gamma}{nH} \ll (\log (H+1))^3<br />
+\end{align}となる。<a href="#f-db91a3dc" name="fn-db91a3dc" title="場合分け4の評価がよくわからない。昇順にならべたリーマンゼータ関数の非自明零点の虚部 [tex:\gamma_n]に対して [tex:\gamma_n\sim (2\pi n)/\log n]となることとかを使うのかな...。 ">*3</a></p><p>(場合分け5の評価) 場合分け5の条件より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%7B%3C%7D%20%5Cgamma%27%2F2" alt="\gamma {&lt;} \gamma&#39;/2"/>であるから<br />
+\begin{align}<br />
+\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=\frac{H}{\gamma' -\gamma} \le \frac{H}{(\gamma'/2)}<br />
+\end{align}となる。したがって\eqref{3}の和の場合分け5の部分は補題2より<br />
+\begin{align}<br />
+\ll \sum_{\gamma >H}\frac{1}{\gamma} \sum_{\gamma' >2\gamma} \frac{H}{(\gamma'^2/2)} \ll \sum_{\gamma >H} \frac{H\log \gamma}{\gamma ^2} \ll (\log (H+1))^2<br />
+\end{align}となる。</p><p>以上より\eqref{3}が示され、主定理が証明できた。(QED)</p><br />
+<p><h3 id="おまけ">おまけ</h3>主定理の証明の途中でリーマンゼータ関数の零点の虚部 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma" alt="\gamma"/>に渡る様々な和が出てきました。これらの評価はすべて次の定理から導出することができます。</p><p><div class="box"><span class="box-title">定理</span><p>リーマンゼータ関数の非自明零点のうち虚部 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma" alt="\gamma"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%7B%3C%7D%5Cgamma%20%5Cle%20T" alt="0 {&lt;}\gamma \le T"/>を満たすものの個数を <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%28T%29" alt="N(T)"/>で表す。この時<br />
+\begin{align}<br />
+N(T)=\frac{T}{2\pi }\log T+O(T) \quad (T\ge 2)<br />
+\end{align}が成り立つ。</p></div></p><p>この定理(もしくはもう少し精密なバージョン)とAbelの総和法を使って上に出てきた和に関する評価がすべて証明できます。この定理自体の証明は参考書に譲るとして、主定理の証明で用いた和の評価の証明をしてみたいと思います。どれもほとんど同じ方法で証明できるので一個だけピックアップして示します。</p><p><div class="box"><span class="box-title">補題</span><p>\begin{align}<br />
+\sum_{\gamma {<} \gamma' \le \gamma +H}\frac{1}{\gamma'} \ll \frac{H\log \gamma}{\gamma} \quad (\gamma \ge 3 ,H\ge 1)<br />
+\end{align}</p></div></p><p><u>補題の証明</u> Abelの総和法を用いれば<br />
+\begin{align}<br />
+\sum_{\gamma {<} \gamma' \le \gamma +H}\frac{1}{\gamma'}<br />
+=\frac{N(\gamma +H)}{\gamma +H}-\frac{N(\gamma )}{\gamma}+\int_{\gamma}^{\gamma +H} \frac{N(t)}{t^2}dt<br />
+\end{align}となる。ここで右辺最初の二項は上記の定理を用いれば<br />
+\begin{align}<br />
+\frac{1}{2\pi}\log (\gamma +H) - \frac{1}{2\pi}\log \gamma +O(1) \ll \log \Big{(}1+\frac{H}{\gamma} \Big{)} \le \frac{H}{\gamma}<br />
+\end{align}と評価できる。したがって最後の積分項が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28H%5Clog%20%5Cgamma%20%29%2F%5Cgamma" alt="(H\log \gamma )/\gamma"/>て抑えられれば良い。定理より<img src="https://chart.apis.google.com/chart?cht=tx&chl=N%28T%29%20%5Cll%20T%5Clog%20T" alt="N(T) \ll T\log T"/>であり、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Clog%20t%29%2Ft" alt="(\log t)/t"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=t%5Cge%203" alt="t\ge 3"/>で単調減少であることに注意すれば積分項は<br />
+\begin{align}<br />
+\ll \int_{\gamma}^{\gamma +H} \frac{\log t}{t}dt \le \frac{H \log \gamma}{\gamma}<br />
+\end{align}となるので補題が示された。(QED)</p><p>ちなみに主定理の証明の中でこの補題をリーマンゼータ関数の非自明零点の虚部 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma" alt="\gamma"/>に対して用いていますが、虚部が正の非自明零点で虚部が最も小さいものは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma%20%3D14.13..." alt="\gamma =14.13..."/>であることが知られていますので問題なく適用できます。</p><p>証明していない和の評価もこの補題の証明とほとんど同様に示せるので挑戦してみてください。</p><p><h3 id="おわりに">おわりに</h3>素数定理の誤差項の話でした！明示公式が上手に使われていて面白かったです。場合分けが大変ですが、平均値にすると突然(各点の議論と比べて)やさしくなりますね。二点ほど証明の穴を埋められない部分があったのでいずれ考えるかもしれないし、考えないかもしれません。</p><p><h3 id="参考文献">参考文献</h3><b>(1) リーマンのゼータ関数(開かれた数学)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"リーマンのゼータ関数 (開かれた数学)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/51P5XRTK2AL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4254117310","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"s8qV2","s":"l"});</script><div id="msmaflink-s8qV2">リンク</div></p><p>明示公式やおまけで出てきた定理の証明などはこの本にすべて書いてあります。話題はリーマンゼータ関数に限られていますが、その分かなり深くまでゼータ関数の理論に入り込むことができるテキストです。複素関数論をそれなりに知っていれば読めるのでぜひ読んでみてください。</p><p><b>(2) 素数とゼータ関数(共立講座 数学の輝き)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"素数とゼータ関数 (共立講座 数学の輝き)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/41ToMTaP7BL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4320112008","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"UhcaQ","s":"l"});</script><div id="msmaflink-UhcaQ">リンク</div></p><p>(1)と同じくゼータ関数のテキストで、こちらでも明示公式などの証明を読むことができます。この本は(1)と比べて初等的な素数分布論の話に紙面を使っていることが特徴です。またこちらでは算術級数の素数定理やDirichletのL関数についても学ぶことができます。難易度は(1)より少し簡単で例示が豊富なので、複素関数論を学んでこれから解析数論をやろうという初学者の方にもおすすめです。</p><p><b>(3) A note on the distribution of primes in short intervals</b><br />
+論文URL : <a href="https://link.springer.com/article/10.1007/BF01950287">https://link.springer.com/article/10.1007/BF01950287</a><br />
+タイトルの論文です。</p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-7666d2f5" name="f-7666d2f5" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">1個目の評価が理解できていない。一般化された二項定理<a href="https://mathtrain.jp/genenikou">&#x4E00;&#x822C;&#x5316;&#x4E8C;&#x9805;&#x5B9A;&#x7406;&#x3068;&#x30EB;&#x30FC;&#x30C8;&#x306A;&#x3069;&#x306E;&#x8FD1;&#x4F3C; | &#x9AD8;&#x6821;&#x6570;&#x5B66;&#x306E;&#x7F8E;&#x3057;&#x3044;&#x7269;&#x8A9E;</a>が使えそうだけど展開して残った項の評価ができない...</span></p>
+<p class="footnote"><a href="#fn-c6d14b2d" name="f-c6d14b2d" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">注意として <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%2B1" alt="H+1"/>にしてあるのは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog1%3D0" alt="\log1=0"/>を避けるためである。</span></p>
+<p class="footnote"><a href="#fn-db91a3dc" name="f-db91a3dc" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text">場合分け4の評価がよくわからない。昇順にならべたリーマンゼータ関数の非自明零点の虚部 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma_n" alt="\gamma_n"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cgamma_n%5Csim%20%282%5Cpi%20n%29%2F%5Clog%20n" alt="\gamma_n\sim (2\pi n)/\log n"/>となることとかを使うのかな...。 </span></p>
+</div>
+  </article>
+</body>
+</html>

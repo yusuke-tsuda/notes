@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自然数をいくつかの自然数の積で表す方法の数について</title>
+  <meta name="date" content="04/07/2020 19:50:11">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="the-number-of-product-expression">
+  <meta name="category" content="整数論">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>自然数をいくつかの自然数の積で表す方法の数について</h1>
+      <div class="meta">Date: 04/07/2020 19:50:11 | Status: Publish | Category: 整数論, 解析的整数論</div>
+    </header>
+<p>問題です！<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5C%3B" alt=" \;"/></p><p><center>6を三つ自然数の積で表す方法はいくつあるでしょうか？(積の順番も考慮してください)</center></p><p>正解は<br />
+\begin{align*}<br />
+6=&1\cdot 1 \cdot 6,\; 1\cdot 2 \cdot 3,\; 1 \cdot 3 \cdot 2 \\<br />
+&1\cdot 6 \cdot 1, \; 2 \cdot 1 \cdot 3, \; 2 \cdot 3 \cdot 1 \\<br />
+& 3 \cdot 1 \cdot 2, \; 3 \cdot 2 \cdot 1,\; 6\cdot 1 \cdot 1<br />
+\end{align*}の9通りでした！合ってましたか？ということで今回は</p><p><center>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個の自然数の積で表示する方法の数</center></p><p>について考えていきたいと思います。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#和を用いた表現">和を用いた表現</a></li>
+    <li><a href="#上からの評価">上からの評価</a></li>
+    <li><a href="#約数和関数について">約数和関数について</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1) 数論入門 I (シュプリンガー数学クラシックス)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"数論入門 I (シュプリンガー数学クラシックス 第)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/41v0apDRhXL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4621062263","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/4621062263","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/%E6%95%B0%E8%AB%96%E5%85%A5%E9%96%80%20I%20(%E3%82%B7%E3%83%A5%E3%83%97%E3%83%AA%E3%83%B3%E3%82%AC%E3%83%BC%E6%95%B0%E5%AD%A6%E3%82%AF%E3%83%A9%E3%82%B7%E3%83%83%E3%82%AF%E3%82%B9%20%E7%AC%AC)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=%E6%95%B0%E8%AB%96%E5%85%A5%E9%96%80%20I%20(%E3%82%B7%E3%83%A5%E3%83%97%E3%83%AA%E3%83%B3%E3%82%AC%E3%83%BC%E6%95%B0%E5%AD%A6%E3%82%AF%E3%83%A9%E3%82%B7%E3%83%83%E3%82%AF%E3%82%B9%20%E7%AC%AC)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"mIVZd","s":"l"});</script><div id="msmaflink-mIVZd">リンク</div></p><p><b>(2) 解析的整数論〈1〉素数分布論 (朝倉数学大系)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"解析的整数論〈1〉素数分布論 (朝倉数学大系)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ItWGmtI7L.jpg","\/41X16Yj0B6L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/425411821X","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"cRmFW","s":"l"});</script><div id="msmaflink-cRmFW">リンク</div></p><p><h3 id="和を用いた表現">和を用いた表現</h3>上述の問題を考えるために次の数論的関数を導入します。</p><p><div class="box"><span class="box-title">定義</span><p>数論的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>を<img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D1" alt="k=1"/>に対しては<div class="horizontal-scroll">\begin{align}<br />
+\tau_1(n)=1(n):=1 \quad (\forall n \in \mathbb{N})<br />
+\end{align}</div>とし、 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%5Cge%202" alt="k\ge 2"/>に対しては<br />
+\begin{align}<br />
+\tau_k(n)=\sum_{e_1\cdots e_k=n}1<br />
+\end{align}と定める。</p></div></p><p>あきらかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>は自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個の自然数の積で表す方法の数を表しています。先の問題は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_3%286%29%3D9" alt="\tau_3(6)=9"/>を意味しています。<br />
+定義より <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%5Cge%202" alt="k\ge 2"/>なら<br />
+\begin{align}<br />
+\tau_k(n)=\sum_{e_1\cdots e_{k-1}|n}1<br />
+\end{align}が成り立ちます。特に <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D2" alt="k=2"/>の場合は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_2%28n%29%3Dd%28n%29" alt="\tau_2(n)=d(n)"/>となります( <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%28n%29" alt="d(n)"/>は約数個数関数)ので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>は約数個数関数の一般化にもなっています。<a href="#f-9fed310c" id="fn-9fed310c" name="fn-9fed310c" title="このことより [tex:\tau_k(n)]は一般約数関数と呼ばれることもあり、著者によっては [tex:\tau_k(n)]の代わりに [tex:d_k(n)]を用いることもある。">*1</a></p><p>以前このブログでDirichletの畳み込み積を紹介しました。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2F2020%2F04%2F05%2FDirichlet-convolution-product" title="数論的関数に対するDirichletの畳み込み積 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/2020/04/05/Dirichlet-convolution-product">mathnote.info</a></cite></p><p>Dirichletの畳み込み積を用いると <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>は簡単に<br />
+\begin{align}<br />
+\tau_k(n)=\underbrace{1\ast \cdots \ast 1}_{k\mathrm{個}}(n)<br />
+\end{align}と表すことができます。畳み込み積は乗法性を保つので、この表示より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>が乗法的な関数であることもわかります。さらにDirichletの畳み込み積の定義より<img src="https://chart.apis.google.com/chart?cht=tx&chl=k%5Cge%202" alt="k\ge 2"/>なら<div class="wide-scroll">\begin{align}<br />
+\tau_k(n)=1\ast (1\ast \cdots \ast 1)(n)=\sum_{e|n}\tau_{k-1}(e) \label{1}<br />
+\end{align}</div>と帰納的に表すこともできます。</p><p>Dirichletの畳み込み積とDirichlet級数の関係を考えればリーマンゼータ関数のべき乗を<br />
+\begin{align}<br />
+\zeta (s)^k=\sum_{n=1}^{\infty} \frac{\tau_k(n)}{n^s}　\label{2}<br />
+\end{align}と表すことができます。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>はリーマンゼータ関数ともかかわってくる重要な数論的関数なのです。</p><p><h3 id="上からの評価">上からの評価</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>の上からの評価を与えることができるので紹介します。まず一つ補題を証明します。次の補題が証明できれば式\eqref{1}より帰納的に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>の評価を得ることができます。</p><p><div class="box"><span class="box-title">補題</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%3E0" alt="\varepsilon&gt;0"/>に対し約数個数関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%28n%29%3D%5Ctau_2%28n%29" alt="d(n)=\tau_2(n)"/>は<br />
+\begin{align}<br />
+d(n) \ll_{\varepsilon}n^{\varepsilon}<br />
+\end{align}を満たす。</p></div></p><p><u>証明</u> 自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が<br />
+\begin{align}<br />
+n=p_1^{a_1}\cdots p_t^{a_t}<br />
+\end{align}と因数分解されているとする。このとき<br />
+\begin{align}<br />
+d(n)=\prod_{i=1}^t (a_i+1)<br />
+\end{align}であるから<br />
+\begin{align}<br />
+\frac{d(n)}{n^{\varepsilon}} = \prod_{i=1}^t \Big{(}\frac{a_i+1}{p^{\varepsilon a_i}}\Big{)}<br />
+\end{align}と表せる。<br />
+ここで積を <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_i%3C2%5E%7B1%2F%5Cvarepsilon%7D" alt="p_i&lt;2^{1/\varepsilon}"/>であるところと <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_i%20%5Cge%202%5E%7B1%2F%5Cvarepsilon%7D" alt="p_i \ge 2^{1/\varepsilon}"/>であるところで分割して<div class="horizontal-scroll">\begin{align}<br />
+\frac{d(n)}{n^{\varepsilon}} = \prod_{p_i<2^{1/\varepsilon}}\Big{(}\frac{a_i+1}{p_i^{\varepsilon a_i}}\Big{)}\cdot \prod_{p_i\ge 2^{1/\varepsilon}}\Big{(}\frac{a_i+1}{p_i^{\varepsilon a_i}}\Big{)}<br />
+\end{align}</div>と表す。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%20%5Cge%202%5E%7B1%2F%5Cvarepsilon%7D%2Ca%5Cge%201" alt="p \ge 2^{1/\varepsilon},a\ge 1"/>なら<br />
+\begin{align}<br />
+\frac{a+1}{p^{\varepsilon a}}\le \frac{a+1}{2^a} \le 1<br />
+\end{align}であるから<br />
+\begin{align}<br />
+\frac{d(n)}{n^{\varepsilon}} \le \prod_{p_i<2^{1/\varepsilon}}\Big{(}\frac{a_i+1}{p^{\varepsilon a_i}}\Big{)}<br />
+\end{align}と評価できる。任意の素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%5Cge%201" alt="a\ge 1"/>に対し<br />
+\begin{align}<br />
+p^{\varepsilon a} \ge 2^{\varepsilon a} =e^{\varepsilon a \log 2}\ge \varepsilon a \log 2<br />
+\end{align}となるから<br />
+\begin{align}<br />
+\frac{a+1}{p^{\varepsilon a}}\le \frac{a}{p^{\varepsilon a}}+1 \le \frac{1}{\varepsilon \log 2}+1<br />
+\end{align}と評価できる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%20%3C2%5E%7B1%2F%5Cvarepsilon%7D" alt="p &lt;2^{1/\varepsilon}"/>を満たす素数の個数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5E%7B1%2F%5Cvarepsilon%7D" alt="2^{1/\varepsilon}"/>以下だから<div class="horizontal-scroll">\begin{align}<br />
+\frac{d(n)}{n^{\varepsilon}} = \prod_{p_i<2^{1/\varepsilon}}\Big{(}\frac{1}{\varepsilon \log 2}+1\Big{)} \le \Big{(}\frac{1}{\varepsilon \log 2}+1\Big{)}^{2^{1/\varepsilon}} \ll_{\varepsilon} 1<br />
+\end{align}</div>となり題意が示された。(QED)</p><p>この補題より次のような <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>の評価が導けます。</p><p><div class="box"><span class="box-title">定理</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%3E0" alt="\varepsilon&gt;0"/>に対して<br />
+\begin{align}<br />
+\tau_k(n)\ll_{\varepsilon} n^{\varepsilon}<br />
+\end{align}が成立。</p></div></p><p><u>証明</u> 帰納法で示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D1" alt="k=1"/>のときは明らかで <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D2" alt="k=2"/>のときは補題である。<img src="https://chart.apis.google.com/chart?cht=tx&chl=k%5Cge%202" alt="k\ge 2"/>で題意が成立していると仮定する。<img src="https://chart.apis.google.com/chart?cht=tx&chl=e%7Cn" alt="e|n"/>なら<div class="wide-scroll">\begin{align}<br />
+\tau_k(e) =\sum_{e_1 \cdots e_{k-1}|e}1 \le \sum_{e_1 \cdots e_{k-1}|n}1=\tau_k(n)<br />
+\end{align}</div>が成立。したがって式\eqref{1}と帰納法の仮定より<div class="horizontal-scroll">\begin{align}<br />
+\tau_{k+1}(n) =\sum_{e|n}\tau_k(e) \le \tau_k(n)d(n) \ll_{\varepsilon} n^{\varepsilon}<br />
+\end{align}</div>となる。(QED)<br />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="約数和関数について">約数和関数について</h3>つづいて約数関数の平均値について考察します。</p><p><div class="box"><span class="box-title">定義(約数和関数)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta_%7Bk%2Cl%7D%28x%29" alt="\Delta_{k,l}(x)"/>を<br />
+\begin{align}<br />
+\Delta_{k,l}(x)=\sum_{n\le x}\tau_k(n)^l<br />
+\end{align}と定義する。これを約数和関数と呼ぶ。</p></div></p><p>一般に数論的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%28n%29" alt="a(n)"/>のDirichlet母関数として定義されるDirichlet級数<br />
+\begin{align}<br />
+L(s,a)=\sum_{n=1}^{\infty}\frac{a(n)}{n^s}<br />
+\end{align}と <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%28n%29" alt="a(n)"/>の和<br />
+\begin{align}<br />
+\sum_{n\le x}a(n)<br />
+\end{align}には深い関係があります。<a href="#f-cd921731" id="fn-cd921731" name="fn-cd921731" title="たとえば
+[https://ja.wikipedia.org/wiki/%E3%83%9A%E3%83%AD%E3%83%B3%E3%81%AE%E5%85%AC%E5%BC%8F:title]
+など。">*2</a></p><p>リーマンゼータ関数の理論に関連して約数和関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CDelta_%7Bk%2Cl%7D%28x%29" alt="\Delta_{k,l}(x)"/>の挙動を調べる問題は一般に約数問題といわれており、特に <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D2%2Cl%3D1" alt="k=2,l=1"/>の場合はDirichletの約数問題と呼ばれます。<br />
+ここではリーマンゼータ関数と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>の関係式\eqref{2}を応用して約数和関数の評価を証明してみましょう。まずは次の補題を証明します。この補題はそれ自身重要なものです。</p><p><div class="box"><span class="box-title">補題</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2Cl%5Cge%201" alt="k,l\ge 1"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\le x}\frac{\tau_k(n)^l }{n}\ll (\log x)^{k^l} \quad (x\to \infty )<br />
+\end{align}</div>が成り立つ。</p></div></p><p><u>証明</u> 和を変形していくと <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>の定義式より<div class="wide-scroll">\begin{align}<br />
+\sum_{n\le x}\frac{\tau_k(n)^l}{n}=\sum_{n\le x}\Big{(}\sum_{e_1\cdots e_k=n}1\Big{)}\frac{\tau_k(n)^{l-1}}{n}=\sum_{\substack{e_1,\dots ,e_k \\ n=e_1 \cdots e_k \le x}}\frac{\tau_k(n)^{l-1}}{n} \label{3}<br />
+\end{align}</div>とかける。ここで任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n_1%2C%5Cdots%20%2Cn_k" alt="n_1,\dots ,n_k"/>に対し<div class="horizontal-scroll">\begin{align}<br />
+\tau_k(n_1\cdots n_k) =\sum_{e_1\cdots e_k=n_1 \cdots n_k}1 \le \prod_{i=1}^k \Big{(}\sum_{e_1\cdots e_k=n_i}1\Big{)}=\prod_{i=1}^k\tau_k(n_i)<br />
+\end{align}</div>が成り立つから式\eqref{3}より<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\le x}\frac{\tau_k(n)^l}{n} \le \sum_{\substack{e_1,\dots ,e_k \\ n=e_1 \cdots e_k \le x}}\prod_{i=1}^k\frac{\tau_k(e_i)^{l-1}}{e_i} \le \Big{(}\sum_{n\le x}\frac{\tau_k(n)^{l-1}}{n}\Big{)}^k \label{4}<br />
+\end{align}</div>と評価できる。不等式\eqref{4}を繰り返し用いれば<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n\le x}\frac{\tau_k(n)^l}{n} \le \Big{(}\sum_{n\le x}\frac{1}{n}\Big{)}^{k^l} \ll (\log x)^{k^l}<br />
+\end{align}</div>を得る。(QED)</p><p>約数和関数に関しては以下の評価が成立します。</p><p><div class="box"><span class="box-title">定理</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2Cl%5Cge%201" alt="k,l\ge 1"/>に対して<div class="horizontal-scroll">\begin{align}<br />
+\Delta_{k,l} (x) \ll x(\log x)^{k^l-1} \quad (x\to \infty )<br />
+\end{align}</div>が成立。</p></div></p><p><u>証明</u><br />
+( <img src="https://chart.apis.google.com/chart?cht=tx&chl=l%3D1" alt="l=1"/>のとき) このとき定義より<div class="horizontal-scroll">\begin{align}<br />
+\Delta_{k,1}(x)=\sum_{n\le x}\tau_k(n)=\sum_{n\le x}\sum_{e|n}\tau_{k-1}(e)<br />
+\end{align}</div>となるので和の順序を変更することで<div class="horizontal-scroll">\begin{align}<br />
+=\sum_{e\le x}\sum_{\substack{e|n \\ n\le x}}\tau_{k-1}(e) \ll x\sum_{e\le x}\frac{\tau_{k-1}(e)}{e} <br />
+\end{align}</div>とできる。最後の式は先の補題の <img src="https://chart.apis.google.com/chart?cht=tx&chl=l%3D1" alt="l=1"/>の場合から評価できて<br />
+\begin{align}<br />
+\ll x(\log x)^{k-1}<br />
+\end{align}となる。</p><p>( <img src="https://chart.apis.google.com/chart?cht=tx&chl=l%3E1" alt="l&gt;1"/>のとき) 数論的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29%5El" alt="\tau_k(n)^l"/>のDirichlet母関数を<br />
+\begin{align}<br />
+L(s,\tau_k^l)=\sum_{n=1}^{\infty}\frac{\tau_k(n)^l}{n^s} \quad (s >1)<br />
+\end{align}と置く。先の定理より任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29%5El%20%5Cll%20n%5E%7B%5Cvarepsilon%7D" alt="\tau_k(n)^l \ll n^{\varepsilon}"/>であるからこの級数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E1" alt="s&gt;1"/>で広義一様収束する。係数は乗法的であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Ctau_k%5El%29" alt="L(s,\tau_k^l)"/>はEuler積表示を持っていて、素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28p%29%3Dk" alt="\tau_k(p)=k"/>となることに注意すれば<div class="wide-scroll">\begin{align}<br />
+L(s,\tau_k^l)&=\prod_{p:\mathrm{素数}}\Big{(}1+\frac{\tau_k(p)^l}{p^s}+\frac{\tau_k(p^2)^l}{p^{2s}}+\cdots \Big{)} \notag \\<br />
+&= \prod_{p:\mathrm{素数}}\Big{(}1+\frac{\tau_k(p)^l}{p^s}+\sum_{j=2}^{\infty}\frac{\tau_k(p^j)^l}{p^{js}} \Big{)}\notag　\\<br />
+&= \prod_{p:\mathrm{素数}}\Big{(}1+\frac{k^l}{p^s}+\sum_{j=2}^{\infty}\frac{\tau_k(p^j)^l}{p^{js}} \Big{)} <br />
+\end{align}</div>とかける。この表示から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%28s%29%5E%7Bk%5El%7D" alt="\zeta (s)^{k^l}"/>のEuler積をくくりだすと<div class="horizontal-scroll">\begin{align}<br />
+=\zeta (s)^{k^l} \prod_{p:\mathrm{素数}}\Big{(}1-\frac{1}{p^s}\Big{)}^{k^l}\Big{(}1+\frac{k^l}{p^s}+\sum_{j=2}^{\infty}\frac{\tau_k(p^j)^l}{p^{js}} \Big{)} \label{5}<br />
+\end{align}</div>とかける。このとき式\eqref{5}の無限積の部分が <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E1%2F2" alt="s&gt;1/2"/>で絶対収束することが以下のように示せる。</p><p>(無限積の収束性) まず任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20a%2Cb%3E0" alt=" a,b&gt;0"/>に対して<br />
+\begin{align}<br />
+a\log \Big{(}1-\frac{1}{x} \Big{)} +\log \Big{(}1+\frac{a}{x}+b\Big{)} \notag<br />
+\end{align}\begin{align}<br />
+\to \log (1+b) >0 \quad (x\to \infty)<br />
+\end{align}であるから、素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>が十分大きければ<div class="horizontal-scroll">\begin{align}<br />
+k^l \log \Big{(}1-\frac{1}{p^s}\Big{)}+\log \Big{(}1+\frac{k^l}{p^s}+\sum_{j=2}^{\infty}\frac{\tau_k(p^j)^l}{p^{js}} \Big{)} >0 \label{6}<br />
+\end{align}</div>である。式\eqref{5}の無限積が絶対収束することと(6)の素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>にわたる無限和が絶対収束することは同値であり、\eqref{6}は不等式<br />
+\begin{align}<br />
+\log (1-x) &\le -x \quad &&(-1{<}x{<}1) <br />
+\end{align}\begin{align}<br />
+\log (1+x) &\le x \quad  &&(x\ge 0)<br />
+\end{align}を用いれば、\eqref{6}より 十分大きい<img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対し<div class="horizontal-scroll">\begin{align}<br />
+\Big{|}k^l \log \Big{(}1-\frac{1}{p^s}\Big{)}+\log \Big{(}1+\frac{k^l}{p^s}+\sum_{j=2}^{\infty}\frac{\tau_k(p^j)^l}{p^{js}} \Big{)}\Big{|} \le \sum_{j=2}^{\infty}\frac{\tau_k(p^j)^l}{p^{js}}<br />
+\end{align}</div>が成り立つ。先の定理 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29%5El%20%5Cll%20n%5E%7B%5Cvarepsilon%7D" alt="\tau_k(n)^l \ll n^{\varepsilon}"/>より<br />
+\begin{align}<br />
+\sum_{p}\sum_{j=2}^{\infty}\frac{\tau_k(p^j)^l}{p^{js}}<br />
+\end{align}は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E1%2F2" alt="s&gt;1/2"/>で収束する。したがって\eqref{5}の無限積は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E1%2F2" alt="s&gt;1/2"/>で収束することがわかる。</p><p>\eqref{5}の無限積を展開すればなんらかしらの <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%28n%29" alt="h(n)"/>を用いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E1%2F2" alt="s&gt;1/2"/>で絶対収束するDirichlet級数<br />
+\begin{align}<br />
+L(s,h)=\sum_{n=1}^{\infty}\frac{h(n)}{n^s} \quad (s>\frac{1}{2})<br />
+\end{align}となり、\eqref{5}は<br />
+\begin{align}<br />
+L(s,\tau_k^l )=\zeta (s)^{k^l}L(s,h)<br />
+\end{align}とかける。Dirichlet級数の積はDirichletの畳み込み積でかけるので、この等式と\eqref{2}より<div class="wide-scroll">\begin{align}<br />
+\tau_k(n)^l=\tau_{k^l}\ast h(n)=\sum_{m|n}h(m)\tau_{k^l}\Big{(}\frac{n}{m}\Big{)}<br />
+\end{align}</div>が成り立つ。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=l%3D1" alt="l=1"/>の場合の評価を用いれば<div class="horizontal-scroll">\begin{align}<br />
+\Delta_{k,l}(x) &\le \sum_{n\le x}\sum_{m|n}|h(m)|\tau_{k^l}\Big{(}\frac{n}{m}\Big{)} \notag \\<br />
+& =\sum_{m\le x}|h(m)|\sum_{\substack{m|n \\ n\le x}}\tau_{k^l}\Big{(}\frac{n}{m}\Big{)}\notag  \\<br />
+&=\sum_{m\le x}|h(m)|\sum_{n'\le x/m} \tau_{k^l}(n') \quad (\because n=mn')\notag  \\<br />
+&\ll \sum_{m\le x}|h(m)|\frac{x}{m}\Big{(}\log \frac{x}{m} \Big{)}^{k^l-1} \notag \\<br />
+&\le x(\log x)^{k^l-1}\sum_{m\le x}\frac{|h(m)|}{m} \notag \\<br />
+& \ll x(\log x)^{k^l-1}<br />
+\end{align}</div>と評価できる。ただし最後は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20L%28s%2Ch%29" alt=" L(s,h)"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>で絶対収束することを用いた。したがって定理の評価が示された。(QED)</p><p><h3 id="おわりに">おわりに</h3>約数問題は現在も活発に研究されている問題です。最後は少し複雑になりましたがEuler積の応用として興味深い手法になっていると感じます。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-9fed310c" id="f-9fed310c" name="f-9fed310c" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">このことより <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>は一般約数関数と呼ばれることもあり、著者によっては <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>の代わりに <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_k%28n%29" alt="d_k(n)"/>を用いることもある。</span></p>
+<p class="footnote"><a href="#fn-cd921731" id="f-cd921731" name="f-cd921731" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">たとえば
+<a href="https://ja.wikipedia.org/wiki/%E3%83%9A%E3%83%AD%E3%83%B3%E3%81%AE%E5%85%AC%E5%BC%8F">&#x30DA;&#x30ED;&#x30F3;&#x306E;&#x516C;&#x5F0F; - Wikipedia</a>
+など。</span></p>
+</div>
+  </article>
+</body>
+</html>

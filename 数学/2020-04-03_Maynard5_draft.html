@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maynardの双子素数に関する論文　§5</title>
+  <meta name="date" content="04/03/2020 19:41:29">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="Maynard5">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Maynardの双子素数に関する論文　§5</h1>
+      <div class="meta">Date: 04/03/2020 19:41:29 | Status: Draft | Category: </div>
+    </header>
+<p>Maynardの論文「<i>Small gaps between primes</i>」の§5を読んでいきます。</p><p><span style="color: #ff0000">前回の記事を載せる</span><br />
+</p>
+<ul class="table-of-contents">
+    <li><a href="#Notationと復習">Notationと復習</a></li>
+    <li><a href="#テクニカルな仮定">テクニカルな仮定</a></li>
+    <li><a href="#S_1Nの漸近評価補題51">S_1(N)の漸近評価(補題5.1)</a></li>
+</ul><p><h3 id="Notationと復習">Notationと復習</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=H%3D%5C%7Bh_1%2C%20%5Cdots%20%2C%20h_k%5C%7D" alt="H=\{h_1, \dots , h_k\}"/>は固定されたadmissible setであるとします。<br />
+LandauのBig-O記法及びSmall-O記法、Vinogradov記号は全て<img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5Cto%20%5Cinfty" alt="N\to \infty"/>で成立するものとし、オーダー定数の<img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>依存は明記しません。各々の記号については、</p>
+
+<ul>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28n%29" alt="\varphi (n)"/>はEulerのトーシェント関数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmu%20%28n%29" alt=" \mu (n)"/>はMöbius関数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%CF%84_r%20%28n%29" alt=" &tau;_r (n)"/>は自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>個の積で表す方法の個数、つまり</li>
+</ul><p>\begin{align}<br />
+τ_r (n) =\sum_{m_1 \cdots m_r=n}1<br />
+\end{align}</p>
+
+<ul>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28a%2Cb%29%2C%5Ba%2Cb" alt=" (a,b),[a,b"/>]はそれぞれ最大公約数と最小公倍数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20D_0%3D%5Clog%20%5Clog%20%5Clog%20N" alt=" D_0=\log \log \log N"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20W%3D%5Cprod_%7Bp%5Cle%20D_0%7Dp%20%5Cll%20%28%5Clog%20%5Clog%20N%29%5E2" alt=" W=\prod_{p\le D_0}p \ll (\log \log N)^2"/> </li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu_0" alt="\nu_0"/>は任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20i%20%5Cle%20k" alt="1\le i \le k"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Cnu_0%20%2B%20h_i%2CW%29%3D1" alt="(\nu_0 + h_i,W)=1"/>となる整数</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta" alt="\theta"/>は固定された素数の分布レベル</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%3E0" alt="\delta&gt;0"/>に対し <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%3DN%5E%7B%5Ctheta%20%2F2%20-%5Cdelta%7D" alt="R=N^{\theta /2 -\delta}"/> </li>
+</ul><p>とします。</p><p>関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_r%20%28n%29" alt="\tau_r (n)"/>や <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28n%29" alt="\varphi (n)"/>についての公式や漸近評価などは以下の記事で紹介しました。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fwww.mathnote.info%2Fentry%2Fthe-number-of-product-expression" title="自然数をいくつかの自然数の積で表す方法の数について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://www.mathnote.info/entry/the-number-of-product-expression">www.mathnote.info</a></cite><br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fwww.mathnote.info%2Fentry%2Festimate-Maynard" title="Maynardの論文に出てくるある和の評価について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://www.mathnote.info/entry/estimate-Maynard">www.mathnote.info</a></cite></p><p>最終目標は与えられた数列<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Clambda_%7Bd_1%2C%20%5Cdots%20%2C%20d_k%7D" alt=" \lambda_{d_1, \dots , d_k}"/>から定まるweight<br />
+\begin{align}<br />
+\omega_n=\Big{(} \sum_{d_i|n+h_i \; (\forall i)}\lambda_{d_1, \dots d_k} \Big{)}^2<br />
+\end{align}に対して定まる２つの和<br />
+\begin{align}<br />
+&S_1(N)=\sum_{ \substack{N\le n <2N \\ n \equiv \nu_0 \pmod{W}}} \omega_n \\<br />
+&S_2(N)=\sum _{ \substack{N\le n <2N \\ n \equiv \nu_0 \pmod{W}}} \Big{(}\sum_{i=1}^k \chi_{\mathbb{P}}(n+h_i) \Big{)} \omega_n<br />
+\end{align}の漸近公式（命題4.1)を証明することです。</p><p><h3 id="テクニカルな仮定">テクニカルな仮定</h3>ここからはいくつかの仮定のもとではなしを進めていきます。<br />
+ここで課された仮定は証明を追っていくとその必要性がわかります。</p><p><div class="box"><span class="box-title">仮定1</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7Bd_1%2C%20%5Cdots%20%2C%20d_k%7D" alt="\lambda_{d_1, \dots , d_k}"/>は<br />
+\begin{align}<br />
+\prod_{i=1}^k d_i \ge R \Rightarrow \lambda_{d_1, \dots , d_k}=0<br />
+\end{align}を満たす。</p></div></p><p><div class="box"><span class="box-title">仮定2</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=d%3A%3D%5Cprod_%7Bi%3D1%7D%5Ekd_i" alt="d:=\prod_{i=1}^kd_i"/>に対し<br />
+\begin{align}<br />
+\mu (d)^2=0 \Rightarrow \lambda_{d_1, \dots , d_k}=0<br />
+\end{align}を満たす。</p></div></p><p>仮定2はMöbius関数の定義より全ての <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_i" alt="d_i"/>がsquare freeでありかつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28d_i%20%2Cd_j%29%3D1%20%5C%3B%20%28i%20%5Cneq%20j%29" alt=" (d_i ,d_j)=1 \; (i \neq j)"/>が成り立つときのみ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Clambda_%7Bd_1%2C%20%5Cdots%20%2C%20d_k%7D" alt=" \lambda_{d_1, \dots , d_k}"/>は値を持つということを仮定しています。</p><p><div class="box"><span class="box-title">仮定3</span><p>\begin{align}<br />
+(d,W)>1 \Rightarrow \lambda_{d_1, \dots , d_k}=0<br />
+\end{align}を満たす。</p></div></p><p>上記3つの仮定により和の長さがかなり短くなって <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%2C%20S_2" alt="S_1, S_2"/>の扱いが楽になります。さて本題に入りましょう。</p><p><h3 id="S_1Nの漸近評価補題51">S_1(N)の漸近評価(補題5.1)</h3>まずは <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1" alt="S_1"/>についての評価である補題5.1を読んでいきます。ちょっぴり計算は長いですが、このあたりの<b>証明の大部分はシンプルな和の順序交換のみ</b>で構成されています。なので根気強く読めば割とよめちゃいます。</p><p><div class="box"><span class="box-title">補題5.1</span><p>\begin{align}<br />
+y_{r_1, \dots ,r_k}=\Big{(} \prod_{i=1}^k \mu (r_i)\varphi (r_i) \Big{)} \sum_{\substack{d_1, \dots , d_k \\ r_i| d_i \; (\forall i)}}\frac{\lambda_{d_1, \dots , d_k}}{\prod_{i=1}^k d_i}<br />
+\end{align}とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20y_%7B%5Cmax%20%7D%3D%5Csup_%7Br_1%20%2C%5Cdots%20%2Cr_k%7D%7Cy_%7Br_1%2C%20%5Cdots%20%2C%20r_k%7D%7C" alt=" y_{\max }=\sup_{r_1 ,\dots ,r_k}|y_{r_1, \dots , r_k}|"/>と定める。このとき漸近公式<br />
+\begin{align}<br />
+S_1(N)=\frac{N}{W}\sum_{r_1, \dots , r_k} \frac{y_{r_1 , \dots , r_k}^2}{\prod_{i=1}^k \varphi (r_i)}+O\Big{(}\frac{y_{\max}^2 \; \varphi (W)^k N (\log R)^k}{W^{k+1}D_0}\Big{)}<br />
+\end{align}が成立する。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Comega_n" alt=" \omega_n"/>の定義式の2乗を展開すると<br />
+\begin{align}<br />
+\omega_n=\sum_{\substack{d_1,\dots ,d_k \\ e_1, \dots ,e_k \\ d_i, e_i| n+h_i \; (\forall i)}} \lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}<br />
+\end{align}となる。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_i%2Ce_i%7C%20n%2Bh_i%20%5CLeftrightarrow%20%5B%20d_i%2Ce_i%20%5D%7Cn%2Bh_i" alt="d_i,e_i| n+h_i \Leftrightarrow [ d_i,e_i ]|n+h_i"/>であるから<br />
+\begin{align}<br />
+= \sum_{\substack{d_1,\dots ,d_k \\ e_1, \dots ,e_k \\ [d_i,e_i]| n+h_i \; (\forall i)}} \lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}<br />
+\end{align}と書き換えられる。これを <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20S_1%28N%29" alt=" S_1(N)"/>に代入して和の順序を交換すれば<br />
+\begin{align}<br />
+S_1(N)&=\sum_{\substack{N\le n <2N \\ n \equiv \nu_0 \pmod{W}}} \sum_{\substack{d_1,\dots ,d_k \\ e_1, \dots ,e_k \\ [d_i,e_i]| n+h_i \; (\forall i)}} \lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k} \\<br />
+&= \sum_{\substack{d_1,\dots ,d_k \\ e_1, \dots ,e_k}} \lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k} \sum_{\substack{N\le n <2N \\ n \equiv \nu_0 \pmod{W} \\ [d_i,e_i]|n+h_i \; (\forall i)}}1 <br />
+\end{align}となる。括弧の中の和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%20%5Cle%20n%20%3C2N" alt="N \le n &lt;2N"/>なる <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>のうち <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2B1" alt="k+1"/>本の連立合同方程式<br />
+\begin{align}<br />
+\begin{cases}<br />
+\quad \; \;n&\equiv \nu_0 &&\pmod{W} \\<br />
+n+h_1 &\equiv 0 &&\pmod{[d_1,e_1]}\\<br />
+& \vdots \\<br />
+n+h_k &\equiv 0 &&\pmod{[d_k,e_k]}<br />
+\end{cases} \tag{1}<br />
+\end{align}を満たすもの全体を走る。したがって中国剰余定理よりこの和を評価することができる。以下、三つの場合に場合分けをして括弧の中の和を評価する。</p><p>(場合分け1) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20W%2C%20%5Bd_1%2Ce_1%5D%2C%20%5Cdots%20%2C%5Bd_k%2Ce_k%5D" alt=" W, [d_1,e_1], \dots ,[d_k,e_k]"/>がpairwiseに互いに素なとき、このとき(1)は<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3DW%5Cprod_%7Bi%3D1%7D%5Ek%5Bd_i%2Ce_i%5D" alt="q=W\prod_{i=1}^k[d_i,e_i]"/>を法として一意解を持つ。したがってこの場合括弧の中の和は<br />
+\begin{align}<br />
+\frac{N}{q}+O(1)<br />
+\end{align}と評価できる。</p><p>pairwiseに互いに素ではない場合をさらに二つの場合に分けて考える。</p><p>(場合分け2) <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20i%20%5Cle%20k" alt="1\le i \le k"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28W%2C%20%5Bd_i%2Ce_i%20%5D%20%29%3E1" alt=" (W, [d_i,e_i ] )&gt;1"/>のとき、もし(1)の解が存在するなら法が互いに素でない場合における中国剰余定理<a href="#f-5746ae02" name="fn-5746ae02" title="たとえば
+[https://mathtrain.jp/remainder:title]
+">*1</a>より<br />
+\begin{align}<br />
+\nu_0+h_i \equiv 0 \pmod{(W,[d_i,e_i])}<br />
+\end{align}となる。しかし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu_0%20%2Bh_i" alt="\nu_0 +h_i"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=W" alt="W"/>は互いに素であるから(1)の解は存在しない。</p><p>(場合分け3) ある <img src="https://chart.apis.google.com/chart?cht=tx&chl=%201%5Cle%20i%20%5Cneq%20j%20%5Cle%20k" alt=" 1\le i \neq j \le k"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28%5Bd_i%2Ce_i%20%5D%20%2C%5Bd_j%2Ce_j%20%5D%20%29%3E1" alt=" ([d_i,e_i ] ,[d_j,e_j ] )&gt;1"/>のとき、特に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28%5Bd_i%2Ce_i%20%5D%20%2C%5Bd_j%2Ce_j%20%5D%20%29" alt=" ([d_i,e_i ] ,[d_j,e_j ] )"/>を割り切る素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>がとれる。(1)の解が存在するとして、もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cle%20D_0" alt="p\le D_0"/>となるものが取れるなら (場合分け2) の時と同様に<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cnu_0" alt=" \nu_0"/>の取り方に矛盾する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%3ED_0" alt="p&gt;D_0"/>である。しかし <img src="https://chart.apis.google.com/chart?cht=tx&chl=N" alt="N"/>が十分大きいとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20h%7B%3C%7DD_0%20%28%5Cforall%20h%20%5Cin%20H%29" alt=" h{&lt;}D_0 (\forall h \in H)"/>とできるので <img src="https://chart.apis.google.com/chart?cht=tx&chl=h_i%20%5Cnot%20%5Cequiv%20h_j%20%5Cpmod%7Bp%7D" alt="h_i \not \equiv h_j \pmod{p}"/>となってしまい(1)は解を持たないことが分かる。</p><p>以上より先の和は(場合分け1)の部分のみ考えればよい。そこで<br />
+\begin{align}<br />
+\sum_{\substack{d_1,\dots ,d_k \\ e_1, \dots ,e_k \\ W, [d_1,e_1], \dots, [d_k,e_k] :\; \mathrm{互いに素}}}=\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'}<br />
+\end{align}<br />
+とおけば<br />
+\begin{align}<br />
+S_1(N)&= \underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'} \Bigg{(}\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k} \sum_{\substack{N\le n <2N \\ n \equiv \nu_0 \pmod{W} \\ [d_i,e_i]|n+h_i \; (\forall i)}}1 \Bigg{)}\\<br />
+&=\frac{N}{W}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'} \frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^k [d_i,e_i]} +O\Big{(} \underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'} |\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}| \Big{)} \tag{2}<br />
+\end{align}と評価できる。<br />
+(2)の誤差項を評価していく。仮定1から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cprod_%7Bi%3D1%7D%5Ek%20d_i%2C%20%5Cprod_%7Bi%3D1%7D%5Ek%20e_i%20%7B%3C%7DR" alt="\prod_{i=1}^k d_i, \prod_{i=1}^k e_i {&lt;}R"/>のところのみ考えればよい。そこで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7B%5Cmax%20%7D%3D%5Csup_%7Bd_1%2C%20%5Cdots%20%2Cd_k%7D%20%7C%5Clambda_%7Bd_1%2C%20%5Cdots%20%2Cd_k%7D%7C" alt="\lambda_{\max }=\sup_{d_1, \dots ,d_k} |\lambda_{d_1, \dots ,d_k}|"/>と置くと誤差項は<br />
+\begin{align}<br />
+\ll \lambda_{\max }^2 \Big{(}\sum_{\substack{d_1, \dots ,d_k \\ \prod_{i=1}^k d_i {<} R}}1 \Big{)}^2<br />
+= \lambda_{\max }^2 \Big{(}\sum_{d{<}R}\tau_k(d)\Big{)}^2<br />
+\ll \lambda_{\max }^2 R^2 (\log R)^{2k}<br />
+\end{align}となる。<br />
+つぎに(2)の主要項の評価を行う。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28n%29" alt="\varphi (n)"/>に対して成り立つ等式<br />
+\begin{align}<br />
+\sum_{u|n}\varphi (u) =n<br />
+\end{align}及び等式<br />
+\begin{align}<br />
+[d_i,e_i](d_i,e_i)=d_ie_i<br />
+\end{align}を用いれば<br />
+\begin{align}<br />
+\frac{1}{[d_i,e_i]}=\frac{1}{d_ie_i}\sum_{u_i|(d_i,e_i)}\varphi (u_i) = \frac{1}{d_ie_i}\sum_{u_i|d_i,e_i}\varphi (u_i)<br />
+\end{align}と書き換えられる。これを代入すれば(2)の主要項は<br />
+\begin{align}<br />
+&=\frac{N}{W}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'} \frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1,\dots ,e_k}}{\prod_{i=1}^kd_ie_i}\prod_{i=1}^k\Big{(}\sum_{u_i|d_i,e_i}\varphi (u_i) \Big{)} \\<br />
+&=\frac{N}{W}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'}\frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1,\dots ,e_k}}{\prod_{i=1}^kd_ie_i}\sum_{\substack{u_1,\dots ,u_k \\ u_i|d_i, e_i \; (\forall i)}}\prod_{i=1}^k \varphi (u_i) \\<br />
+&=\frac{N}{W}\sum_{u_1,\dots, u_k}\Big{(}\prod_{i=1}^k\varphi (u_i)\Big{)}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k \\ u_i|d_i,e_i \; (\forall i)}}{{\sum}'}\frac{\lambda_{d_1, \dots ,d_k}\lambda_{e_1, \dots ,e_k}}{(\prod_{i=1}^kd_i)(\prod_{i=1}^ke_i)} \tag{3}<br />
+\end{align}となる。<br />
+次に<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%27" alt="\sum&#39;"/>について考える。<br />
+もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=W" alt="W"/>と<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_i%2Ce_i" alt="[d_i,e_i"/>]が互いに素でないなら、仮定3より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7Bd_1%2C%20%5Cdots%20%2Cd_k%7D" alt="\lambda_{d_1, \dots ,d_k}"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7Be_1%2C%20%5Cdots%20%2Ce_k%7D" alt="\lambda_{e_1, \dots ,e_k}"/>のいずれか一方は0になる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%27" alt="\sum&#39;"/>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=W" alt="W"/>と<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_i%2Ce_i" alt="[d_i,e_i"/>]が互いに素という条件は外すことができる。<br />
+次に仮定2より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%27" alt="\sum&#39;"/>の和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28d_i%2Cd_j%29%3D1%2C%20%28e_i%2Ce_j%29%3D1%5C%3B%20%28i%20%5Cneq%20j%29" alt="(d_i,d_j)=1, (e_i,e_j)=1\; (i \neq j)"/>の部分のみ考えればよい。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_i%2Ce_i" alt="[d_i,e_i"/>]と<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_j%2Ce_j" alt="[d_j,e_j"/>]が互いに素という条件は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28d_i%2Ce_j%29%3D1%2C%28e_i%2Cd_j%29%3D1" alt="(d_i,e_j)=1,(e_i,d_j)=1"/>と同値である。<br />
+以上より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%27" alt="\sum&#39;"/>は<br />
+\begin{align}<br />
+\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'}=\sum_{\substack{d_1, \dots ,d_k \\e_1 ,\dots ,e_k \\ (d_i,e_j)=1 \; (i\neq j)}}<br />
+\end{align}と書き換えることができる。Möbius関数の基本公式より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28d_i%2Ce_j%29%3D1%20%5C%3B%20%28i%5Cneq%20j%29" alt="(d_i,e_j)=1 \; (i\neq j)"/>という条件の指示関数は<br />
+\begin{align}<br />
+\prod_{1\le i\neq j \le k}\Big{(}\sum_{s_{i,j}|d_i,e_j }\mu (s_{i,j})\Big{)}<br />
+=\sum_{\substack{s_{i,j} \; (1\le i\neq j \le k) \\ s_{i,j}|d_i,e_j \; (\forall i\neq j )}}\Big{(}\prod_{1\le i\neq j \le k}\mu (s_{i,j})\Big{)}<br />
+\end{align}とかけるので最終的に(3)の最後の和は<br />
+\begin{align}<br />
+\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k \\ u_i|d_i,e_i \; (\forall i)}}{{\sum}'}<br />
+&=\sum_{\substack{d_1, \dots, d_k \\ e_1, \dots ,e_k \\ u_i|d_i,e_i \; (\forall i )}}\sum_{\substack{s_{i,j} \; (1\le i\neq j \le k) \\ s_{i,j}|d_i,e_j \; (\forall i\neq j )}}\Big{(}\prod_{1\le i\neq j \le k}\mu (s_{i,j})\Big{)} \\<br />
+&=\sum_{s_{i,j} \; (1\le i\neq j \le k)}\Big{(}\prod_{1\le i\neq j \le k}\mu (s_{i,j})\Big{)}<br />
+\sum_{\substack{d_1, \dots, d_k \\ e_1, \dots ,e_k \\ u_i|d_i,e_i \; (\forall i ) \\ s_{i,j}|d_i,e_j \; (\forall i \neq j)}}<br />
+\end{align}とかける。したがって(3)は<br />
+\begin{align}<br />
+\frac{N}{W}\sum_{u_1,\dots, u_k}\Big{(}\prod_{i=1}^k\varphi (u_i)\Big{)}\sum_{s_{i,j} \; (1\le i\neq j \le k)}\Big{(}\prod_{1\le i\neq j \le k}\mu (s_{i,j})\Big{)} \\<br />
+\times \sum_{\substack{d_1, \dots, d_k \\ e_1, \dots ,e_k \\ u_i|d_i,e_i \; (\forall i ) \\ s_{i,j}|d_i,e_j \; (\forall i \neq j)}}\frac{\lambda_{d_1, \dots ,d_k}\lambda_{e_1, \dots ,e_k}}{(\prod_{i=1}^kd_i)(\prod_{i=1}^ke_i)} \tag{4}<br />
+\end{align}と変形できる。<br />
+(4)の和のうち、<img src="https://chart.apis.google.com/chart?cht=tx&chl=d_%7Bi%2Cj%7D" alt="d_{i,j}"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=u_i%2Cu_j" alt="u_i,u_j"/>と互いに素でないところは仮定(2)より0となる。同様に <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D" alt="s_{i,j}"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Ca%7D%2Cs_%7Bb%2Cj%7D%5C%3B%20%28a%20%5Cneq%20j%2C%20b%5Cneq%20i%29" alt="s_{i,a},s_{b,j}\; (a \neq j, b\neq i)"/>と互いに素でないならその項は0になる。さらにMöbius関数がかかっているので <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D" alt="s_{i,j}"/>はsquare freeな部分のみに制限できる。したがって<br />
+\begin{align}<br />
+\underset{s_{i,j} \; (1\le i \neq j \le k)}{{\sum }^{\ast }}<br />
+=\sum_{\substack{<br />
+s_{i,j} \; (1\le i \neq j \le k) \\<br />
+s_{i,j}\; : \; \mathrm{square}\; \mathrm{free} \\ <br />
+(s_{i,j},u_i)=1 \; (\forall i\neq j) \\<br />
+(s_{i,j},u_j)=1 \; (\forall i\neq j) \\<br />
+(s_{i,j},s_{i,a})=1 \; (\forall i , \forall a \neq j)\\<br />
+(s_{i,j},s_{b,j})=1 \; (\forall j , \forall b \neq i)}}<br />
+\end{align}とおけば(4)は<br />
+\begin{align}<br />
+\frac{N}{W}\sum_{u_1,\dots, u_k}\Big{(}\prod_{i=1}^k\varphi (u_i)\Big{)}\underset{s_{i,j} \; (1\le i \neq j \le k)}{{\sum }^{\ast }}\Big{(}\prod_{1\le i\neq j \le k}\mu (s_{i,j})\Big{)} \\<br />
+\times \sum_{\substack{d_1, \dots, d_k \\ e_1, \dots ,e_k \\ u_i|d_i,e_i \; (\forall i ) \\ s_{i,j}|d_i,e_j \; (\forall i \neq j)}}\frac{\lambda_{d_1, \dots ,d_k}\lambda_{e_1, \dots ,e_k}}{(\prod_{i=1}^kd_i)(\prod_{i=1}^ke_i)} \tag{5}<br />
+\end{align}とかける。(5)の最後の和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%20%7B%7D%5E%7B%5Cast%7D" alt="\sum {}^{\ast}"/>の条件のもとで<br />
+\begin{align}<br />
+\sum_{\substack{d_1, \dots, d_k \\ e_1, \dots ,e_k \\ u_i|d_i,e_i \; (\forall i ) \\ s_{i,j}|d_i,e_j \; (\forall i \neq j)}}&\frac{\lambda_{d_1, \dots ,d_k}\lambda_{e_1, \dots ,e_k}}{(\prod_{i=1}^kd_i)(\prod_{i=1}^ke_i)} \\<br />
+&=\Big{(}\sum_{\substack{d_1, \dots , d_k \\ a_i|d_i \; (\forall i)}}\frac{\lambda_{d_1,\dots ,d_k}}{\prod_{i=1}^kd_i}\Big{)}<br />
+\Big{(}\sum_{\substack{e_1, \dots , e_k \\ b_j|e_j \; (\forall j)}}\frac{\lambda_{e_1,\dots ,e_k}}{\prod_{i=1}^ke_i}\Big{)} \tag{6}<br />
+\end{align}とかける。ただし<br />
+\begin{align}<br />
+a_i=u_i\prod_{j\neq i}s_{i,j}\; , \; <br />
+b_j=u_j\prod_{i\neq j}s_{i,j}<br />
+\end{align}と置いた。<br />
+そこで<br />
+\begin{align}<br />
+y_{r_1, \dots , r_k}=\Big{(} \prod_{i=1}^k \mu (r_i)\varphi (r_i)\Big{)} \sum_{\substack{d_1,\dots ,d_k \\ r_i|d_i \; (\forall i)}}\frac{\lambda_{d_1, \dots ,d_k}}{\prod_{i=1}^kd_i} \tag{7}<br />
+\end{align}とおくと <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7Br_1%2C%20%5Cdots%20%2Cr_k%7D" alt="y_{r_1, \dots ,r_k}"/>もまた仮定1から仮定3を満たすことがわかる。定義より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%20%28%5Cprod_%7Bi%3D1%7D%5Ekd_i%29%5E2%3D1" alt="\mu (\prod_{i=1}^kd_i)^2=1"/>なる <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1%2C%5Cdots%20%2Cd_k" alt="d_1,\dots ,d_k"/>に対して<br />
+\begin{align}<br />
+\sum_{\substack{r_1,\dots , r_k \\ d_i|r_i \; (\forall i)}}\frac{y_{r_1, \dots , r_k}}{\prod_{i=1}^k \varphi (r_i)}<br />
+&=\sum_{\substack{r_1,\dots , r_k \\ d_i|r_i \; (\forall i)}}\Big{(}\prod_{i=1}^k \mu (r_i)\Big{)}\sum_{\substack{e_1,\dots e_k \\ r_i|e_i \; (\forall i)}}\frac{\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^ke_i} \\<br />
+&=\sum_{e_1, \dots, e_k}\frac{\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^ke_i}\sum_{\substack{r_1,\dots ,r_k\\ d_i|r_i \; (\forall i) \\ r_i |e_i \; (\forall i)}} \prod_{i=1}^k \mu (r_i) \\<br />
+&=\sum_{e_1, \dots, e_k}\frac{\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^ke_i}\prod_{i=1}^k\Big{(}\sum_{\substack{r_i \\ d_i|r_i \; (\forall i) \\ r_i|e_i \: (\forall i)}} \mu (r_i) \Big{)} <br />
+\end{align}となる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7Be_1%2C%5Cdots%20%2Ce_k%7D" alt="\lambda_{e_1,\dots ,e_k}"/>に対する仮定から最後の和は各 <img src="https://chart.apis.google.com/chart?cht=tx&chl=e_i" alt="e_i"/>がsquarefreeなところのみ考えればよい<span style="color: #ff0000"> ここsquare freeな必要ないかも</span>。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_i%7Ce_i" alt="d_i|e_i"/>のところ以外は和に影響を与えない。したがってこれは<br />
+\begin{align}<br />
+=\sum_{\substack{e_1, \dots, e_k \\ \mu (e_i)^2=1 \; (\forall i) \\ d_i|e_i\; (\forall i)}}\frac{\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^ke_i}\prod_{i=1}^k\Big{(}\sum_{\substack{r_i \\ d_i|r_i \; (\forall i) \\ r_i|e_i \: (\forall i)}} \mu (r_i) \Big{)} <br />
+\end{align}と書き換えられる。Möbius関数の和の部分は<br />
+\begin{align}<br />
+\sum_{\substack{r_i \\ d_i|r_i \; (\forall i) \\ r_i|e_i \: (\forall i)}} \mu (r_i)<br />
+=\sum_{\substack{r_i' \\ r_i' | e_i/d_i}}\mu (r_i') \mu (d_i)<br />
+=<br />
+\begin{cases}<br />
+\mu (d_i) &\quad (e_i=d_i) \\<br />
+0 &\quad (e_i \neq d_i)<br />
+\end{cases}<br />
+\end{align}となる。以上より<br />
+\begin{align}<br />
+\sum_{\substack{r_1,\dots , r_k \\ d_i|r_i \; (\forall i)}}\frac{y_{r_1, \dots , r_k}}{\prod_{i=1}^k \varphi (r_i)}<br />
+=\frac{\lambda_{d_1,\dots ,d_k}}{\prod_{i=1}^k\mu (d_i)d_i} \tag{8}<br />
+\end{align}となる。<br />
+つまり仮定1から仮定3を満たす <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7Bd_1%2C%20%5Cdots%20%2Cd_k%7D" alt="\lambda_{d_1, \dots ,d_k}"/>を与えることと、仮定1から仮定3を満たす <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7Br_1%2C%5Cdots%20%2Cr_k%7D" alt="y_{r_1,\dots ,r_k}"/>を与えることは同値である。<br />
+(7)を(5)もしくは(6)に代入すれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%28N%29" alt="S_1(N)"/>の主要項は <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7B%20%5Cmax%20%7D%3D%5Csup_%7Br_1%2C%20%5Cdots%20%2Cr_k%7D%7Cy_%7Br_1%2C%5Cdots%20%2Cr_k%7D%7C" alt="y_{ \max }=\sup_{r_1, \dots ,r_k}|y_{r_1,\dots ,r_k}|"/>で評価できる。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%28N%29" alt="S_1(N)"/>の誤差項は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7B%5Cmax%20%7D" alt="\lambda_{\max }"/>による評価をすでに与えているので、これを <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7B%5Cmax%7D" alt="y_{\max}"/>による評価で書き換える。以下<br />
+\begin{align}<br />
+d=\prod_{i=1}^kd_i \; , \; r=\prod_{i=1}^kr_i \; , r'=\prod_{i=1}^kr_i'<br />
+\end{align}とおく。(8)より仮定1から仮定3を考慮すれば<br />
+\begin{align}<br />
+\lambda_{\max}<br />
+\le <br />
+y_{\max} \sup_{\substack{d_1,\dots , d_k \\ \mu (d)^2=1}}\Big{(}d\sum_{\substack{r_1,\dots , r_k\\ d_i|r_i \; (\forall i) \\ r{<}R}}\frac{\mu (r)^2}{\varphi (r)}<br />
+\Big{)}<br />
+\end{align}となる。最後の和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=r%3Dr%27d%2Cr%27%7B%3C%7DR%2Fd" alt="r=r&#39;d,r&#39;{&lt;}R/d"/>とかける <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>を走る。<img src="https://chart.apis.google.com/chart?cht=tx&chl=r%27" alt="r&#39;"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>が互いに素でなければ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%20%28r%29%5E2%3D0" alt="\mu (r)^2=0"/>となるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28r%27%2Cd%29%3D1" alt="(r&#39;,d)=1"/>のところのみ考えればよい。したがって上の和は<br />
+\begin{align}<br />
+&=y_{\max} \sup_{\substack{d_1,\dots , d_k \\ \mu (d)^2=1}}\Big{(}d\sum_{\substack{r'_1,\dots , r'_k\\ r'{<}R/d \\ (r',d)=1}}\frac{\mu(r'd)^2}{\varphi (r'd)}\Big{)} \\<br />
+&=y_{\max} \sup_{\substack{d_1,\dots , d_k \\ \mu (d)^2=1}}\Big{(}\frac{d}{\varphi (d)}\sum_{\substack{r'_1,\dots , r'_k\\ r'{<}R/d \\ (r',d)=1}}\frac{\mu(r')^2}{\varphi (r')}\Big{)} \\<br />
+\end{align}和の中の各<img src="https://chart.apis.google.com/chart?cht=tx&chl=r%27%7B%3C%7DR%2Fd" alt="r&#39;{&lt;}R/d"/>は多くとも <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28r%27%29%5Cle%20%5Ctau_k%28r%27d%29" alt="\tau_k(r&#39;)\le \tau_k(r&#39;d)"/>回しか出てこないので <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%2F%5Cvarphi%20%28d%29" alt="d/\varphi (d)"/>の公式を用いて<br />
+\begin{align}<br />
+&\le y_{\max} \sup_{\substack{d_1,\dots ,d_k \\ \mu(d)^2=1}}\big{(}\sum_{e|d}\frac{\mu(e)^2}{\varphi (e)}\sum_{\substack{r'{<}R/d \\(r',d)=1}}\frac{\mu (r')^2\tau_k(r')}{\varphi (r')}\Big{)} \\<br />
+&\le<br />
+y_{\max} \sup_{\substack{d_1,\dots ,d_k \\ \mu(d)^2=1}}\big{(}\sum_{e|d}\sum_{\substack{r'{<}R/d \\(r',d)=1}}\frac{\mu (r'e)^2\tau_k(r'e)}{\varphi (r'e)}\Big{)} \\<br />
+&\le y_{\max }\sum_{u{<}R}\frac{\mu (u)^2\tau_k(u)}{\varphi (u)} \ll y_{\max }(\log R)^k<br />
+\end{align}と評価できる。<br />
+したがって<img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%28N%29" alt="S_1(N)"/>の誤差項は <img src="https://chart.apis.google.com/chart?cht=tx&chl=O%28%5Clambda_%7B%5Cmax%20%7D%5E2%20R%5E2%20%28%5Clog%20R%29%5E%7B2k%7D%20%29%3DO%28y_%7B%5Cmax%20%7D%5E2R%5E2%28%5Clog%20R%29%5E%7B4k%7D%29" alt="O(\lambda_{\max }^2 R^2 (\log R)^{2k} )=O(y_{\max }^2R^2(\log R)^{4k})"/>とできる。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%28N%29" alt="S_1(N)"/>の主要項の式(5)、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20S_1%28N%29" alt=" S_1(N)"/>の誤差項の評価、<img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7Br_1%2C%5Cdots%20%2Cr_k%7D" alt="y_{r_1,\dots ,r_k}"/>の定義式(7)を合わせれば<br />
+\begin{align}<br />
+S_1(N)=&\frac{N}{W}\sum_{u_1,\dots ,u_k}\Big{(}\prod_{i=1}^k \varphi (u_i)\Big{)}<br />
+\underset{s_{i,j} \; (1\le i \neq j \le k)}{{\sum }^{\ast }}\Big{(}\prod_{1\le i\neq j\le k}\mu (s_{i,j}) \Big{)} \\<br />
+&\times \prod_{i=1}^k \frac{\mu (a_i) \mu (b_i)}{\varphi (a_i) \varphi (b_i)}y_{a_1,\dots ,a_k}y_{b_1,\dots ,b_k} \\<br />
+&{+}O(y_{\max }R^2 (\log R)^{4k}) \tag{9}<br />
+\end{align}となる。ただし <img src="https://chart.apis.google.com/chart?cht=tx&chl=a_i%2Cb_i" alt="a_i,b_i"/>は先に定義したものである。<br />
+(9)の主要項は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%7B%7D%5E%5Cast" alt="\sum{}^\ast"/>の制限と乗法性より<br />
+\begin{align}<br />
+&\frac{N}{W}\sum_{u_1,\dots ,u_k} \Big{(}\prod_{i=1}^k\frac{\mu (u_i)^2}{\varphi (u_i)}\Big{)} \\<br />
+&\times \underset{s_{i,j} \; (1\le i \neq j \le k)}{{\sum }^{\ast }}\Big{(}\prod_{1\le i\neq j \le k}\frac{\mu (s_{i,j})}{\varphi (s_{i,j})^2}\Big{)}y_{a_1,\dots ,a_k}y_{b_1,\dots ,b_k}\tag{10}<br />
+\end{align}となる。<br />
+(10)の和の中で、もしある <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D" alt="s_{i,j}"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28s_%7Bi%2Cj%7D%2CW%29%3E1" alt="(s_{i,j},W)&gt;1"/>となるものがあるなら<br />
+\begin{align}<br />
+\prod_{i=1}^ka_i=\prod_{i=1}^kb_i=\Big{(}\prod_{i=1}^ku_i\Big{)}\Big{(}\prod_{i\neq j}s_{i,j} \Big{)} \tag{11}<br />
+\end{align}であるから仮定3よりそのような項は0になる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=W" alt="W"/>の定義より全ての <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D" alt="s_{i,j}"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%3ED_0" alt="s_{i,j}&gt;D_0"/>もしくは <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%3D1" alt="s_{i,j}=1"/>のいずれかを満たす場合のみ考えればよい。<br />
+主要項の和うち <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%3D1%5C%3B%20%28%5Cforall%20i%5Cneq%20j%29" alt="s_{i,j}=1\; (\forall i\neq j)"/>である項は<br />
+\begin{align}<br />
+\frac{N}{W}\sum_{u_1,\dots ,u_k}\frac{y_{u_1,\dots ,u_k}^2}{\prod_{i=1}^k\varphi (u_i)}\tag{12}<br />
+\end{align}となり求めていた主要項である。<br />
+最後に少なくとも一つ <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%7B%3E%7DD_0" alt="s_{i,j}{&gt;}D_0"/>となるものがある項の影響を考える。まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=u_1%2C%5Cdots%20%2Cu_k" alt="u_1,\dots ,u_k"/>に渡る和は(11)より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28u_i%2CW%29%3D1" alt="(u_i,W)=1"/>となる部分のみ考えればよい。さらに仮定1より <img src="https://chart.apis.google.com/chart?cht=tx&chl=u_i%7B%3C%7DR" alt="u_i{&lt;}R"/>の部分のみ考えればよいことがわかる。したがって少なくとも一つ <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%7B%3E%7DD_0" alt="s_{i,j}{&gt;}D_0"/>となるものがある項は<br />
+\begin{align}<br />
+&\le\frac{y_{\max }^2 N}{W} \Big{(}\sum_{\substack{u{<}R \\ (u,W)=1}}\frac{\mu (u)^2}{\varphi (u)}\Big{)}^k<br />
+\Big{(}\sum_{s{>}D_0}\frac{\mu (s)^2}{\varphi (s)^2}\Big{)}\Big{(}\sum_{s\ge 1}\frac{\mu (s)^2}{\varphi (s)^2}\Big{)}^{k^2-k-1}\\<br />
+&\ll \frac{y_{\max }^2\varphi (W)^k N (\log R)^k}{W^{k+1}D_0}<br />
+\end{align}<br />
+となる<span style="color: #ff0000">(ここの最後の評価を勉強する)</span>。<br />
+したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%28N%29" alt="S_1(N)"/>の誤差項は<br />
+\begin{align}<br />
+O\Big{(} \frac{y_{\max }^2\varphi (W)^k N (\log R)^k}{W^{k+1}D_0}<br />
+{+}y_{\max }^2R^2(\log R)^{4k}\Big{)}<br />
+\end{align}となる。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=R" alt="R"/>の定義と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%20%7B%3C%7D1" alt="\theta {&lt;}1"/>であることより<br />
+\begin{align}<br />
+R^2(\log R)^{4k} =N^{\theta -2\delta }(\log R)^{4k}\ll N^{1-2\delta }<br />
+\end{align}であり、さらに<br />
+\begin{align}<br />
+W^{k+1}D_0 \ll N^{\delta}<br />
+\end{align}となるから<br />
+\begin{align}<br />
+\frac{\varphi (W)^k N (\log R)^k}{W^{k+1}D_0}<br />
+\gg N^{1-\delta }<br />
+\gg R^2(\log R)^{4k}<br />
+\end{align}となる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%28N%29" alt="S_1(N)"/>の誤差項は<br />
+\begin{align}<br />
+O\Big{(}\frac{y_{\max }^2\varphi (W)^k N (\log R)^k}{W^{k+1}D_0}\Big{)}<br />
+\end{align}となり(12)と合わせて<br />
+\begin{align}<br />
+S_1(N)=\frac{N}{W}\sum_{u_1,\dots ,u_k}\frac{y_{u_1,\dots ,u_k}^2}{\prod_{i=1}^k\varphi (u_i)}+O\Big{(}\frac{y_{\max }^2\varphi (W)^k N (\log R)^k}{W^{k+1}D_0}\Big{)}<br />
+\end{align}を得る。(QED)</p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-5746ae02" name="f-5746ae02" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">たとえば
+<a href="https://mathtrain.jp/remainder">&#x4E2D;&#x56FD;&#x5270;&#x4F59;&#x5B9A;&#x7406;&#x3068;&#x6CD5;&#x304C;&#x4E92;&#x3044;&#x306B;&#x7D20;&#x3067;&#x306A;&#x3044;&#x5834;&#x5408;&#x3078;&#x306E;&#x62E1;&#x5F35; | &#x9AD8;&#x6821;&#x6570;&#x5B66;&#x306E;&#x7F8E;&#x3057;&#x3044;&#x7269;&#x8A9E;</a>
+</span></p>
+</div>
+-----
+  </article>
+</body>
+</html>

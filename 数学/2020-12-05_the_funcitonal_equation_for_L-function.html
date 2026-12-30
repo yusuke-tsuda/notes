@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirichlet L関数の基本性質と関数等式</title>
+  <meta name="date" content="12/05/2020 11:15:12">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="the_funcitonal_equation_for_L-function">
+  <meta name="category" content="ゼータ関数">
+  <meta name="category" content="解析的整数論">
+  <meta name="category" content="素数">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Dirichlet L関数の基本性質と関数等式</h1>
+      <div class="meta">Date: 12/05/2020 11:15:12 | Status: Publish | Category: ゼータ関数, 解析的整数論, 素数</div>
+    </header>
+<p>Dirichlet L関数についての簡単な性質を紹介し関数等式を証明します。<br />
+Dirichlet L関数は<a href="https://mathnote.info/entry/error_of_primes_in_arithmetic_progression">&#x7B97;&#x8853;&#x7D1A;&#x6570;&#x306E;&#x7D20;&#x6570;&#x5B9A;&#x7406;</a>の証明にも用いられる非常に重要な複素関数のクラスです。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#Dirichlet-L関数の定義と性質">Dirichlet L関数の定義と性質</a></li>
+    <li><a href="#Euler積表示">Euler積表示</a></li>
+    <li><a href="#関数等式の証明に必要な補題">関数等式の証明に必要な補題</a></li>
+    <li><a href="#Dirichlet-L関数の関数等式">Dirichlet L関数の関数等式</a></li>
+    <li><a href="#一般化されたRiemann予想">一般化されたRiemann予想</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1)素数とゼータ関数 (共立講座 数学の輝き) </b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"素数とゼータ関数 (共立講座 数学の輝き)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/41ToMTaP7BL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4320112008","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"FMvs3","s":"l"});</script><div id="msmaflink-FMvs3">リンク</div></p><p><b>(2)Multiplicative Number Theory (Graduate Texts in Mathematics 74)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"Multiplicative Number Theory (Graduate Texts in Mathematics 74) (Graduate Texts in Mathematics (74))","b":"Springer","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41XIjlZthFL.jpg","\/41nfAyiP78L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387950974","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"csxEX","s":"l"});</script><div id="msmaflink-csxEX">リンク</div></p><p><b>(3) 解析的整数論〈1〉素数分布論 (朝倉数学大系)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"解析的整数論〈1〉素数分布論 (朝倉数学大系)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ItWGmtI7L.jpg","\/41X16Yj0B6L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/425411821X","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"iHS6W","s":"l"});</script><div id="msmaflink-iHS6W">リンク</div></p><p>Dirichlet L関数は Dirichlet指標と密接に関係しています。Dirichlet指標については以下の記事の結果を引用します。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fdirichlet_character_1" title="Dirichlet指標について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/dirichlet_character_1">mathnote.info</a></cite><br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2FGauss_sum_of_Dirichlet_character" title="Dirichlet指標のGauss和について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/Gauss_sum_of_Dirichlet_character">mathnote.info</a></cite></p><p><h3 id="Dirichlet-L関数の定義と性質">Dirichlet L関数の定義と性質</h3>Dirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対して<br />
+\begin{equation*}<br />
+L(s,\chi)=\sum_{n=1}^\infty \frac{\chi(n)}{n^s}<br />
+\end{equation*}と定め、これを<b>指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に付随するDirichlet L関数</b>、もしくは単にDirichlet L関数と呼びます。<img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>の収束性については次が成立します。</p><p><div class="box"><span class="box-title">Lem1</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が自明指標なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E1" alt="\Re(s)&gt;1"/>で広義一様に収束して正則関数となる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が非自明指標なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E0" alt="\Re(s)&gt;0"/>で広義一様に収束して正則関数となる。</p></div></p><p><u>証明</u>　まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が自明指標のときは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E0" alt="\Re(s)&gt;0"/>で広義一様に絶対収束することがわかるので、この範囲で <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>が正則関数であることがわかる。一方 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が非自明指標の場合は<a href="https://mathnote.info/entry/dirichlet_character_1">Dirichlet&#x6307;&#x6A19;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>の定理4から<br />
+\begin{equation}<br />
+\sum_{n=1}^N \chi(n) \le q \quad (\forall N \in \mathbb{N}) \label{eq1}<br />
+\end{equation}が成立。<a href="https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%BC%E3%83%99%E3%83%AB%E3%81%AE%E7%B7%8F%E5%92%8C%E5%85%AC%E5%BC%8F">Abel&#x7DCF;&#x548C;&#x516C;&#x5F0F;</a>を用いることで<br />
+\begin{equation*}<br />
+\sum_{n\le x} \frac{\chi(n)}{n^s}=\frac{\sum_{n\le x}\chi(n)}{x^s}+s\int_1^{\infty}\frac{\sum_{n\le t}\chi(n)}{t^{s+1}} \; dt<br />
+\end{equation*}と表せるが、\eqref{eq1}より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E0" alt="\Re(s)&gt;0"/> なら<img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5Cto%20%5Cinfty" alt="x\to \infty"/>で第一項は 0に収束し第二項は広義一様に絶対収束することがわかる。したがって主張が示された。(QED)</p><p>従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が非自明指標なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E0" alt="\Re(s)&gt;0"/>で正則になるのでリーマンゼータ関数のような <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>での極は発生しません。つまりL関数の特殊値 <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%281%2C%5Cchi%29" alt="L(1,\chi)"/>を考えることができるのですが、<b>この値を正確に求める問題は解析数論における難問の一つ</b>として残っています<a href="#f-68362827" name="fn-68362827" title="[tex:L(s,\chi)]は [tex:\chi]が実指標のとき [tex:s=1]のごく近くの実軸上に零点を持つかもしれないことが知られている。この零点の非存在を示すことは解析数論のひとつの目標であるが、[tex:L(1,\chi)]の下からの鋭い評価を求めることで [tex:s=1]の近くに零点が存在しないことが証明できる。">*1</a>。</p><p><h3 id="Euler積表示">Euler積表示</h3>Dirichlet L関数も素数にわたる無限積表示であるEuler積表示を持つことが知られています。</p><p><div class="box"><span class="box-title">Thm2(Euler積表示)</span><p>任意のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対して<br />
+\begin{equation*}<br />
+L(s,\chi)=\prod_{p}\left( 1-\frac{\chi(p)}{p^s}\right)^{-1} \quad (\Re (s) >1)<br />
+\end{equation*}が成立。</p></div></p><p><u>証明</u>　<img src="https://chart.apis.google.com/chart?cht=tx&chl=2%3Dp_1%7B%3C%7Dp_2%7B%3C%7D%5Ccdots%20" alt="2=p_1{&lt;}p_2{&lt;}\cdots "/>を昇順の全ての素数列とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>の定義級数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E1" alt="\Re(s)&gt;1"/>で絶対収束するので、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の完全乗法性に注意して <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_1%3D2" alt="p_1=2"/>に対し<br />
+\begin{equation*}<br />
+L(s,\chi)-\frac{\chi(2)}{2^s}L(s,\chi)=1+\frac{\chi(3)}{3^s}+\frac{\chi(5)}{5^s}+\frac{\chi(7)}{7^s}+\cdots<br />
+\end{equation*}となる。同様に <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_2%3D3" alt="p_2=3"/>に対し<br />
+\begin{align*}<br />
+&\left(1-\frac{\chi(2)}{2^s}\right)L(s,\chi)-\frac{\chi(3)}{3^s}\left(1-\frac{1}{2^s}\right)L(s,\chi) \\<br />
+&=\left(1-\frac{\chi(2)}{2^s}\right)\left(1-\frac{\chi(3)}{3^s}\right)L(s,\chi) \\<br />
+&=1+\frac{\chi(5)}{5^s}+\frac{\chi(7)}{7^s}+\frac{\chi(11)}{11^s}+\cdots<br />
+\end{align*}と計算できる。この操作を <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_%7BN-1%7D" alt="p_{N-1}"/>まで続けることで<br />
+\begin{equation*}<br />
+\prod_{n=1}^{N-1}\left(1-\frac{\chi(p_n)}{p_n^s}\right)L(s,\chi)=1+\frac{\chi(p_N)}{p_N^s}+\cdots<br />
+\end{equation*}が得られるが、この右辺の和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E1" alt="\Re(s)&gt;1"/>なら<br />
+\begin{equation*}<br />
+\left| \frac{\chi(p_N)}{p_N^s}+\cdots \right| < \sum_{n=N}^{\infty}\frac{1}{n^{\Re(s)}} \to 1 \quad (N\to \infty)<br />
+\end{equation*}となるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5Cto%20%5Cinfty" alt="N\to \infty"/>の極限を取ることで<br />
+\begin{equation*}<br />
+\prod_p\left(1-\frac{\chi(p)}{p^s}\right)L(s,\chi)=1<br />
+\end{equation*}が得られる。(QED)</p><p>法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%7Cq" alt="q_1|q"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>で生成されるとは\begin{equation*}<br />
+\chi(n)=<br />
+\begin{cases}<br />
+\chi_1(n) \quad &((n,q)=1) \\<br />
+0 \quad &((n,q)>1)<br />
+\end{cases}<br />
+\end{equation*}が成立することを言います。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>から生成されるとき、Euler積を用いることで付随するDirichlet L関数の間の関係式を導くことができます。</p><p><div class="box"><span class="box-title">Cor3</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%7Cq" alt="q_1|q"/>とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>は法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を生成する法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標とする。このとき<br />
+\begin{equation*}<br />
+L(s,\chi)=\prod_{p|q}\left( 1-\frac{\chi_1(p)}{p^s}\right) L(s,\chi_1)<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u>  Euler積表示を用いれば<br />
+\begin{equation*}<br />
+L(s,\chi)=\prod_{(p,q)=1}\left( 1-\frac{\chi_1(p)}{p^s}\right)^{-1}=\prod_{p|q}\left( 1-\frac{\chi_1(p)}{p^s}\right) L(s,\chi_1)<br />
+\end{equation*}となる。(QED)</p><p>特に法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の自明指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_0" alt="\chi_0"/>に付随するDirichlet L関数は<br />
+\begin{equation*}<br />
+L(s,\chi_0)=\prod_{p|q} \left(1-\frac{1}{p^s} \right) \zeta(s)<br />
+\end{equation*}とリーマンゼータ関数を用いて書くことができます。またこの公式よりほとんどの場合 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が原始指標のときのみを考えればよいことがわかります。また関数等式を含むL関数に対する主張の多くが <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が原始指標のときのみ成立します。さらに因子 <img src="https://chart.apis.google.com/chart?cht=tx&chl=1-%5Cchi%28p%29%7B%2F%7Dp%5Es" alt="1-\chi(p){/}p^s"/>は虚軸上に零点を持つことが容易に分かるので、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が非原始指標なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>(を解析接続したもの)が虚軸上に零点を持つことがわかります。</p><p><h3 id="関数等式の証明に必要な補題">関数等式の証明に必要な補題</h3>Dirichlet L関数の関数等式は概ねリーマンゼータ関数の関数等式の証明と同じ方法で示すことができます。ただし、Dirichlet指標に関する知識などが必要になるためここでまとめておきます。</p><p><div class="box"><span class="box-title">Lem4(Gauss和の性質)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の原始的Dirichlet指標とし<br />
+\begin{equation*}<br />
+\tau (\chi ):=\sum_{n=1}^q \chi(n) e^{2\pi i n /q}<br />
+\end{equation*}とする。この時、<br />
+\begin{equation}<br />
+\chi(n) \tau (\bar{\chi})=\sum_{h=1}^q\bar{\chi}(h)e^{2\pi i n h /q} \quad (\forall n \in \mathbb{Z}) \label{eq2}<br />
+\end{equation}及び<br />
+\begin{equation}<br />
+{|} \tau (\chi)|=q^{1/2} \label{eq3}<br />
+\end{equation}が成立する。</p></div></p><p><u>証明</u>  <a href="https://mathnote.info/entry/Gauss_sum_of_Dirichlet_character">Dirichlet&#x6307;&#x6A19;&#x306E;Gauss&#x548C;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>を参照。(QED)</p><p><div class="box"><span class="box-title">Lem5</span><p>任意の<img src="https://chart.apis.google.com/chart?cht=tx&chl=x%3E0%2C%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D" alt="x&gt;0, \alpha \in \mathbb{R}"/>に対し<br />
+\begin{equation}<br />
+\sum_{n=-\infty}^{\infty}e^{-n^2\pi x+2\pi i n \alpha}<br />
+=x^{-1/2}\sum_{n=-\infty}^{\infty}e^{-(n+\alpha)^2\pi /x}<br />
+\label{eq4}<br />
+\end{equation}が成立する。</p></div></p><p><u>証明</u>  <a href="https://mathnote.info/entry/poisson_summation#%E3%83%86%E3%83%BC%E3%82%BF%E9%96%A2%E6%95%B0%E3%81%AE%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%A9%E3%83%BC%E9%96%A2%E4%BF%82%E5%BC%8F">Poisson&#x306E;&#x548C;&#x516C;&#x5F0F;&#x3068;&#x30C6;&#x30FC;&#x30BF;&#x95A2;&#x6570;&#x306E;&#x30E2;&#x30B8;&#x30E5;&#x30E9;&#x30FC;&#x95A2;&#x4FC2;&#x5F0F; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>を参照。(QED)</p><p><div class="box"><span class="box-title">Lem6</span><p>任意の<img src="https://chart.apis.google.com/chart?cht=tx&chl=x%3E0%2C%20%5Calpha%20%5Cin%20%5Cmathbb%7BR%7D" alt="x&gt;0, \alpha \in \mathbb{R}"/>に対し<br />
+\begin{equation}<br />
+\sum_{n=-\infty}^{\infty}ne^{-n^2\pi x+2\pi i n \alpha}<br />
+=ix^{-3/2}\sum_{n=-\infty}^{\infty}(n+\alpha)e^{-(n+\alpha)^2\pi /x}<br />
+\label{eq5}<br />
+\end{equation}が成立する。</p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%3E0" alt="x&gt;0"/>を固定すると\eqref{eq4}の両辺は変数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>の関数と見ることができる。両辺ともに和は一様に絶対収束するので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>について項別に微分できて<br />
+\begin{equation*}<br />
+\sum2\pi i ne^{-n^2\pi x+2\pi i n \alpha}=-x^{-1/2}\sum2(n+\alpha)\frac{\pi}{x}e^{-(n+\alpha)^2\pi /x}<br />
+\end{equation*}が得られる。これを整理すれば\eqref{eq5}が得られる。(QED)</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="Dirichlet-L関数の関数等式">Dirichlet L関数の関数等式</h3>まず関数等式の主張を見ていきます。Dirichlet L関数の関数等式の証明には <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%28-1%29" alt="\chi(-1)"/>の値に関する場合分けが必要になります(理由は後述)。そこで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cepsilon_%7B%5Cchi%7D" alt="\epsilon_{\chi}"/>を<br />
+\begin{equation*}<br />
+\epsilon_{\chi}=<br />
+\begin{cases}<br />
+0 \quad &(\chi(-1)=1) \\<br />
+1 \quad &(\chi(-1)=-1)<br />
+\end{cases}<br />
+\end{equation*}と定めます。さらに簡単のため <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>の代わりに<br />
+\begin{equation*}<br />
+\xi(s,\chi)=\left( \frac{\pi}{q}\right)^{-(s+\epsilon_{\chi})/2}\Gamma \left(\frac{s+\epsilon_{\chi}}{2} \right) L(s,\chi)<br />
+\end{equation*}という複素関数を用います。次がDirichlet L関数に対する関数等式です。</p><p><div class="box"><span class="box-title">Thm7(関数等式)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>を法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の原始指標とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi%28s%2C%5Cchi%29" alt="\xi(s,\chi)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BC%7D" alt="\mathbb{C}"/>に解析接続され<br />
+\begin{equation*}<br />
+\frac{i^{\epsilon_{\chi}}q^{1/2}}{\tau(\chi)}\xi(s,\chi)=\xi(1-s,\bar{\chi})<br />
+\end{equation*}が任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%5Cin%20%5Cmathbb%7BC%7D" alt="s\in \mathbb{C}"/>で成立する。</p></div></p><p>リーマンゼータ関数の場合と比べて余計な因子 <img src="https://chart.apis.google.com/chart?cht=tx&chl=i%5E%7B%5Cepsilon_%7B%5Cchi%7D%7Dq%5E%7B1%2F2%7D%2F%5Ctau%20%28%5Cchi%29" alt="i^{\epsilon_{\chi}}q^{1/2}/\tau (\chi)"/>がかかっていたり、変数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%2B%5Cepsilon_%7B%5Cchi%7D" alt="s+\epsilon_{\chi}"/>とシフトしていたりと幾分複雑です。さらに関数等式は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi%28s%2C%5Cchi%29" alt="\xi(s,\chi)"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi%28s%2C%5Cbar%7B%5Cchi%7D%29" alt="\xi(s,\bar{\chi})"/>という異なる関数の間に成立する関係式となっています。しかし証明自体の難易度はリーマンゼータ関数とほぼ同じです。</p><p>Thm5を証明するために、まずはガンマ関数とL関数を関係付ける次の補題を示します。</p><p><div class="box"><span class="box-title">Lem8</span><p>関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%28x%2C%5Cchi%29" alt="\omega(x,\chi)"/>を<br />
+\begin{equation*}<br />
+\omega(x,\chi)=\sum_{n=1}^{\infty}n^{\epsilon_{\chi}}\chi(n)e^{-n^2\pi x/q}<br />
+\end{equation*}と定める。このとき<br />
+\begin{equation}<br />
+\xi(s,\chi)=\int_{0}^{\infty} x^{(s+\epsilon_{\chi})/2-1}\omega (x,\chi) \; dx \label{eq8}<br />
+\end{equation}が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E1" alt="\Re(s)&gt;1"/>で成立する。</p></div></p><p><u>証明</u>  ガンマ関数の定義式より<br />
+\begin{equation*}<br />
+\Gamma \left(\frac{s+\epsilon_{\chi}}{2}\right) =\int_0^{\infty}e^{-t}t^{(s+\epsilon_{\chi})/2-1} \;dt<br />
+\end{equation*}が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E0" alt="\Re(s)&gt;0"/>で成立。積分変数を自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=t%5Cto%20n%5E2%5Cpi%20x%2Fq" alt="t\to n^2\pi x/q"/>と変数変換すれば<br />
+\begin{equation*}<br />
+\left( \frac{\pi}{q}\right)^{-(s+\epsilon_{\chi})/2}\Gamma\left(\frac{s+\epsilon_{\chi}}{2} \right) n^{-s}=\int_0^{\infty} x^{(s+\epsilon_{\chi})/2-1}n^{\epsilon_{\chi}}e^{-n^2\pi x/q}\; dt<br />
+\end{equation*}が得られる。したがって両辺に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%28n%29" alt="\chi(n)"/>をかけた後、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に関する和を取ることで<br />
+\begin{equation*}<br />
+\xi(s,\chi)=\sum_{n=1}^{\infty}\int_0^{\infty} x^{(s+\epsilon_{\chi})/2-1}n^{\epsilon_{\chi}}\chi(n)e^{-n^2\pi x/q}\; dt<br />
+\end{equation*}が得られる。最後の無限和と積分は<br />
+\begin{equation*}<br />
+\int_0^{\infty} \left( \sum_{n=1}^{\infty}\; x^{(\sigma+\epsilon_{\chi})/2-1}n^{\epsilon_{\chi}}e^{-n^2\pi x/q}\right) \; dt<br />
+\end{equation*}が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%3E1" alt="\sigma&gt;1"/>で収束することから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E1" alt="\Re(s)&gt;1"/>で和と積分の順序を交換することができ主張が従う。(QED)</p><p>次にLem4~Lem6を用いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%28x%2C%5Cchi%29" alt="\omega(x,\chi)"/>の関数等式を証明します。</p><p><div class="box"><span class="box-title">Lem9</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の原始的Dirichlet指標なら、任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%3E0" alt="x&gt;0"/>に対して<br />
+\begin{equation}<br />
+\tau(\overline{\chi})\omega(x,\chi)=\left(\frac{i}{x}\right)^{\epsilon_{\chi}}\left(\frac{q}{x}\right)^{1/2}\omega \left(\frac{1}{x},\overline{\chi}\right) \label{eq6}<br />
+\end{equation}が成立する。</p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%28x%2C%5Cchi%29" alt="\omega(x,\chi)"/>の定義から<br />
+\begin{equation*}<br />
+2\omega(x,\chi)=\sum_{n=-\infty}^{\infty}n^{\epsilon_{\chi}}\chi(n)e^{-n^2\pi x/q}<br />
+\end{equation*}が成立。この両辺に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau%28%5Cbar%7B%5Cchi%7D%29" alt="\tau(\bar{\chi})"/>をかけてLem4の\eqref{eq2}を適用すると<br />
+\begin{equation}<br />
+2\tau(\bar{\chi})\omega(x,\chi)=\sum_{h=1}^q \bar{\chi}(h) \sum_{n=-\infty}^{\infty} n^{\epsilon_{\chi}}e^{-n^2\pi x/q+2\pi i nh/q} \label{eq7}<br />
+\end{equation}が得られる。次にこの公式の <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に関する和に対してLem5とLem6を適用する。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cepsilon_%7B%5Cchi%7D%3D0" alt="\epsilon_{\chi}=0"/>のときは\eqref{eq4}を <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%3Dx%2Fq%2C%5Calpha%3Dh%2Fq" alt="x=x/q,\alpha=h/q"/>として適用することで<br />
+\begin{equation*}<br />
+\sum_{n=-\infty}^{\infty}e^{-n^2\pi x/q+2\pi i n h/q}=\left( \frac{q}{x} \right)^{1/2}\sum_{n=-\infty}^{\infty}e^{-(qn+h)^2\pi /qx}<br />
+\end{equation*}が得られる。一方で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cepsilon_%7B%5Cchi%7D%3D1" alt="\epsilon_{\chi}=1"/>のときは \eqref{eq5}を <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%3Dx%2Fq%2C%5Calpha%3Dh%2Fq" alt="x=x/q,\alpha=h/q"/>として適用することで<br />
+\begin{equation*}<br />
+\sum_{n=-\infty}^{\infty}ne^{-n^2\pi x/q+2\pi i n h/q}=\left( \frac{i}{x}\right) \left( \frac{q}{x} \right)^{1/2} \sum_{n=-\infty}^{\infty} (qn+h)e^{-(qn+h)^2\pi /qx}<br />
+\end{equation*}が得られる。これらの結果はまとめて<br />
+\begin{align*}<br />
+&\sum_{n=-\infty}^{\infty}n^{\epsilon_{\chi}}e^{-n^2\pi x/q+2\pi i n h/q}\\ <br />
+&=\left( \frac{i}{x}\right)^{\epsilon_{\chi}} \left( \frac{q}{x} \right)^{1/2} \sum_{n=-\infty}^{\infty} (qn+h)^{\epsilon_{\chi}}e^{-(qn+h)^2\pi /qx}<br />
+\end{align*}と書くことができる。この式を\eqref{eq7}に代入すれば<br />
+\begin{align*}<br />
+&2\tau(\bar{\chi})\omega(x,\chi) \\<br />
+&=\left( \frac{i}{x}\right)^{\epsilon_{\chi}} \left( \frac{q}{x} \right)^{1/2}\sum_{h=1}^q \sum_{n=-\infty}^{\infty} \bar{\chi}(h)(qn+h)^{\epsilon_{\chi}}e^{-(qn+h)^2\pi /qx}<br />
+\end{align*}となるが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%28h%29%3D%5Cchi%28qn%2Bh%29%5C%3B%20%28%5Cforall%20n%2Ch%29" alt="\chi(h)=\chi(qn+h)\; (\forall n,h)"/>に注意すればこれは<br />
+\begin{align*}<br />
+&=\left( \frac{i}{x}\right)^{\epsilon_{\chi}} \left( \frac{q}{x} \right)^{1/2}\sum_{h=1}^q \sum_{n=-\infty}^{\infty} \bar{\chi}(qn+h)(qn+h)^{\epsilon_{\chi}}e^{-(qn+h)^2\pi /qx} \\<br />
+&=\left( \frac{i}{x}\right)^{\epsilon_{\chi}} \left( \frac{q}{x} \right)^{1/2}\sum_{n=-\infty}^{\infty}\bar{\chi}(n)n^{\epsilon_{\chi}}e^{-n^2\pi /qx} \\<br />
+&=2\left( \frac{i}{x}\right)^{\epsilon_{\chi}} \left( \frac{q}{x} \right)^{1/2} \omega\left(\frac{1}{x},\bar{\chi}\right)<br />
+\end{align*}と書き直せる。したがって主張が示された。(QED)</p><p>以上で準備は終わりです。L関数の関数等式を証明します。</p><p><u>Thm7の証明</u>  Lem8の\eqref{eq8}の積分を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cint_0%5E1" alt="\int_0^1"/>の部分と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cint_1%5E%7B%5Cinfty%7D" alt="\int_1^{\infty}"/>の二つに分割し、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cint_0%5E1" alt="\int_0^1"/>の方の積分のみ <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%20%5Cto%201%2Fx" alt="x \to 1/x"/>と変数変換すれば<br />
+\begin{align*}<br />
+\xi(s,\chi)=&\int_1^{\infty}x^{-(s+\epsilon_{\chi})/2-1}\omega \left( x^{-1},\chi \right) dx \\<br />
+&+\int_1^{\infty}x^{(s+\epsilon_{\chi})/2-1}\omega(x,\chi) \; dx<br />
+\end{align*}さらに一つ目の積分にLem9の\eqref{eq6}を <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=x%5E%7B-1%7D" alt="x^{-1}"/>に置き換えて代入すれば<br />
+\begin{align}<br />
+=&\frac{i^{\epsilon_{\chi}}q^{1/2}}{\tau(\bar{\chi})}\int_1^{\infty}x^{-(s-\epsilon_{\chi})/2-1/2}\omega(x,\bar{\chi}) \; dx \notag \\<br />
+&+\int_1^{\infty}x^{(s+\epsilon_{\chi})/2-1}\omega(x,\chi) \; dx. \label{eq10}<br />
+\end{align}が得られる。最後の積分は両方とも全平面で絶対収束するので \eqref{eq10}は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi%28s%2C%5Cchi%29" alt="\xi(s,\chi)"/>の全平面への解析接続を与えている。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Coverline%7B%5Ctau%28%5Cchi%29%7D%3D%28-1%29%5E%7B%5Cepsilon_%7B%5Cchi%7D%7D%5Ctau%20%28%5Cbar%7B%5Cchi%7D%29" alt="\overline{\tau(\chi)}=(-1)^{\epsilon_{\chi}}\tau (\bar{\chi})"/>が定義から容易に分かること、及びLem4の\eqref{eq3}に注意すれば<br />
+\begin{equation*}<br />
+\frac{i^{\epsilon_{\chi}}q^{1/2}}{\tau(\chi)} \cdot \frac{i^{\epsilon_{\chi}}q^{1/2}}{\tau(\bar{\chi})}=1<br />
+\end{equation*}が成立。したがって\eqref{eq10}の両辺に <img src="https://chart.apis.google.com/chart?cht=tx&chl=i%5E%7B%5Cepsilon_%7B%5Cchi%7D%7Dq%5E%7B1%2F2%7D%2F%5Ctau%28%5Cchi%29" alt="i^{\epsilon_{\chi}}q^{1/2}/\tau(\chi)"/>をかけると<br />
+\begin{align*}<br />
+\frac{i^{\epsilon_{\chi}}q^{1/2}}{\tau(\chi)}\xi(s,\chi)&=\int_1^{\infty}x^{-(s-\epsilon_{\chi})/2-1/2}\omega(x,\bar{\chi}) \; dx \\<br />
+&\quad +\frac{i^{\epsilon_{\chi}}q^{1/2}}{\tau(\chi)}\int_1^{\infty}x^{(s+\epsilon_{\chi})/2-1}\omega(x,\chi) \; dx<br />
+\end{align*}この右辺は再び\eqref{eq10}より<br />
+\begin{equation*}<br />
+=\xi(1-s,\bar{\chi})<br />
+\end{equation*}となる。したがって主張が示された。(QED)</p><p><h3 id="一般化されたRiemann予想">一般化されたRiemann予想</h3>Euler積と関数等式から原始指標に付随するDirichlet L関数の零点についての情報を取り出すことができます。</p><p><div class="box"><span class="box-title">Thm10(L関数の自明零点)</span><p>任意の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対し <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D-2n-%5Cepsilon_%7B%5Cchi%7D%5C%3B%20%28n%3D0%2C-1%2C-2%2C%5Cdots%29" alt="s=-2n-\epsilon_{\chi}\; (n=0,-1,-2,\dots)"/>で一位の零点を持つ。これら以外の零点は <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%5Cle%20%5CRe%28s%29%20%5Cle%201" alt="0 \le \Re(s) \le 1"/>の範囲にある。 </p></div></p><p><u>証明</u>　まずThm2のEuler積表示からすべてのDirichlet L関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E1" alt="\Re(s)&gt;1"/>に零点を持たないことに注意。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi%28s%2C%5Cchi%29" alt="\xi(s,\chi)"/>も <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3E1" alt="\Re(s)&gt;1"/>に零点を持たないことがわかる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi%28s%2C%5Cchi%29" alt="\xi(s,\chi)"/>の定義式<br />
+\begin{equation*}<br />
+\xi(s,\chi)=\left( \frac{\pi}{q} \right)^{-(s+\epsilon_{\chi})/2}\Gamma\left( \frac{s+\epsilon_{\chi}}{2}\right) L(s,\chi)<br />
+\end{equation*}において、最初の因子 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Cpi%20%2Fq%29%5E%7B-%28s%2B%5Cepsilon_%7B%5Cchi%7D%29%2F2%7D" alt="(\pi /q)^{-(s+\epsilon_{\chi})/2}"/>は零点も極も持たない関数である。一方 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CGamma%20%28%28s%2B%5Cepsilon_%7B%5Cchi%7D%29%2F2%29" alt="\Gamma ((s+\epsilon_{\chi})/2)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D-2n-%5Cepsilon_%7B%5Cchi%7D%5C%3B%20%28n%3D0%2C-1%2C-2%2C%5Cdots%20%29" alt="s=-2n-\epsilon_{\chi}\; (n=0,-1,-2,\dots )"/>に一位の極を持ち零点は持たない。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi%28s%2C%5Cchi%29" alt="\xi(s,\chi)"/>はThm7より整関数であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>はここで零点をもち、関数等式よりこれらの零点は全て一位の零点であることがわかる。もしこれらの零点以外に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28s%29%3C0" alt="\Re(s)&lt;0"/>に <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>の零点があるなら関数等式より矛盾が生じる。したがって主張が示される。(QED)</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%5Cle%20%5CRe%28s%29%20%5Cle%201" alt="0\le \Re(s) \le 1"/>にある零点を非自明零点と呼びます。Riemann予想は次のようにDirichlet L関数にも一般化されます。</p><p><div class="box"><span class="box-title">Con11(一般化されたRiemann予想)</span><p>原始指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に付随するL関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>の任意の非自明零点 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CRe%28%5Crho%29%3D1%2F2" alt="\Re(\rho)=1/2"/>を満たす。</p></div></p><p><h3 id="おわりに">おわりに</h3>Dirichlet L関数に対する関数等式の初出はHurwitz(1882)だそうです。一般化されたRiemann予想の初出はA.Piltz(1885)だそうです。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-68362827" name="f-68362827" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text"><img src="https://chart.apis.google.com/chart?cht=tx&chl=L%28s%2C%5Cchi%29" alt="L(s,\chi)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が実指標のとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>のごく近くの実軸上に零点を持つかもしれないことが知られている。この零点の非存在を示すことは解析数論のひとつの目標であるが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=L%281%2C%5Cchi%29" alt="L(1,\chi)"/>の下からの鋭い評価を求めることで <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3D1" alt="s=1"/>の近くに零点が存在しないことが証明できる。</span></p>
+</div>
+  </article>
+</body>
+</html>

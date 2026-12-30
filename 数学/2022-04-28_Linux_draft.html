@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux</title>
+  <meta name="date" content="04/28/2022 10:54:44">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="2022/06/03/Linux">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Linux</h1>
+      <div class="meta">Date: 04/28/2022 10:54:44 | Status: Draft | Category: </div>
+    </header>
+<p>CentOS7をインストール</p><p>ミラーサイトは管理者の許可をとって著作権に留意したうえで全く同じサイトを別サーバーで公開したもの</p><br />
+<p>USBメモリに読み書きするには読み書きするための形式(ファイルシステム)が必要である。例えばMacのファイルシステムで書き込んだものはwinのファイルシステムで読み込めなかったりする。USBの標準ファイルシステム(Udriveのプロパティで見れる)は4gb以上のデータを一度に扱えないらしい。centosのdvd-isoファイルは4.6gbくらいあるのでファイルシステムを書き換える必要がある。<br />
+参考<br />
+<a href="http://niwatako.info/20101208/article648.html">USB&#x30E1;&#x30E2;&#x30EA;&#x306E;&#x30D5;&#x30A1;&#x30A4;&#x30EB;&#x30B7;&#x30B9;&#x30C6;&#x30E0;&#x3092;FAT32&#x304B;&#x3089;NTFS&#x306B;&#x5909;&#x66F4;&#x3059;&#x308B; : &#x306B;&#x308F;&#x30BF;&#x30B3;&#x306E;blog</a><br />
+<a href="https://win11lab.info/win11-usb-format/">Windows11&#x3067;USB&#x30E1;&#x30E2;&#x30EA;&#x3092;&#x521D;&#x671F;&#x5316;&#xFF08;&#x30D5;&#x30A9;&#x30FC;&#x30DE;&#x30C3;&#x30C8;&#xFF09;&#x3059;&#x308B;&#x65B9;&#x6CD5; - Win11&#x30E9;&#x30DC;</a></p><p>centosインストールためにはisoファイルをデータではなくイメージとしてusbに書き込む必要がある<br />
+<a href="https://toshio-web.com/windows10-iso-write-usb">&#x3010;Windows10&#x3011;ISO&#x30D5;&#x30A1;&#x30A4;&#x30EB;&#x3092;USB&#x30E1;&#x30E2;&#x30EA;&#x306B;&#x66F8;&#x304D;&#x8FBC;&#x3080;&#x65B9;&#x6CD5; | TOSHIO-WEB</a></p><p>※Rufus使えばusbのファイルシステム書き換える必要ないっぽい(スクショあり)<br />
+<a href="https://pentan.info/server/iso_usb_boot.html">CD-R&#x3084;DVD-R&#x3092;&#x4F7F;&#x308F;&#x305A;USB&#x30E1;&#x30E2;&#x30EA;&#x3067;Linux&#x3092;&#x30A4;&#x30F3;&#x30B9;&#x30C8;&#x30FC;&#x30EB;&#x3059;&#x308B;&#x65B9;&#x6CD5;(ISO boot) - [&#x30B5;&#x30FC;&#x30D0;&#x30FC; + &#x30B5;&#x30FC;&#x30D0;&#x30FC;] &#x307A;&#x3093;&#x305F;&#x3093; info</a></p><p>lsコマンドでディレクトリを探すも出てこなかった。これは現在いるディレクトリの場所しだいでありlinuxの階層構造が影響している。<br />
+/一番上/二番目...<br />
+/は階層が下がっていくという記号<br />
+例えば最初に出てくるのは<br />
+[アカウント名 /] >[アカウント名 home] >[アカウント名 ~]　最後の奴はユーザーディレクトリ<br />
+上の階層に移動するにはcdコマンドを用いる。例えば一つ上の階層に移動するなら$ cd .. とする。今自身がいる階層から下の階層に行くには$ cd ディレクトリ名でok<br />
+参照 <br />
+<a href="https://eng-entrance.com/linux-command-cd">&#x4F5C;&#x696D;&#x30C7;&#x30A3;&#x30EC;&#x30AF;&#x30C8;&#x30EA;&#x3092;&#x79FB;&#x52D5;&#x3059;&#x308B;cd&#x30B3;&#x30DE;&#x30F3;&#x30C9;&#x306E;&#x8A73;&#x7D30;&#x307E;&#x3068;&#x3081;&#x307E;&#x3057;&#x305F;&#x3010;Linux&#x30B3;&#x30DE;&#x30F3;&#x30C9;&#x96C6;&#x3011;</a></p><p>各コマンドはコマンドの後に半角空白を入れる必要がある。コマンドの中で/の役割超重要（絶対パスと相対パス）</p><p>cd ../.. とすれば二階層上に行ける<br />
+基本的に /でいきたい場所を羅列する</p><p>コピーコマンドはいくつか方法があって<br />
+相対パスでやる場合<br />
+(1)今いるところのファイルのコピーを今いるところにコピー<br />
+     cp ファイル名 ファイル名<br />
+(2)今いるところのコピーをしたの階層にコピー<br />
+     cp ファイル名  下の階層1/下の階層2/.../ファイル名<br />
+どちらも最後のファイル名がコピーされたファイルの名前になる<br />
+絶対パスの場合<br />
+     cp /階層1/.../ファイル名　/階層1'/.../ファイル名<br />
+ちなみに絶対パスと相対パスは兼用できて例えば cp /etc/hosts hosts.newnameとするとetcディレクトリにあるhostsファイルを今いるディレクトリにhosts.newnameのファイル名でコピーできる。最後のファイル名を指定しない場合は指定のディレクトリに元のファイル名のままコピー(同じ名前のファイルが存在する場合は上書き)される</p><p>3.1章までのいろんなメモ消えちゃった...<br />
+確かsampletextつくると良いこと<br />
+ファイル名に半角空白をつかってはいけないこと<br />
+rmなどのiオプションはy+enterで実行,その他のキーで未実行とすること<br />
+findとlsの違いと挙動について<br />
+知恵袋に挙げた質問について</p><p>リダイレクトについて<br />
+>単体だと標準出力のみリダイレクト(1>と同じ挙動)<br />
+2>だとerrorのみリダイレクト<br />
+どちらもリダイレクトしたい場合はコマンド > ファイル名 2>&1とする</p><p>grepコマンドのeオプションはたぶんorとしてつかえる<br />
+たとえば<br />
+$ ls /usr/bin | grep -e ^a..$ -e ^b<br />
+とすると標準出力のうち二つの検索条件のいずれかを満たすファイルがすべて検索される。</p><p>章末問題の答え合わせ書いてもいいかな(著作権に配慮)</p>
+
+-----
+  </article>
+</body>
+</html>

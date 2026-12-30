@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maynardの双子素数に関する論文　§1~§3</title>
+  <meta name="date" content="04/03/2020 19:38:27">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="2020/04/05/Maynardの双子素数に関する論文_§1~§3">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Maynardの双子素数に関する論文　§1~§3</h1>
+      <div class="meta">Date: 04/03/2020 19:38:27 | Status: Draft | Category: </div>
+    </header>
+<p>2015年にイギリスの数学者James Maynardによる論文<br />
+<center>「<i><b>Small gaps between primes</b></i>」<a href="#f-05dc3133" name="fn-05dc3133" title="arxiv:[https://arxiv.org/abs/1311.4600:title]">*1</a></center><br />
+が数学の論文誌「Annals of Mathematics」<a href="#f-5291d96d" name="fn-5291d96d" title="すっごい良い数学のジャーナル">*2</a>に掲載されました。<br />
+この論文の中でMaynardは初等的な方法で<br />
+\begin{align}<br />
+\liminf_{n\to \infty}(p_{n+1}-p_n) \le 600<br />
+\end{align}を示し、数学会に大きな衝撃を与えました。ただし <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_n" alt="p_n"/>は小さい方から <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>番目の素数を表します。<br />
+この論文の証明付きの解説を複数記事にわたって行います。この記事では双子素数予想に関する簡単な解説とイントロ部分の§1〜§3をまとめました。</p>
+<ul class="table-of-contents">
+    <li><a href="#約束事">約束事</a></li>
+    <li><a href="#双子素数予想と歴史">双子素数予想と歴史</a></li>
+    <li><a href="#k-tuple予想について">k-tuple予想について</a></li>
+    <li><a href="#Elliott-Halberstam予想について">Elliott-Halberstam予想について</a></li>
+    <li><a href="#Main-theoremsを見る">Main theoremsを見る</a></li>
+    <li><a href="#GoldstonPintsYildirimの篩">Goldston、Pints、Yildirimの篩</a></li>
+    <li><a href="#参考文献">参考文献</a></li>
+</ul><p><h3 id="約束事">約束事</h3>この記事及び続きのMaynard論文解説記事において</p>
+
+<ul>
+<li>論文に出てくる定義や定理などは論文と同じ番号をつける</li>
+<li>論文では省略されている定義や命題に関しては番号づけはしない</li>
+</ul><p>ということにします。</p><p><h3 id="双子素数予想と歴史">双子素数予想と歴史</h3>歴史上もっともはやく双子素数予想に関して結果を与えたのViggo Brunという数学者です。Brunは1919年に現在Brunの篩と呼ばれる方法を用いて<br />
+\begin{align}<br />
+\sum_{\substack{p:\mathrm{素数} \\ p+2:\mathrm{素数}}}\Big{(}\frac{1}{p}+\frac{1}{p+2}\Big{)}<\infty<br />
+\end{align}を証明することに成功しました。その業績からBrunは篩法の創設者として知られ、数多くの数学者によって篩法の研究が進められてきました。そして2013年、とうとう中国の数学者Zhang Yitangにより<br />
+\begin{align}<br />
+\liminf_{n\to \infty}(p_{n+1}-p_n) \le 70000000<br />
+\end{align}が示されました。この結果は隣り合う素数のSmall gapの有界性が初めて示されたものであり素数分布論における大きなブレイクスルーとなりました。その後も多くの数学者により上記の70000000の値が改善されていきました。改善の道のりにおいてさらなる技術革新を起こしたのがJames Maynardです。彼はZhang Yitangとは全く違う初等的な方法により双子素数予想、もしくは一般に <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>-tuple予想と呼ばれる問題にさらなるブレイクスルーを起こし、上述のようにSmall gapを600まで落とすことに成功したのです。<a href="#f-bfbf24a5" name="fn-bfbf24a5" title="現在のSmall gapの世界記録は246。">*3</a></p><p>ちなみにMaynardの論文の中で、Terence TaoもMaynardと同様の手法により似た結果を導いたとプライベートコミュニケーションで話したとの記述があります。そのことからこの論文の中で用いられた手法はMaynard-Taoの篩と呼ばれることもあります。めっちゃかっこいいですね…。</p><p><h3 id="k-tuple予想について">k-tuple予想について</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20k" alt=" k"/>-tuple予想とは双子素数予想の一般化にあたる予想です。<br />
+ここで双子素数予想とは、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2B2" alt="n+2"/>がどちらも素数になるような自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が無限に存在するという予想です。双子素数予想は、<br />
+\begin{align}<br />
+\liminf_{n\to \infty}(p_{n+1}-p_n)=2<br />
+\end{align}が成り立つということと明らかに同値です。ただし <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_n" alt="p_n"/>は小さい方から数えて <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>番目の素数を表します。<br />
+以下、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20k" alt=" k"/>を自然数とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20H%3D%5C%7Bh_1%2C%5Cdots%20%2Ch_k%5C%7D" alt=" H=\{h_1,\dots ,h_k\}"/>を相異なる <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個の非負整数の集合とします。<img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>と素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対して<br />
+\begin{align*}<br />
+\nu_H(p) := \# \{h+p\mathbb{Z} | h \in H\} <br />
+\end{align*}と定めます。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%2Bp%5Cmathbb%7BZ%7D" alt="h+p\mathbb{Z}"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>を法とした <img src="https://chart.apis.google.com/chart?cht=tx&chl=h" alt="h"/>の剰余類です。ちょっとわかりづらいので１つ計算例を挙げておきます。</p><p><u>例</u> たとえば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20H%3D%5C%7B%201%2C2%2C4%2C7%2C9%5C%7D" alt=" H=\{ 1,2,4,7,9\}"/>, <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20p%3D5" alt=" p=5"/>として <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cnu_H%28p%29" alt=" \nu_H(p)"/>を計算してみます。剰余類の個数だけ数えるので、<img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Cequiv%207%20%5Cpmod%7B5%7D%2C%5C%3B%204%20%5Cequiv%209%20%5Cpmod%7B5%7D" alt="2\equiv 7 \pmod{5},\; 4 \equiv 9 \pmod{5}"/>より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu_H%28p%29%3D3" alt="\nu_H(p)=3"/>となります。</p><p><div class="box"><span class="box-title">定義(許容集合)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20H%3D%5C%7Bh_1%2C%5Cdots%20%2Ch_k%5C%7D" alt=" H=\{h_1,\dots ,h_k\}"/> を相異なる非負整数の集合とする。このとき<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20H" alt=" H"/>がadmissible(許容可能)であるとは、任意の素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対し<br />
+\begin{align*}<br />
+\nu_H(p) \le p-1<br />
+\end{align*}を満たすことを言う。</p></div></p><p>双子素数予想の一般化は次のように与えられます。</p><p><div class="box"><span class="box-title"><img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>-tuple予想</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20H%3D%5C%7Bh_1%2C%20%5Cdots%20%2Ch_k%5C%7D" alt=" H=\{h_1, \dots ,h_k\}"/>をadmissibleとする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_1%2C%20%5Cdots%20%2C%20n%2Bh_k" alt="n+h_1, \dots , n+h_k"/>が全て素数となるような自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が無限に存在する。</p></div></p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20k" alt=" k"/>-tuple予想が成立するなら、あきらかに<br />
+\begin{align*}<br />
+\liminf_{n\to \infty}(p_{n+k}-p_n) \le \max_{1\le i,j \le k} (h_i-h_j)<br />
+\end{align*}が成り立ちます。 <br />
+また、上の予想で <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%3D%5C%7B0%2C2%5C%7D" alt="H=\{0,2\}"/>ととった場合が双子素数予想にあたります。</p><p>条件として与えたadmissibleは次の意味で <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>-tuple予想を考えるのに本質的に必要な仮定です。</p><p><div class="box"><span class="box-title">命題</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20H%3D%5C%7Bh_1%2C%20%5Cdots%20%2Ch_k%5C%7D" alt=" H=\{h_1, \dots ,h_k\}"/>がadmissibleでないなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20k" alt=" k"/>-tuple予想は成り立たない。</p></div></p><p><u>証明</u> admissibleの定義よりある素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu_H%28p%29%3Dp" alt="\nu_H(p)=p"/>が成り立つ。このとき任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対し<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>分だけシフトした集合 <img src="https://chart.apis.google.com/chart?cht=tx&chl=H_n%20%3D%5C%7Bn%2Bh_1%2C%20%5Cdots%20%2C%20n%2Bh_k%5C%7D" alt="H_n =\{n+h_1, \dots , n+h_k\}"/>を考えると、ある <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20i%20%5Cle%20k" alt="1\le i \le k"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_i%20%5Cequiv%200%20%5Cpmod%7Bp%7D" alt="n+h_i \equiv 0 \pmod{p}"/>が成立することがわかる。したがって任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_1%2C%20%5Cdots%20%2Cn%2Bh_k" alt="n+h_1, \dots ,n+h_k"/>のうちの少なくとも１つは素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>で割り切れることがわかる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が十分大きければ <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_i%20%3E%20p" alt="n+h_i &gt; p"/>が任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5Cle%20i%20%5Cle%20k" alt="1 \le i \le k"/>で成立するので必ず <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>を真の約数としてもつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=H_n" alt="H_n"/>の元が存在する。したがってこの場合 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>-tuple予想は成立しない。(QED)</p><p>無限個の素数を許容するという意味でadmissibleと名付けたのだと思います。</p><p><h3 id="Elliott-Halberstam予想について">Elliott-Halberstam予想について</h3>Elliott-Halberstam予想とは算術級数中の素数の分布に関する問題です。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cpi%20%28x%29" alt=" \pi (x)"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>以下の素数の個数、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>以下の素数のうち <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cequiv%20a%5Cpmod%7Bq%7D" alt="p\equiv a\pmod{q}"/>となるような素数の個数を表すとすると、素数定理及び算術級数の素数定理より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%28q%2Ca%29%3D1" alt=" (q,a)=1"/>なら<br />
+\begin{align*}<br />
+\pi (x;q,a) \sim  \frac{\mathrm{Li}(x)}{\varphi (q)} \sim \frac{\pi (x)}{\varphi (q)} \tag{1}<br />
+\end{align*}となります。ただし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28q%29" alt="\varphi (q)"/>はオイラーのトーシェント関数で<br />
+\begin{align}<br />
+\mathrm{Li}(x)=\int_2^x\frac{dt}{\log t}<br />
+\end{align}です。さらにde la Vallée Poussinによって、ある <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に依存する定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=C_q" alt="C_q"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>なる <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>に対して<br />
+\begin{align}<br />
+\pi (x;q,a)=\frac{\mathrm{Li}(x)}{\varphi (q)}+O(xe^{-C_q\sqrt{\log x}}) \tag{2}<br />
+\end{align}が成り立つことが示されています。この二つの式よりわかることがあって</p>
+
+<ol>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>を法とした素数の分布は剰余類 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>に依らずだいたい一様に分布している。</li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>の漸近公式は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に依存して与えられる。</li>
+</ol><p>まず一つ目ですが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>と互いに素な1から <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>までの数は全部で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28q%29" alt="\varphi (q)"/>個あるので、仮に各剰余類の中の素数がちゃんと一様に存在するなら<br />
+\begin{align}<br />
+\pi (x; q,a)=\frac{\pi (x)}{\varphi (q)} \tag{?}<br />
+\end{align}が全ての <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Ca%29%3D1" alt="(q,a)=1"/>に対して期待されます。しかし式(1)は漸近公式であるため必ず誤差が出てきます。そこで<br />
+\begin{align}<br />
+\max_{(q,a)=1} \Big{|}\pi (x;q,a)-\frac{\pi (x)}{\varphi (q)}\Big{|}<br />
+\end{align}という量はどのくらいなのだろうかという疑問が湧きます。<br />
+次に二つ目について、主に篩法に関する議論の中で一度にたくさんの法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に関して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>を扱わなければならない状況が現れることがあります。そんなとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi%20%28x%3Bq%2Ca%29" alt="\pi (x;q,a)"/>の評価が <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に依存すると非常に困ることが起きます。しかしPoussinの評価(2)は残念ながら法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に依存しています。そこで法 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>に依らない評価が得られるかが問題になるのです。<br />
+上記の二つの疑問に対して得られている重要な結果がBombieri-Vinogradovの定理です。これは素数分布論で有名な定理でありMaynardの論文の中で非常に重要な役目を果たします。まず素数の分布レベルというものを定義しておきます。</p><p><div class="box"><span class="box-title">定義(素数の分布レベル)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=0%3C%5Ctheta%20%3C1" alt="0&lt;\theta &lt;1"/>に対し素数が分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta" alt="\theta"/>を持つとは、任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%3E0" alt="A&gt;0"/>に対して<br />
+\begin{align}<br />
+\sum_{q\le x^{\theta}} \max_{(a,q)=1} \Big{|} \pi (x;q,a)-\frac{\pi (x)}{\varphi (q)}\Big{|} \ll_A \frac{x}{(\log x)^A}<br />
+\end{align}が成立することを言う。</p></div></p><p>次がBombieri-Vinogradovの定理です。</p><p><div class="box"><span class="box-title">定理(Bombieri-Vinogradovの定理)</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%3C%5Ctheta%20%3C1%2F2" alt="0&lt;\theta &lt;1/2"/>に対して素数は分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta" alt="\theta"/>を持つ。</p></div></p><p>※この記事ではBombieri-Vinogradovの定理の証明は行わずに結果のみを引用します。</p><p>Bombieri-Vinogradovの定理はすでに証明された命題ですが、究極的には次のように予想がされています。</p><p><div class="box"><span class="box-title"> Elliott-Halberstam予想</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%3C%5Ctheta%20%3C1" alt="0&lt;\theta &lt;1"/>に対して素数は分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta" alt="\theta"/>を持つ。</p></div></p><p><h3 id="Main-theoremsを見る">Main theoremsを見る</h3>Maynardの論文の主定理を見ていきましょう。</p><p><div class="box"><span class="box-title">定理1.1</span><p>任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>に対して<br />
+\begin{align}<br />
+\liminf_{n\to \infty}(p_{n+m}-p_n) \ll m^3e^{4m}<br />
+\end{align}が成り立つ。</p></div></p><p><div class="box"><span class="box-title">定理1.2</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>を自然数とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%3D%5C%7Ba_1%2C%20%5Cdots%20%2Ca_r%5C%7D" alt="A=\{a_1, \dots ,a_r\}"/>を相異なる非負整数の集合とする。さらに自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=A" alt="A"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>個の元を持つ部分集合のうち <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>-tuple予想を満たすようなものの数を <img src="https://chart.apis.google.com/chart?cht=tx&chl=A_m" alt="A_m"/>とする。このとき任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>が十分大きいなら<br />
+\begin{align}<br />
+\frac{A_m}{\# \{ \{h_1, \dots ,h_m\} \subset A\} }\gg_m 1<br />
+\end{align}が成り立つ。</p></div></p><p>定理1.2によって<img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>-tuple予想を満たすようなadmissible setの存在がある程度保証されます。<br />
+もっとも話題になった双子素数に関する定理は次のようなものです。</p><p><div class="box"><span class="box-title">定理1.3</span><p>\begin{align}<br />
+\liminf_{n\to \infty}(p_{n+1}-p_n) \le 600<br />
+\end{align}が成り立つ。</p></div></p><p>さらにElliott-Halberstam予想のもと次のような評価が成り立ちます。</p><p><div class="box"><span class="box-title">定理1.4</span><p>Elliott-Halberstam予想が成立するなら<br />
+\begin{align}<br />
+&\liminf_{n\to \infty}(p_{n+1}-p_n)\le 12 \\<br />
+&\liminf_{n\to \infty}(p_{n+2}-p_n)\le 600<br />
+\end{align}が成り立つ。</p></div></p><p><h3 id="GoldstonPintsYildirimの篩">Goldston、Pints、Yildirimの篩</h3>Maynardの着想はGoldston、 Pintz、 Yildirimの論文「<i>Primes in tuples Ⅰ</i>」に源流があります。彼らの手法は頭文字をとってGPY-methodとかGPYの篩などと呼ばれています。彼らはその手法により<br />
+\begin{align}<br />
+\liminf_{n\to \infty} \frac{p_{n+1}-p_n}{\log p_n}=0<br />
+\end{align}を示すことに成功しました。リーマン予想下で示されている素数のGapの評価が<br />
+\begin{align}<br />
+p_{n+1}-p_n =O(\sqrt{p_n}\log p_n)<br />
+\end{align}ですから上のGPYの結果はリーマン予想下で得られるGapの大きさと比べてはるかに小さいGapが無限に存在するということを表しています。<br />
+彼らの着想は至ってシンプルかつ強力です。まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_%7B%5Cmathbb%7BP%7D%7D%28n%29" alt="\chi_{\mathbb{P}}(n)"/>は素数の指示関数を表すとし<img src="https://chart.apis.google.com/chart?cht=tx&chl=H%3D%5C%7Bh_1%2C%20%5Cdots%20%2Ch_k%5C%7D" alt="H=\{h_1, \dots ,h_k\}"/>をadmissible setとします。GPYの着想は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega_n%3E0" alt="\omega_n&gt;0"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%3E0" alt="\rho &gt;0"/>に対して<br />
+\begin{align}<br />
+S(N,\rho )=\sum_{N\le n <2N} \Big{(}\sum_{i=1}^k \chi_{\mathbb{P}}(n+h_i)-\rho \Big{)}\omega_n<br />
+\end{align}を考えるというものです。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega_n" alt="\omega_n"/>はweight(重み)と呼ばれます。</p><p><div class="box"><span class="box-title">命題</span><p>上の状況で <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28N%2C%5Crho%20%29%3E0" alt="S(N,\rho )&gt;0"/>が成り立つなら、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_1%2C%20%5Cdots%20%2Cn%2Bh_k" alt="n+h_1, \dots ,n+h_k"/>のうち少なくとも <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clfloor%20%5Crho%2B1%20%5Crfloor" alt="\lfloor \rho+1 \rfloor"/>個が素数であるような自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%20%5Cle%20n%20%3C2N" alt="N \le n &lt;2N"/>に少なくとも１つ存在する。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20S%28N%2C%20%5Crho%20%29%3E0" alt=" S(N, \rho )&gt;0"/>が成り立つなら少なくとも１つの<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cin%20%5BN%2C2N%29" alt="n\in [N,2N)"/>に対して<br />
+\begin{align}<br />
+\Big{(}\sum_{i=1}^k\chi_{\mathbb{P}}(n+h_i)-\rho \Big{)}\omega_n >0<br />
+\end{align}でなければならない。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega_n%20%3E0" alt="\omega_n &gt;0"/>より<br />
+\begin{align}<br />
+\sum_{i=1}^k\chi_{\mathbb{P}}(n+h_i)-\rho >0<br />
+\end{align}が言える。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20n%2Bh_1%2C%20%5Cdots%20%2Cn%2Bh_k" alt=" n+h_1, \dots ,n+h_k"/>のうち素数であるものの個数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>を超えなければならない。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>を超える最小の自然数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clfloor%20%5Crho%20%2B1%5Crfloor" alt="\lfloor \rho +1\rfloor"/>と書けるので主張が示された。(QED)</p><p>上の命題より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20S%28N%2C%5Crho%20%29%3E0" alt=" S(N,\rho )&gt;0"/>が大きい全ての <img src="https://chart.apis.google.com/chart?cht=tx&chl=N" alt="N"/>に対して示されると、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_1%2C%20%5Cdots%20%2Cn%2Bh_k" alt="n+h_1, \dots ,n+h_k"/>のうち少なくとも <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clfloor%20%5Crho%2B1%20%5Crfloor" alt="\lfloor \rho+1 \rfloor"/>個が素数であるような自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が無限にあることがわかります。<br />
+さてGPYではweight <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega_n" alt="\omega_n"/>として<br />
+\begin{align}<br />
+\omega_n=\Big{(}\sum_{d|\prod_{i=1}^k(n+h_i)}\lambda_d \Big{)}^2<br />
+\end{align}として <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28N%2C%5Crho%20%29" alt="S(N,\rho )"/>を考えることで彼らの定理を証明することに成功しました。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Clambda_d" alt=" \lambda_d"/>は適当な数列です。Maynardの手法とGPYの手法の根本的な差異はweight <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega_n" alt="\omega_n"/>の取り方にあります。Maynardはweightを定める数列 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_d" alt="\lambda_d"/> の代わりに <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1%2C%20%5Cdots%20%2Cd_k" alt="d_1, \dots ,d_k"/>ごとに定まる数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_%7Bd_1%2C%5Cdots%20%2Cd_k%7D" alt="\lambda_{d_1,\dots ,d_k}"/>を用いて<br />
+\begin{align}<br />
+\omega_n=\Big{(}\sum_{d_i|n+h_i \;(\forall i)} \lambda_{d_1, \dots ,d_k} \Big{)}^2<br />
+\end{align}というweightに対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28N%2C%5Crho%20%29" alt="S(N,\rho )"/>を考えました。このことよりMaynardの手法は多次元篩とも呼ばれています。変数をたくさん増やすことで自由度が大幅に増えた結果、MaynardはGPYよりもかなり強い結果を導くことに成功したのです。</p><p><h3 id="参考文献">参考文献</h3>後日追記予定</p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-05dc3133" name="f-05dc3133" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">arxiv:<a href="https://arxiv.org/abs/1311.4600">[1311.4600] Small gaps between primes</a></span></p>
+<p class="footnote"><a href="#fn-5291d96d" name="f-5291d96d" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">すっごい良い数学のジャーナル</span></p>
+<p class="footnote"><a href="#fn-bfbf24a5" name="f-bfbf24a5" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text">現在のSmall gapの世界記録は246。</span></p>
+</div>
+  </article>
+</body>
+</html>

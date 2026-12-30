@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原始根③ 原始根とDirichlet指標 ~最小原始根について~</title>
+  <meta name="date" content="11/13/2022 08:00:00">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="primitive_root_3">
+  <meta name="category" content="数学解説">
+  <meta name="category" content="整数論">
+  <meta name="category" content="素数">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>原始根③ 原始根とDirichlet指標 ~最小原始根について~</h1>
+      <div class="meta">Date: 11/13/2022 08:00:00 | Status: Publish | Category: 数学解説, 整数論, 素数, 解析的整数論</div>
+    </header>
+<p>過去二回の記事において原始根や指数計算について紹介しました。</p><p><iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fprimitive_root" title="原始根① 素数の場合とArtin予想 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/primitive_root">mathnote.info</a></cite><br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fprimitive_root_2" title="原始根② 指数計算 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/primitive_root_2">mathnote.info</a></cite></p><p>この記事では原始根とDirichlet指標との関係性について紹介し、応用として<strong>最小原始根の問題</strong>について考察します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#Dirichlet指標について">Dirichlet指標について</a></li>
+    <li><a href="#Dirichlet指標とべき乗剰余">Dirichlet指標とべき乗剰余</a></li>
+    <li><a href="#Dirichlet指標と原始根">Dirichlet指標と原始根</a></li>
+    <li><a href="#最小原始根について">最小原始根について</a><ul>
+            <li><a href="#上からの評価">上からの評価</a></li>
+            <li><a href="#下からの評価">下からの評価</a></li>
+        </ul>
+    </li>
+    <li><a href="#終わりに">終わりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><strong>(1) Multiplicative Number Theory (Graduate Texts in Mathematics 74) (Graduate Texts in Mathematics, 74)</strong></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20220329","msmaflink");msmaflink({"n":"Multiplicative Number Theory (Graduate Texts in Mathematics 74) (Graduate Texts in Mathematics, 74)","b":"Springer","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41XIjlZthFL._SL500_.jpg","\/41nfAyiP78L._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387950974","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/0387950974","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/Multiplicative%20Number%20Theory%20(Graduate%20Texts%20in%20Mathematics%2074)%20(Graduate%20Texts%20in%20Mathematics%2C%2074)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=Multiplicative%20Number%20Theory%20(Graduate%20Texts%20in%20Mathematics%2074)%20(Graduate%20Texts%20in%20Mathematics%2C%2074)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"9EdWL","s":"l"});</script><div id="msmaflink-9EdWL">リンク</div></p><p><strong>(2) Kearnes, K. "Solution of Problem 6420." Amer. Math. Monthly 91, 521, 1984.</strong><br />
+当時学生だったKearnesによるTheorem 12の証明です。リンク先の記事はJSTORにGoogleアカウントなどでログインすれば読めます。<br />
+リンク :  <a href="https://www.jstor.org/stable/2322590#metadata_info_tab_contents">https://www.jstor.org/stable/2322590#metadata_info_tab_contents</a></p><p><h3 id="Dirichlet指標について">Dirichlet指標について</h3></p><p>Dirichlet指標については<a href="https://mathnote.info/entry/dirichlet_character_1">&#x904E;&#x53BB;&#x306E;&#x8A18;&#x4E8B;</a>で詳しく紹介しましたが、今回は新たに定義を与えることとします。<br />
+ここでは原始根と指数を使って素数を法とするDirichlet指標を定義します。以下 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は素数、 <img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bmod%7D%20%5C%3B%20p" alt="\text{mod} \; p"/>の原始根とし、実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>に対して<br />
+\begin{equation*}<br />
+e(\alpha):=e^{2\pi i \alpha}<br />
+\end{equation*}と定めます。</p><p><div class="box"><span class="box-title">Definition 1</span><p> 整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20n" alt="p\nmid n"/>のとき<br />
+\begin{equation*}<br />
+\chi_k(n)=e \left(\frac{\text{ind}_g(n)}{p-1}k\right)  <br />
+\end{equation*}と定め、<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7Cn" alt="p|n"/>のとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_k%28n%29%3D0" alt="\chi_k(n)=0"/>と定める。このとき各 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_k%28n%29" alt="\chi_k(n)"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>のDirichlet指標と呼ぶ。 </p></div></p><p>定義から <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%5Cequiv%20k%27%20%5C%3B%20%28%5Ctext%7Bmod%7D%20%5C%3B%20p-1%29" alt="k\equiv k&#39; \; (\text{mod} \; p-1)"/>ならば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_k%20%3D%20%5Cchi_%7Bk%27%7D" alt="\chi_k = \chi_{k&#39;}"/>が成立することが分かります。従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D1%2C%5Cdots%20%2C%20p-1" alt="k=1,\dots , p-1"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_k" alt="\chi_k"/>は異なる関数となります。このことからDirichlet指標は全部で <img src="https://chart.apis.google.com/chart?cht=tx&chl=p-1" alt="p-1"/>個あることが分かります。</p><p>次の性質は簡単に確かめることが出来ます。</p><p><div class="box"><span class="box-title">Proposition 2</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bmod%7D%5C%3B%20p" alt="\text{mod}\; p"/>のDirichlet指標なら次が成立する。</p>
+
+<ul>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%28nm%29%3D%5Cchi%28n%29%5Cchi%28m%29%20%5Cquad%20%28%5Cforall%20n%2Cm%20%5Cin%20%5Cmathbb%7BZ%7D%29" alt="\chi(nm)=\chi(n)\chi(m) \quad (\forall n,m \in \mathbb{Z})"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%28n%29%5Cneq%200%20%5C%3B%20%5CLeftrightarrow%20%5C%3B%20p%5Cnmid%20n%20%5Cquad%20%28%5Cforall%20n%5Cin%20%5Cmathbb%7BZ%7D%29" alt="\chi(n)\neq 0 \; \Leftrightarrow \; p\nmid n \quad (\forall n\in \mathbb{Z})"/></li>
+<li><img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cequiv%20m%20%5C%3B%20%28%5Ctext%7Bmod%7D%20%5C%3B%20p%29%20%5C%3B%20%5CRightarrow%20%5C%3B%20%5Cchi%28n%29%20%3D%5Cchi%28m%29%20%5Cquad%20%28%5Cforall%20n%2Cm%20%5Cin%20%5Cmathbb%7BZ%7D%29" alt="n\equiv m \; (\text{mod} \; p) \; \Rightarrow \; \chi(n) =\chi(m) \quad (\forall n,m \in \mathbb{Z})"/></p></div></li>
+</ul><p>原始根の話題に入る前に一つDirichlet指標についての補題を示しておきます。</p><p><div class="box"><span class="box-title">Lemma 3</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7Cp-1" alt="d|p-1"/>に対して<br />
+\begin{equation*}<br />
+\sum_{\substack{\chi \; (\text{mod} \; p) \\ \chi^d=\chi_0}}1 =d<br />
+\end{equation*} が成立。ここで和は条件を満たすmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>のDirichlet指標を走る。</p></div></p><p><u>証明</u> 整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して<br />
+\begin{equation*}<br />
+\chi_k^d(n) =e \left(\frac{\text{ind}_g(n)}{p-1}kd\right) =1 =\chi_0(n)\quad (\forall n, \; p\nmid n)<br />
+\end{equation*}となるには <img src="https://chart.apis.google.com/chart?cht=tx&chl=p-1%7Ckd" alt="p-1|kd"/>であれば良い。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p-1%3Ddl" alt="p-1=dl"/>と書くとこれは <img src="https://chart.apis.google.com/chart?cht=tx&chl=l%7Ck" alt="l|k"/>と同値である。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D1%2C%5Cdots%20%2C%20p-1" alt="k=1,\dots , p-1"/>のうち <img src="https://chart.apis.google.com/chart?cht=tx&chl=l" alt="l"/>の倍数は<br />
+\begin{equation*}<br />
+l, \; 2l , \; \dots \; , \; \frac{p-1}{l}\; l <br />
+\end{equation*}で全てなので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%5Ed%3D%5Cchi_0" alt="\chi^d=\chi_0"/>を満たすDirichlet指標は全部で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28p-1%29%2Fl%3Dd" alt="(p-1)/l=d"/>個である。(QED)</p><p><h3 id="Dirichlet指標とべき乗剰余">Dirichlet指標とべき乗剰余</h3></p><p>正整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a" alt="p\nmid a"/>なる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>に対して<br />
+\begin{equation*}<br />
+x^d \equiv a \; (\text{mod}\; p)<br />
+\end{equation*}の解が存在するとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>はmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>乗剰余であると言います。</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7Cp-1" alt="d|p-1"/>のとき、指数を用いることで <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>乗剰余を次のように記述できます。</p><p><div class="box"><span class="box-title">Proposition 4</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a%2C%20d%7Cp-1" alt="p\nmid a, d|p-1"/>とする。このとき<br />
+<center> <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>乗剰余 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5CLeftrightarrow" alt="\Leftrightarrow"/> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20d%7C%5Ctext%7Bind%7D_g%28a%29" alt=" d|\text{ind}_g(a)"/></center>が成立する。</p></div></p><p><u>証明</u> <a href="https://mathnote.info/entry/primitive_root_2">&#x904E;&#x53BB;&#x8A18;&#x4E8B;</a>のProposition 3を適用すればよい。(QED)</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>乗剰余とDirichlet指標には次のような関係があります。</p><p><div class="box"><span class="box-title">Proposition 5</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a" alt="p\nmid a"/>, <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7Cp-1" alt="d|p-1"/>とする。このとき <br />
+\begin{equation*}<br />
+\frac{1}{d}\sum_{\substack{\chi \; (\text{mod}\; p) \\ \chi^d=\chi_0}}\chi(a) =<br />
+\begin{cases}<br />
+1 \quad (a\text{が}\;d\text{乗剰余}) \\<br />
+0 \quad (a\text{が}\;d\text{乗剰余でない})<br />
+\end{cases}<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>乗剰余であるとき、ある <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>が存在して<br />
+\begin{equation*}<br />
+x^d \equiv a \; (\text{mod}\; p)<br />
+\end{equation*}となる。従ってDirichlet指標の乗法性とProposition 2から<br />
+\begin{equation*}<br />
+\sum_{\substack{\chi \; (\text{mod}\; p ) \\ \chi^d=\chi_0}}\chi(a) =\sum_{\substack{\chi \; (\text{mod}\; p) \\ \chi^d=\chi_0}}\chi(x)^d =d<br />
+\end{equation*}が成立する。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>乗剰余でないとする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=p-1%3Ddl" alt="p-1=dl"/>と書くと<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%5Ed%3D%5Cchi_0" alt="\chi^d=\chi_0"/>を満たすDirichlet指標は<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20n" alt="p\nmid n"/>に対して(Lemma 3の証明と同様に) <br />
+\begin{equation*}<br />
+\chi (n)=e \left( \frac{\text{ind}_g(n)}{d} m\right) \quad (m=1,\dots ,d)<br />
+\end{equation*}と書ける。したがって<br />
+\begin{equation*}<br />
+\sum_{\substack{\chi \; (\text{mod}\; ) \\ \chi^d=\chi_0}}\chi(a) = \sum_{m=1}^d e\left(\frac{\text{ind}_g(a)}{d}m\right)<br />
+\end{equation*}Prop3より <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%5Cnmid%20%5Ctext%7Bind%7D_g%28a%29" alt="d\nmid \text{ind}_g(a)"/>であることに注意すると最後の和は1の <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>乗根にわたる和になっているが、これは <img src="https://chart.apis.google.com/chart?cht=tx&chl=0" alt="0"/>になる(<a href="https://mathnote.info/entry/Gauss_sum_of_Dirichlet_character">&#x3053;&#x306E;&#x8A18;&#x4E8B;</a>のLem 1)。(QED)</p><p>Proposition 5における等式とDirichlet指標に関する性質を合わせるとべき乗剰余についての計算ができますが、今回は原始根がメインターゲットなのでこのまま原始根の話題に引き継ぐことにします。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="Dirichlet指標と原始根">Dirichlet指標と原始根</h3>整数<img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>がmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>の原始根とは<br />
+\begin{equation*}<br />
+\text{ord}_p(a)=p-1<br />
+\end{equation*}が成立することを言いました。これはMöbius関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28n%29" alt="\mu(n)"/>とDirichlet指標を用いて次のように言い換えることが出来ます。</p><p><div class="box"><span class="box-title">Proposition 6</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cnmid%20a" alt="p\nmid a"/>とする。このとき<br />
+\begin{equation*}<br />
+\sum_{d|p-1} \frac{\mu(d)}{d} \sum_{\substack{\chi \; (\text{mod}\; p) \\ \chi^d =\chi_0}}\chi(a)=<br />
+\begin{cases}<br />
+1 \; &(a\text{がmod} \; p \text{の原始根}) \\<br />
+0 \; &(a\text{がmod} \; p \text{の原始根でない})<br />
+\end{cases}<br />
+\end{equation*}が成立する。  </p></div></p><p><u>証明</u> 原始根の定義と<a href="https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%93%E3%82%A6%E3%82%B9%E9%96%A2%E6%95%B0">M&ouml;bius&#x95A2;&#x6570;&#x306E;&#x57FA;&#x672C;&#x516C;&#x5F0F;</a>から<br />
+\begin{equation*}<br />
+\sum_{d|\frac{p-1}{\text{ord}_p(a)}}\mu(d)=<br />
+\begin{cases}<br />
+1 \quad &(a\text{がmod} \; p \text{の原始根}) \\<br />
+0 \quad &(a\text{がmod} \; p \text{の原始根でない})<br />
+\end{cases}<br />
+\end{equation*}が成立。また、<a href="https://mathnote.info/entry/primitive_root_2#%E6%8C%87%E6%95%B0%E3%81%A8%E3%81%B9%E3%81%8D%E4%B9%97%E5%89%B0%E4%BD%99">&#x904E;&#x53BB;&#x8A18;&#x4E8B;</a>の</span>Proposition 4から <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7Cp-1" alt="d|p-1"/>のとき<br />
+\begin{equation*}<br />
+(\text{ind}_g(a),p-1)=\frac{p-1}{\text{ord}_p(a)}<br />
+\end{equation*}なのでProposition 4から <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7Cp-1" alt="d|p-1"/>に対して<br />
+\begin{equation*}<br />
+d|\frac{p-1}{\text{ord}_p(a)} \; \Leftrightarrow \; d|\text{ind}_g(a) \; <br />
+ \Leftrightarrow \; a:d \text{乗剰余}<br />
+\end{equation*}がわかる。これらの結果とProposition 5から<br />
+\begin{equation*}<br />
+\sum_{d|\frac{p-1}{\text{ord}_p(a)}}\mu(d)=\sum_{d|p-1}\frac{\mu(d)}{d}\sum_{\substack{\chi \; (\text{mod}\; p) \\ \chi^d =\chi_0}}\chi(a)<br />
+\end{equation*}が成立する。(QED)</p><p><h3 id="最小原始根について">最小原始根について</h3>応用として最小原始根について紹介します。</p><p><div class="box"><span class="box-title">Problem 7</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2C%20%5Cdots%20%2C%20p-1" alt="1, \dots , p-1"/>のなかで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctext%7Bmod%7D%5C%3B%20p" alt="\text{mod}\; p"/>の原始根であって最小の整数を <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28p%29" alt="g(p)"/>と書く。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28p%29" alt="g(p)"/>の大きさを評価せよ。</p></div></p><p><h5 id="上からの評価">上からの評価</h5></p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28p%29" alt="g(p)"/>の上からの評価を得るためにProposition 6を応用します。そのためにDirichlet指標に関する有名な不等式を紹介します(証明略)。</p><p><div class="box"><span class="box-title">Lemma 8 (Pólya-Vinogradovの不等式)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%5Cneq%20%5Cchi_0" alt="\chi \neq \chi_0"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>のDirichlet指標とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=M%3E0" alt="M&gt;0"/>とする。このとき<br />
+\begin{equation*}<br />
+\sum_{1\le a\le M} \chi(n) \ll \sqrt{p}(\log p)<br />
+\end{equation*}が成立する。</p></div> </p><p><u>証明</u> 参考文献(1)の23章を参照。(QED)</p><p><div class="box"><span class="box-title">Theorem 9</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>に対して<br />
+\begin{equation*}<br />
+g(p)\ll p^{1/2+\varepsilon}<br />
+\end{equation*}が成立。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%3C%20H%20%5Cle%20p" alt="0 &lt; H \le p"/>とする。Proposition 6の和を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%3D%5Cchi_0" alt="\chi=\chi_0"/>の時とそれ以外で分割すると<br />
+\begin{align*}<br />
+&\{ 1\le a \le H: a \text{はmod}\; p \text{の原始根} \}　\notag \\<br />
+&=\sum_{1\le a \le H}\sum_{d|p-1} \frac{\mu(d)}{d} \sum_{\substack{\chi \; (\text{mod}\; p) \\ \chi^d =\chi_0}}\chi(a) \notag \\<br />
+&=\sum_{d|p-1}\frac{\mu(d)}{d}\sum_{1\le a\le H}\chi_0(a) \notag \\<br />
+&\quad +\sum_{d|p-1} \frac{\mu(d)}{d} \sum_{\substack{\chi \neq \chi_0  \\<br />
+\chi^d =\chi_0}}\sum_{1\le a\le H} \chi(a) \label{eq3}<br />
+\end{align*}と書ける。ここで最後の第二項の和はLemma 8から<br />
+\begin{align*}<br />
+\ll \sqrt{p}(\log p) \sum_{d|p-1} 1 \ll p^{1/2+\varepsilon/2}<br />
+\end{align*}ただしLemma3及び<br />
+\begin{equation*}<br />
+\log p \ll p^{\varepsilon/4}, \quad \sum_{d|p-1} 1 \ll p^{\varepsilon/4}<br />
+\end{equation*}を用いた<a href="#f-eba58d46" name="fn-eba58d46" title="参照:
+[https://mathnote.info/entry/the-number-of-product-expression:title]
+">*1</a>。従って<br />
+\begin{align*}<br />
+&\{ 1\le a \le H: a \text{はmod}\; p \text{の原始根} \} \\<br />
+&= \sum_{d|p-1}\frac{\mu(d)}{d}\sum_{1\le a\le H}\chi_0(a) +O\left(p^{1/2+\varepsilon/2} \right) \\<br />
+&=\frac{\phi(p-1)}{p-1}H+O\left(p^{1/2+\varepsilon/2} \right)<br />
+\end{align*} が得られる。最後の式は適当な定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=C%3E0" alt="C&gt;0"/>に対して<br />
+\begin{equation*}<br />
+H=Cp^{1/2+\varepsilon}<br />
+\end{equation*}と取れば正になる。したがって<br />
+\begin{equation*}<br />
+g(p) \le H \ll p^{1/2+\varepsilon}<br />
+\end{equation*}が成立する。</p><p><h5 id="下からの評価">下からの評価</h5></p><p>上からの評価はDirichlet指標を用いましたが、下からの評価は<a href="https://ja.wikipedia.org/wiki/%E5%B9%B3%E6%96%B9%E5%89%B0%E4%BD%99%E3%81%AE%E7%9B%B8%E4%BA%92%E6%B3%95%E5%89%87">&#x5E73;&#x65B9;&#x5270;&#x4F59;&#x306E;&#x76F8;&#x4E92;&#x6CD5;&#x5247;</a>を用いて初等的に証明することが出来ます。</p><p><div class="box"><span class="box-title">Lemma 11</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=M%3E2" alt="M&gt;2"/>とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=M" alt="M"/>以下のすべての素数の列 <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%3Dq_1%20%3C%20q_2%20%3C%20%5Cdots%20%3C%20q_n%5Cle%20M" alt="2=q_1 &lt; q_2 &lt; \dots &lt; q_n\le M"/>に対して<br />
+\begin{equation*}<br />
+\left( \frac{q_i}{p}\right)=1<br />
+\end{equation*}を満たす素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>が無限に存在する。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28q%2Fp%29" alt="(q/p)"/>はLegendre記号とする。</p></div></p><p><u>証明</u> 正整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%3D1%2B4q_1%20q_2%20%5Ccdots%20q_n%20k" alt="p=1+4q_1 q_2 \cdots q_n k"/>の形で表される素数を考える。 平方剰余の相互法則の第二補充法則から<br />
+\begin{equation*}<br />
+\left( \frac{q_1}{p} \right) =\left(\frac{2}{p} \right) =(-1)^{(p^2-1)/8}=1<br />
+\end{equation*}が成立。また平方剰余の相互法則から<br />
+\begin{equation*}<br />
+\left(\frac{q_i}{p} \right) \left( \frac{p}{q_i} \right) =(-1)^{(p-1)(q_i-1)/4}=1 \quad (2\le i \le n)<br />
+\end{equation*}が成立する。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cequiv%201%20%5C%3B%20%28%5Ctext%7Bmod%7D%20%5C%3B%20q_i%29" alt="p\equiv 1 \; (\text{mod} \; q_i)"/>に注意して<br />
+\begin{equation*}<br />
+\left( \frac{p}{q_i} \right) =\left(\frac{1}{q_i} \right) =1 \quad (2 \le i \le n)<br />
+\end{equation*}が得られるので<br />
+\begin{equation*}<br />
+\left( \frac{q_i}{p}\right)=1 \quad (2\le i \le n)<br />
+\end{equation*}が成立する。従ってこの <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は要求される性質を満たしているが、<a href="https://ja.wikipedia.org/wiki/%E7%AE%97%E8%A1%93%E7%B4%9A%E6%95%B0%E5%AE%9A%E7%90%86">Dirichlet&#x306E;&#x7D20;&#x6570;&#x5B9A;&#x7406;</a>からこのような形の素数、すなわち<br />
+\begin{equation*}<br />
+p \equiv 1 \; (\text{mod} \; 4q_1 q_2 \cdots q_n)<br />
+\end{equation*}を満たす素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は無限に存在する。(QED)</p><p><div class="box"><span class="box-title">Theorem 12</span><p>任意の<img src="https://chart.apis.google.com/chart?cht=tx&chl=M%3E0" alt="M&gt;0"/>に対して<br />
+\begin{equation*}<br />
+g(p)>M<br />
+\end{equation*}を満たす素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>が無限に存在する。</p></div></p><p><u>証明</u> Lemma 11の条件を満たす素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%3EM" alt="p&gt;M"/>を取る。整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>が<img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20r%20%5Cle%20M" alt="1\le r \le M"/>を満たすなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>の素因数分解は<br />
+\begin{equation*}<br />
+r=q_1^{t_1} q_2^{t_2} \cdots q_n^{t_n} \quad (0\le t_i )<br />
+\end{equation*}で与えられる。従ってLegendre記号の完全乗法性から<br />
+\begin{equation*}<br />
+\left(\frac{r}{p}\right) =\left(\frac{q_1}{p}\right)^{t_1} \left( \frac{q_2}{p}\right)^{t_2} \cdots \left(\frac{q_n}{p}\right)^{t_n}=1<br />
+\end{equation*}が成立する。すなわち <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20r%5Cle%20M" alt="1\le r\le M"/>を満たす整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>は全てmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>の平方剰余であり、原始根にはならない。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28p%29%3EM" alt="g(p)&gt;M"/>が得られる。Lemma 11からこのような素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は無限に存在するので主張が証明される。(QED)</p><p><h3 id="終わりに">終わりに</h3>原始根に関する記事はこれで一旦区切りとします。ここで紹介した結果の改善等は<a href="https://en.wikipedia.org/wiki/Primitive_root_modulo_n#Order_of_magnitude_of_primitive_roots">Wikipedia</a>にお譲りします。お読みいただきありがとうございまました。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-eba58d46" name="f-eba58d46" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:
+<a href="https://mathnote.info/entry/the-number-of-product-expression">&#x81EA;&#x7136;&#x6570;&#x3092;&#x3044;&#x304F;&#x3064;&#x304B;&#x306E;&#x81EA;&#x7136;&#x6570;&#x306E;&#x7A4D;&#x3067;&#x8868;&#x3059;&#x65B9;&#x6CD5;&#x306E;&#x6570;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>
+</span></p>
+</div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自然数の分割とHardy-Littlewoodの円周法①</title>
+  <meta name="date" content="08/01/2020 17:41:41">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="circle-method-1">
+  <meta name="category" content="円周法">
+  <meta name="category" content="数学解説">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>自然数の分割とHardy-Littlewoodの円周法①</h1>
+      <div class="meta">Date: 08/01/2020 17:41:41 | Status: Publish | Category: 円周法, 数学解説</div>
+    </header>
+<p>解析数論における主要な方法であるHardy-Littlewoodの円周法についてWaring問題を題材にまとめていきます。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#自然数の分割とWaringの問題">自然数の分割とWaringの問題</a></li>
+    <li><a href="#Vinogradovの着想">Vinogradovの着想</a></li>
+    <li><a href="#なぜ円周法なのか">なぜ"円周法"なのか</a></li>
+    <li><a href="#Huaの補題">Huaの補題</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1)The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)</b><br />
+円周法の代表的なテキストです。</p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)","b":"","t":"black \u0026 white illustrations","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ZAW0MBM1L.jpg","\/312aq7M6cwL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0521573475","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"gqIN4","s":"l"});</script><div id="msmaflink-gqIN4">リンク</div></p><p><b>(2)Linnik’s Proof of the Waring–Hilbert Theorem</b><br />
+後述のHilbertの定理の証明が読めます。<br />
+論文URL:<a href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=8874794&fileOId=8874796">https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=8874794&fileOId=8874796</a></p><p><b>(3)LECTURE NOTES OF WILLIAM CHEN </b><br />
+William Chen氏によって運営されているブログで公開されているLecture noteです。<br />
+URL:<a href="http://www.williamchen-mathematics.info/lnhlmfolder/lnhlm.html">http://www.williamchen-mathematics.info/lnhlmfolder/lnhlm.html</a></p><p><h3 id="自然数の分割とWaringの問題">自然数の分割とWaringの問題</h3>Hardy-Littlewoodの円周法は<b>Waringの問題</b>や<b>Goldbach予想</b>に代表される加法的数論において篩法と並ぶ重要手法です。<br />
+この記事では円周法を通して、自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を<br />
+\begin{align*}<br />
+n=m_1^k+ \cdots +m_s^k<br />
+\end{align*}と <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数の和に分割する方法について考えていきます。これは上述のWaringの問題と呼ばれる加法的数論の問題と関連しています。</p><p>Waringの問題とは古典的には任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して<center>全ての自然数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の自然数の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数の和で表せる</center><br />
+を満たす <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>は存在するか?という問題です。この問題は<b>Hilbertにより1909年に解決</b>されました。</p><p><div class="box"><span class="box-title">Thm1(Hilbert, 1909)</span><p>任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対してある自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>が存在して全ての自然数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数の和で表すことができる。</p></div></p><p>今回はHardy-Littlewoodの円周法を勉強することがメインなのでこの定理の証明は参考文献(2)などを参照してください。</p><p>既に解決済みのWaringの問題ですが、現在では以下のように新たに定式化されて活発に研究されています。</p><p><div class="box"><span class="box-title">Waringの問題(現代版)</span><p>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対しThm1で存在が保証されている <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>の最小値を <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28k%29" alt="g(k)"/>と置く。<img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28k%29" alt="g(k)"/>の値を求めよ。</p></div></p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28k%29" alt="g(k)"/>を求める問題と関連して <img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28k%29" alt="G(k)"/>を<center>十分大きな全ての自然数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数の和で書ける</center><br />
+を満たす <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>の最少値と定めます。これら二つの関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28k%29%2CG%28k%29" alt="g(k),G(k)"/>の値を求めることが現代版のWaringの問題です。そしてこの関数の値を評価するために有効な手法が<b>Hardy-Littlewoodの円周法</b>なのです。</p><p>この記事では次の定理を目標に勉強していきます。</p><p><div class="box"><span class="box-title">Thm2</span><p>不等式<br />
+\begin{align*}<br />
+G(k)\le 2^k+1<br />
+\end{align*}が成り立つ。</p></div></p><p><h3 id="Vinogradovの着想">Vinogradovの着想</h3>Waringの問題について考えるために関連する関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29%3DR%28n%3Bk%2Cs%29" alt="R(n)=R(n;k,s)"/>を、自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2Cs" alt="k,s"/>に対して<br />
+\begin{align*}<br />
+R(n)=\# \{(m_1,\dots ,m_s)\in \mathbb{N}^s| n=m_1^k+\cdots +m_s^k \}<br />
+\end{align*}と定義します。<img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数の和として書く方法の数を表しています。もし仮に <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>に対して<br />
+\begin{align*}<br />
+R(n) \ge 1 \quad (n\to \infty)<br />
+\end{align*}を示すことができれば、十分大きな <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数の和で表す方法が1通り以上あることがわかるので目標のThm2が従います。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>を調べるためVinogradovは 自然数<img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に対して関数<br />
+\begin{align*}<br />
+f(\alpha ):=\sum_{m=1}^N e(\alpha m^k) \quad (\alpha \in \mathrm{R} )<br />
+\end{align*}を導入しました。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=e%28%5Calpha%20%29%3D%5Cmathrm%7Bexp%7D%282%5Cpi%20i%20%5Calpha%20%29" alt="e(\alpha )=\mathrm{exp}(2\pi i \alpha )"/>とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5Cin%20%5Cmathbb%7BN%7D" alt="N\in \mathbb{N}"/>とします。<img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>は次のように <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>と関係します。</p><p><div class="box"><span class="box-title">Lem3</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%5Cin%20%5Cmathbb%7BN%7D" alt="s\in \mathbb{N}"/>に対して<br />
+\begin{align*}<br />
+f(\alpha )^s=\sum_{m=1}^{sN^k}R_N(m) e(\alpha m)<br />
+\end{align*}が成り立つ。ここで<br />
+\begin{align*}<br />
+R_N(m)=\# \{ (m_1,\dots ,m_k) | m =m_1^k+\dots + m_s^k, m_i \le N (\forall i ) \}<br />
+\end{align*}とする。</p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29%5Es" alt="f(\alpha )^s"/>を展開すると<br />
+\begin{align*}<br />
+f(\alpha )^s = \sum_{m_1=1}^N\cdots \sum_{m_s=1}^Ne\big{(}\alpha(m_1^k+\cdots m_s^k)\big{)}<br />
+\end{align*}<img src="https://chart.apis.google.com/chart?cht=tx&chl=m%3Dm_1%5Ek%2B%5Cdots%20%2Bm_s%5Ek" alt="m=m_1^k+\dots +m_s^k"/>と置けば <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20m%20%5Cle%20sN%5Ek" alt="1\le m \le sN^k"/>であり、各 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>が現れる回数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=R_N%28m%29" alt="R_N(m)"/>回であるから<br />
+\begin{align*}<br />
+=\sum_{m=1}^{sN^k}R_N(m)e(\alpha m)<br />
+\end{align*}が従う。(QED)</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cin%20%5Cmathbb%7BN%7D" alt="n\in \mathbb{N}"/>に対してLem3をモチベーションに <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29%5Es" alt="f(\alpha )^s"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>に関連付けられないか考えます。まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%3D%5Bn%5E%7B1%2Fk%7D%20%5D%20" alt="N=[n^{1/k} ] "/>ととることでLem3より<br />
+\begin{align}<br />
+f (\alpha )^s=\sum_{m=1}^{sn}e(\alpha m) \label{vin1}<br />
+\end{align}と書き直すことができます。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=R_N%28m%29" alt="R_N(m)"/>はその定義より<br />
+\begin{align}<br />
+R_N(m)=R(m) \quad (m \le n) \label{vin2}<br />
+\end{align}が成り立ちます。さらに簡単な積分計算により整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h" alt="h"/>に対して<br />
+\begin{align}<br />
+\int_0^1 e(\alpha h)d\alpha =<br />
+\begin{cases}<br />
+1 \quad &( h=0)\\<br />
+0 \quad &( h\neq 0)<br />
+\end{cases}\label{vin3}<br />
+\end{align}がわかります。\eqref{vin1}\eqref{vin2}\eqref{vin3}を合わせて次が得られます。</p><p><div class="box"><span class="box-title">Lem4</span><p>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2Cs%2Cn" alt="k,s,n"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%3D%5Bn%5E%7B1%2Fk%7D%5D" alt="N=[n^{1/k}]"/>とし、関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29%2CR%28m%29" alt="f(\alpha ),R(m)"/>を<br />
+\begin{align*}<br />
+f(\alpha )= \sum_{m=1}^Ne(\alpha m^k)<br />
+\end{align*}\begin{align*}<br />
+R(m)=\# \{(m_1,\dots ,m_s)\in \mathbb{N}^s| m=m_1^k+\cdots +m_s^k \}<br />
+\end{align*}と定義する。このとき<br />
+\begin{align}<br />
+R(n)=\int_0^1 f(\alpha )^s e(-\alpha n)d\alpha \label{vin4} <br />
+\end{align}が成立。</p></div></p><p>余談ですが\eqref{vin3}はFourier解析における基本の等式であり\eqref{vin4}は周期1の関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%29%5Es" alt="f(\alpha)^s"/>の第 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/> Fourier係数になっています。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="なぜ円周法なのか">なぜ"円周法"なのか</h3>これまでの議論では一切"円"は出てきませんでした。それではなぜ"円周法"と呼ばれるのでしょうか。実は上述のVinogradovのアイデアはHardy-Littlewoodの円周法を元に整理したもので、Hardy-Littlewood(及びRamanujan)によりもともと考えられていたものは関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>の代わりに複素べき級数<br />
+\begin{align*}<br />
+F(z)=\sum_{m=1}^{\infty}R(m)z^m \quad (|z|<1)<br />
+\end{align*}を考察するというものでした。<img src="https://chart.apis.google.com/chart?cht=tx&chl=B_%7B%5Crho%7D%280%29" alt="B_{\rho}(0)"/>を半径 <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%3C%20%5Crho%20%3C1" alt="0 &lt; \rho &lt;1"/>で原点中心の円とすれば留数定理により<br />
+\begin{align*}<br />
+R(n)=\int_{B_{\rho} (0)} F(z)z^{-n-1}dz<br />
+\end{align*}が成立します。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>を円周上の積分として表現することができ、これが円周法の名前の由来となりました。現在ではべき級数の <img src="https://chart.apis.google.com/chart?cht=tx&chl=F%28z%29" alt="F(z)"/>の代わりにより扱いやすい <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>が用いられているようです。このような歴史から例えば、区間 (interval)のことを弧(arc)と呼んだりすることがあります。</p><p><h3 id="Huaの補題">Huaの補題</h3>比較的簡単に証明できるHuaの補題を示します。証明のためにWeylの不等式と前進差分を用います。Weylの不等式と前進差分などの指数和に関する事実は<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fwyle%2527s_inequality" title="指数和に関するWeylの不等式 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/wyle%27s_inequality">mathnote.info</a></cite><br />
+にて紹介していますのでご参照ください。</p><p><div class="box"><span class="box-title">Lem5(Huaの補題)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>を自然数とし関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%29" alt="f(\alpha)"/>を<br />
+\begin{align*}<br />
+f(\alpha )=\sum_{m=1}^Ne(\alpha m^k)<br />
+\end{align*}と置く。この時 <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20j%20%5Cle%20k" alt="1\le j \le k"/>と任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3E0" alt="\varepsilon &gt;0"/>に対して<br />
+\begin{align}<br />
+\int_0^1 |f(\alpha )|^{2^j} d\alpha \ll_k N^{2^j-j+\varepsilon} \quad (N\to \infty ) \label{hua1}<br />
+\end{align}が成立</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>に関する帰納法で証明する。<br />
+( <img src="https://chart.apis.google.com/chart?cht=tx&chl=j%3D1" alt="j=1"/>のとき)  <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>は周期1でありその第<img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/> Fourier係数は<br />
+\begin{align*}<br />
+c_n=\int_0^1f(\alpha )e(-n\alpha )d\alpha =<br />
+\begin{cases}<br />
+1 \quad &( n=m^k ,1\le \exists m \le N) \\<br />
+0 \quad &(\mathrm{otherwise})<br />
+\end{cases}<br />
+\end{align*}で与えられる。従って周期1の関数に対するPersevalの等式を用いれば<br />
+\begin{align*}<br />
+\int_0^1|f(\alpha )|2d\alpha =\sum_{n}|c_n|^2=N<br />
+\end{align*}となり主張が従う。</p><p>(帰納法のStep) 今、<img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20j%20%5Cle%20k-1" alt="1\le j \le k-1"/>なるある <img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>に対して\eqref{hua1}が成立していると仮定する。以下二つの方法で関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7Cf%28%5Calpha%20%29%7C%5E%7B2%5Ej%7D" alt="|f(\alpha )|^{2^j}"/>を評価する。</p><p>(一つ目の方法) 実関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi%20%28x%29" alt="\phi (x)"/>に対して<br />
+\begin{align*}<br />
+T(\phi ; N)=\sum_{m=1}^Ne\big{(}\phi (m)\big{)}<br />
+\end{align*}と定める。ここで実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha" alt="\alpha"/>に対し <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi%20%28x%29%3D%5Calpha%20x%5Ek" alt="\phi (x)=\alpha x^k"/>と取れば<br />
+\begin{align*}<br />
+f(\alpha )=T(\phi , N) <br />
+\end{align*}と表現することができる。<a href="https://mathnote.info/entry/wyle%27s_inequality">&#x6307;&#x6570;&#x548C;&#x306B;&#x95A2;&#x3059;&#x308B;Weyl&#x306E;&#x4E0D;&#x7B49;&#x5F0F; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>のProp4で計算したように、<img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>個の実数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h_1%2C%5Cdots%20%2Ch_j" alt="h_1,\dots ,h_j"/>に対する <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cphi%20%28x%29" alt="\phi (x)"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=j" alt="j"/>回前進差分は<br />
+\begin{align*}<br />
+\Delta_j (\alpha x^k ; h_1,\dots ,h_j )=\alpha h_1\cdots h_j p_j(x; h_1,\dots ,h_j) <br />
+\end{align*}と書くことができる。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_j%20%28x%3Bh_1%2C%5Cdots%20%2Ch_j%29" alt="p_j (x;h_1,\dots ,h_j)"/>は係数が <img src="https://chart.apis.google.com/chart?cht=tx&chl=h_1%2C%5Cdots%20%2Ch_j" alt="h_1,\dots ,h_j"/>から定まる <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>の 整数係数<img src="https://chart.apis.google.com/chart?cht=tx&chl=k-j" alt="k-j"/>次多項式である。したがって<a href="https://mathnote.info/entry/wyle%27s_inequality">&#x6307;&#x6570;&#x548C;&#x306B;&#x95A2;&#x3059;&#x308B;Weyl&#x306E;&#x4E0D;&#x7B49;&#x5F0F; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>のLem5(Weylの補題)を用いれば、ある区間の族 <img src="https://chart.apis.google.com/chart?cht=tx&chl=I_j%3DI_j%28h_1%2C%5Cdots%20%2Ch_j%29%20%5Csubset%20%5B%201%2CN%20%5D" alt="I_j=I_j(h_1,\dots ,h_j) \subset [ 1,N ]"/>が存在して<br />
+\begin{align}<br />
+&{|}f(\alpha )|^{2^j}=|T(\phi ; N)|^{2^j}\notag \\<br />
+&\ll N^{2^j-j-1} \sum_{\substack{h_1,\dots ,h_j \\ |h_i|{<}N \; (\forall i) }}\sum_{x \in I_j} e\big{(}\alpha h_1\cdots h_j p_j(x; h_1,\dots ,h_j)\big{)} \notag \\<br />
+&= N^{2^j-j-1}\sum_{h\in \mathbb{Z}}\rho (n) e(\alpha h) \label{hua2}<br />
+\end{align}と評価できる。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Crho%20%28h%29" alt=" \rho (h)"/>は整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h" alt="h"/>を<br />
+\begin{align*}<br />
+h=h_1\cdots h_j p_j (x ; h_1,\dots ,h_j), |h_i | {<}N \; (\forall i) ,x\in I_j<br />
+\end{align*}と表現する方法の数を表している。1変数多項式 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_j" alt="p_j"/>に <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>を代入したとき、同じ値が現れる回数は高々 <img src="https://chart.apis.google.com/chart?cht=tx&chl=O_k%281%29" alt="O_k(1)"/>回である。さらに与えられた整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h" alt="h"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%3Dh_1%5Ccdots%20h_%7Bj%2B1%7D" alt="h=h_1\cdots h_{j+1}"/>と分解したときの各 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h_i" alt="h_i"/>の正負の符号の選び方も高々 <img src="https://chart.apis.google.com/chart?cht=tx&chl=O_k%281%29" alt="O_k(1)"/>個である。したがって一般約数関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_%7Bj%2B1%7D%28h%29" alt="d_{j+1}(h)"/>に対して成立する評価<a href="#f-81978a69" name="fn-81978a69" title="参照:[https://mathnote.info/entry/the-number-of-product-expression:title]
+">*1</a>\begin{align*}<br />
+d_{j+1}(h) \ll h^{\varepsilon/2k} \quad (h \in \mathbb{N})<br />
+\end{align*}を合わせれば<br />
+\begin{align}<br />
+\rho (0) \ll N^j, \rho (h) \ll h^{\varepsilon/2k} \ll N^{\varepsilon} \; (h\neq 0) \label{hua3}<br />
+\end{align}と評価できる。ここで最後の不等式は <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_j" alt="p_j"/>が定義から <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20x%2Ch_i%20%5Cle%20N" alt="1\le x,h_i \le N"/>において一様に <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_j%28x%3Bh_1%2C%5Cdots%20%2Ch_j%29%20%5Cll%20N%5Ek" alt="p_j(x;h_1,\dots ,h_j) \ll N^k"/>と評価できることから上述の和が <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%20%5Cll%20N%5E%7B2k%7D" alt="h \ll N^{2k}"/>の上を走ることより従う。<br />
+ <br />
+(二つ目の方法) 複素共役を用いて<br />
+\begin{align*}<br />
+{|}f(\alpha )|^{2^j}=|f( \alpha)|^{2^{j-1}\cdot 2}=f(\alpha )^{2^{j-1}}f(-\alpha )^{2^{j-1}}<br />
+\end{align*}として右辺を展開すると<br />
+\begin{align}<br />
+= \sum_{h}\sigma (h) e(\alpha h)  \label{hua4}<br />
+\end{align}と表せる。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csigma%20%28h%29" alt="\sigma (h)"/>は<br />
+\begin{align*}<br />
+h=m_1^k+\cdots +m_{2^{j-1}}^k-l_1^k-\cdots -l_{2^{j-1}}^k \quad (1\le m_i,l_i \le N)<br />
+\end{align*}と表示する方法の数である。\eqref{hua4}に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%3D0" alt="\alpha=0"/>を代入することで<br />
+\begin{align}<br />
+\sum_{h}\sigma (h) = f(0)^{2^j}=N^{2^j} \label{hua5}<br />
+\end{align}が得られ、さらに\eqref{vin3}と帰納法の仮定により<br />
+\begin{align}<br />
+\sigma (0)=\int_0^1|f(\alpha )|^{2^j}d\alpha \ll N^{2^j-j+\varepsilon} \label{hua6}<br />
+\end{align}が得られる。</p><p>(帰納法の結論) \eqref{vin3}に注意して \eqref{hua2}及び \eqref{hua4}を用いれば <br />
+\begin{align*}<br />
+\int_0^1|f (\alpha )|^{2^{j+1}}d\alpha&=\int_0^1|f( \alpha )|^{2^j}| \overline{f( \alpha )}|^{2^j}d\alpha \\<br />
+&\ll N^{2^j-j-1}\Big{(}\rho (0) \sigma (0) + \sum_{h \neq 0} \rho (h) \sigma (h)\Big{)}<br />
+\end{align*}と評価できる。これに\eqref{hua3} \eqref{hua5} \eqref{hua6}を代入すれば帰納法の仮定の下で<br />
+\begin{align*}<br />
+\ll N^{2^{j+1}-(j+1)+\varepsilon}<br />
+\end{align*}が得られる。以上よりLem5の主張が証明された。(QED)</p><p><h3 id="おわりに">おわりに</h3>次回「<a href="https://mathnote.info/entry/circle-method-2">Major arc&#x3068;Minor arc</a>」につづく</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-81978a69" name="f-81978a69" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:<a href="https://mathnote.info/entry/the-number-of-product-expression">&#x81EA;&#x7136;&#x6570;&#x3092;&#x3044;&#x304F;&#x3064;&#x304B;&#x306E;&#x81EA;&#x7136;&#x6570;&#x306E;&#x7A4D;&#x3067;&#x8868;&#x3059;&#x65B9;&#x6CD5;&#x306E;&#x6570;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>
+</span></p>
+</div>
+  </article>
+</body>
+</html>

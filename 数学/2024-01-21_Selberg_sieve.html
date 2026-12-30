@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selbergの篩</title>
+  <meta name="date" content="01/21/2024 12:41:29">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="Selberg_sieve">
+  <meta name="category" content="篩法">
+  <meta name="category" content="素数">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Selbergの篩</h1>
+      <div class="meta">Date: 01/21/2024 12:41:29 | Status: Publish | Category: 篩法, 素数, 解析的整数論</div>
+    </header>
+<p>Selbergの篩について解説します。<br />
+応用として双子素数の個数を計算します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#篩法の問題設定">篩法の問題設定</a></li>
+    <li><a href="#Selbergの上界篩">Selbergの上界篩</a></li>
+    <li><a href="#双子素数への応用">双子素数への応用</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script></p>
+<p><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="2955311685"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20220329","msmaflink");msmaflink({"n":"Sieve Methods (Dover Books on Mathematics) (English Edition)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/416fErLbmYL._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/B00F0WWKNS","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/B00F0WWKNS","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/Sieve%20Methods%20(Dover%20Books%20on%20Mathematics)%20(English%20Edition)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=Sieve%20Methods%20(Dover%20Books%20on%20Mathematics)%20(English%20Edition)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"A1FRo","s":"l"});</script><div id="msmaflink-A1FRo">リンク</div></p><p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20220329","msmaflink");msmaflink({"n":"Sieves in Number Theory (Ergebnisse der Mathematik und ihrer Grenzgebiete. 3. Folge \/ A Series of Modern Surveys in Mathematics, 43)","b":"Springer","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/314ZjHyuziL._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/3642074952","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/3642074952","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/Sieves%20in%20Number%20Theory%20(Ergebnisse%20der%20Mathematik%20und%20ihrer%20Grenzgebiete.%203.%20Folge%20%2F%20A%20Series%20of%20Modern%20Surveys%20in%20Mathematics%2C%2043)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=Sieves%20in%20Number%20Theory%20(Ergebnisse%20der%20Mathematik%20und%20ihrer%20Grenzgebiete.%203.%20Folge%20%2F%20A%20Series%20of%20Modern%20Surveys%20in%20Mathematics%2C%2043)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"YLaKq","s":"l"});</script><div id="msmaflink-YLaKq">リンク</div></p><p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20220329","msmaflink");msmaflink({"n":"解析的整数論〈1〉素数分布論 (朝倉数学大系)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ItWGmtI7L._SL500_.jpg","\/41X16Yj0B6L._SL500_.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/425411821X","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/425411821X","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/%E8%A7%A3%E6%9E%90%E7%9A%84%E6%95%B4%E6%95%B0%E8%AB%96%E3%80%881%E3%80%89%E7%B4%A0%E6%95%B0%E5%88%86%E5%B8%83%E8%AB%96%20(%E6%9C%9D%E5%80%89%E6%95%B0%E5%AD%A6%E5%A4%A7%E7%B3%BB)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=%E8%A7%A3%E6%9E%90%E7%9A%84%E6%95%B4%E6%95%B0%E8%AB%96%E3%80%881%E3%80%89%E7%B4%A0%E6%95%B0%E5%88%86%E5%B8%83%E8%AB%96%20(%E6%9C%9D%E5%80%89%E6%95%B0%E5%AD%A6%E5%A4%A7%E7%B3%BB)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"EVSlT","s":"l"});</script><div id="msmaflink-EVSlT">リンク</div></p><p><h3 id="篩法の問題設定">篩法の問題設定</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathcal%7BA%7D" alt="\mathcal{A}"/>を整数列とし<br />
+\begin{equation*}<br />
+\mathcal{A}_d =\{ a \in \mathcal{A} \; | \; a \equiv 0 \; (\text{mod} \; d ) \}<br />
+\end{equation*}とします。さらにパラメータ <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%20%5Cge%202" alt="z \ge 2"/>に対し<br />
+\begin{equation*}<br />
+P(z) = \prod_{ p < z } p \quad (p \text{は素数}) <br />
+\end{equation*}とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20S%28%5Cmathcal%7BA%7D%2C%20z%29%20%3D%20%5C%23%20%5C%7B%20a%20%5Cin%20%5Cmathcal%7BA%7D%20%5C%3B%20%7C%20%5C%3B%20%28a%2CP%28z%29%29%3D1%20%5C%7D" alt=" S(\mathcal{A}, z) = \# \{ a \in \mathcal{A} \; | \; (a,P(z))=1 \}"/>とします。</p><p>目標は <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>の評価です。今回はSelbergによって導入された <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20S%28%5Cmathcal%7BA%7D%2Cz%29" alt=" S(\mathcal{A},z)"/>の上からの評価の方法を紹介します。</p><p>もちろん <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmathcal%7BA%7D" alt=" \mathcal{A}"/>に対してなんら仮定なしに計算することはできないので、任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20d%7CP%28z%29" alt=" d|P(z)"/>に対して<br />
+\begin{equation}<br />
+{|}\mathcal{A}_d |= \frac{\rho(d)}{d} X +R_d \label{hypo}<br />
+\end{equation}と書けるものと仮定して計算を行います。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Crho%28d%29" alt=" \rho(d)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%3C%5Crho%28p%29%20%3C%20p" alt="0&lt;\rho(p) &lt; p"/>を満たす乗法的関数とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=X%3E0" alt="X&gt;0"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CR_d%7C%20%5Cle%20%5Crho%28d%29" alt="|R_d| \le \rho(d)"/>が成り立っているものとします。</p><p>なぜ <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2C%20z%29" alt="S(\mathcal{A}, z)"/>を、またなぜこのような設定で計算するかは以下の記事にて詳しく解説しています。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2FSieve_of_Legendre" title="Legendreの篩と篩法入門 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/Sieve_of_Legendre">mathnote.info</a></cite></p><p>注意として<a href="https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%93%E3%82%A6%E3%82%B9%E9%96%A2%E6%95%B0">M&ouml;bius&#x95A2;&#x6570;</a> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmu%28d%29" alt=" \mu(d)"/>の基本公式<br />
+\begin{equation*}<br />
+\sum_{d|n} \mu(d) =<br />
+\begin{cases}<br />
+1 \quad &(n=1) \\<br />
+0 \quad &(n\neq 1)<br />
+\end{cases}<br />
+\end{equation*}を用いると<br />
+\begin{equation}<br />
+S(\mathcal{A},z) = \sum_{\substack{a \in \mathcal{A} \\ (a,P(z))=1}} 1 =\sum_{a \in \mathcal{A}} \sum_{d| (a, P(z))} \mu(d) \label{S(A,z)}<br />
+\end{equation}と書くことが出来ます。</p><p><h3 id="Selbergの上界篩">Selbergの上界篩</h3>Selbergの篩はそれ単体では <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>の上界のみを与えますが、特徴はその簡明さにあります。実際、Selbergの篩は次の(ほぼ)自明な不等式を基礎としています。</p><p><div class="box"><span class="box-title">Lemma1</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_d" alt="\lambda_d"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_1%3D1" alt="\lambda_1=1"/>を満たす任意の実数列とする。このとき<br />
+\begin{equation*}<br />
+\sum_{d|n} \mu(d) \le \left( \sum_{d|n} \lambda_d \right)^2<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3D1" alt="n=1"/>のときは両辺1となり、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cneq%201" alt="n\neq 1"/>のときはMöbiusの基本公式から左辺が0なので自明に成立する。(QED)</p><p>Lemma1から <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>を計算する方法がSelbergの篩です。<img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>の計算に入る前に一つ有用な反転公式を用意しておきます。</p><p><div class="box"><span class="box-title">Lemma2</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%3E0" alt="z&gt;0"/>とし数論的関数<img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28d%29" alt="f(d)"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28d%29%3D0%20%5C%3B%20%28d%5Cge%20z%29" alt="f(d)=0 \; (d\ge z)"/>を満たすとする。このとき<br />
+\begin{equation*}<br />
+g(d)=\sum_{d|n} f(n) \; \Rightarrow \; f(d) = \sum_{d|n} \mu\left(\frac{n}{d} \right) g(n) <br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u> 整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>に対して<br />
+\begin{align*}<br />
+\sum_{d|n}\mu\left( \frac{n}{d} \right) g(n) &= \sum_{d|n}\mu \left( \frac{n}{d} \right) \sum_{n|m} f(m) \\<br />
+&= \sum_{d|m}f(m) \sum_{d|n, n|m} \mu \left( \frac{n}{d} \right) \\<br />
+&= \sum_{l} f(ld) \sum_{d|n , n|ld}\mu \left(\frac{n}{d} \right) \\<br />
+&= \sum_{l}f(ld) \sum_{m|l} \mu(m)<br />
+\end{align*}ここで3行目の和において <img src="https://chart.apis.google.com/chart?cht=tx&chl=m%3Ddl" alt="m=dl"/>、4行目の和において <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3Ddm" alt="n=dm"/>と変数変換した。最後の和はMöbius関数の基本公式から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20l%3D1" alt=" l=1"/>のとき1となりそれ以外は0なので最後の行は <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28d%29" alt="f(d)"/>に一致する。(QED)</p><p><div class="box"><span class="box-title">Theorem3 (Selbergの篩)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%20g%28d%29%20%2C%20G%28z%29" alt=" g(d) , G(z)"/>を<br />
+\begin{equation*}<br />
+g(d) = \prod_{p |d} \frac{\rho(p)}{p-\rho(p)}, \; G(z) = \sum_{\substack{d|P(z) \\ d {<}z}} g(d)<br />
+\end{equation*}と定める。このとき\eqref{hypo}の下で<br />
+\begin{equation*}<br />
+S(\mathcal{A},z) \le \frac{X}{G(z)} + \sum_{\substack{d_1,d_2 | P(z) \\ d_1,d_2 {<} z}} \rho([d_1,d_2])<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u> Lemma1と\eqref{S(A,z)}から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_1%3D1%2C%20%5Clambda_d%3D0%20%5C%3B%20%28d%5Cge%20z%20%5C%3B%20%5Ctext%7Bor%7D%20%5C%3B%20%5Cmu%28d%29%20%3D0%29" alt="\lambda_1=1, \lambda_d=0 \; (d\ge z \; \text{or} \; \mu(d) =0)"/>を満たす任意の実数列 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_d" alt="\lambda_d"/>に対し<br />
+\begin{align}<br />
+S(\mathcal{A},z) &\le \sum_{a\in \mathcal{A}} \left(\sum_{d|a,P(z)} \lambda_d \right)^2 \notag \\<br />
+& = \sum_{d_1, d_2} \lambda_{d_1}\lambda_{d_2} |\mathcal{A}_{[d_1,d_2]}| \notag \\<br />
+&= XS + R \label{equation1}<br />
+\end{align}<br />
+が成立。ここで<br />
+\begin{equation*}<br />
+S = \sum_{d_1,d_2} \lambda_{d_1}\lambda_{d_2}\frac{\rho([d_1,d_2])}{[d_1,d_2]}<br />
+\end{equation*}\begin{equation*}<br />
+R=\sum_{d_1,d_2} \lambda_{d_1} \lambda_{d_2} R_{[d_1,d_2]}<br />
+\end{equation*}とおいた。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%28d%29" alt="\rho(d)"/>は乗法的関数なので<br />
+\begin{align*}<br />
+S &= \sum_{d_1,d_2} \frac{\lambda_{d_1}\rho(d_1)}{d_1} \frac{\lambda_{d_2}\rho(d_2)}{d_2} \frac{(d_1,d_2)}{\rho({(}d_1,d_2){)}} \\<br />
+&= \sum_{d_1,d_2}  \frac{\lambda_{d_1}\rho(d_1)}{d_1} \frac{\lambda_{d_2}\rho(d_2)}{d_2} \prod_{p|d_1,d_2} \left( 1+g(p)^{-1} \right) \\<br />
+&= \sum_{d_1,d_2}  \frac{\lambda_{d_1}\rho(d_1)}{d_1} \frac{\lambda_{d_2}\rho(d_2)}{d_2}\sum_{d|d_1,d_2} g(d)^{-1} \\<br />
+&= \sum_{\substack{d|P(z) \\ d{<}z}} g(d)^{-1} \left( \sum_{d|e} \frac{\lambda_{e} \rho(e)}{e} \right)^2 <br />
+\end{align*}<br />
+が成立。そこで<br />
+\begin{equation*}<br />
+\xi_d= \sum_{d|e} \frac{\lambda_e \rho(e)}{e}<br />
+\end{equation*}とおくとLemma2から<br />
+\begin{equation}<br />
+\frac{\lambda_d \rho (d)}{d} = \sum_{d|e} \mu \left( \frac{e}{d} \right) \xi_e \label{weight}<br />
+\end{equation}が成立する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clambda_d" alt="\lambda_d"/>を決めるためには\eqref{weight}の下で<br />
+\begin{equation*}<br />
+S= \sum_{\substack{d|P(z)\\ d {<} z}} \frac{\xi_d^2}{g(d)}<br />
+\end{equation*}を最小にする <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi_d" alt="\xi_d"/>を決定すればよい。\eqref{weight}で <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%3D1" alt="d=1"/>のときの場合にコーシー・シュワルツの不等式を用いると<br />
+\begin{align*}<br />
+1&= \left( \sum_{e}\mu (e) \xi_e \right)^2 =  \left( \sum_{e} \frac{\mu(e) \xi_e}{\sqrt{g(e)}} \sqrt{g(e)} \right)^2 \\<br />
+& \le \left(\sum_{\substack{e|P(z) \\ e {<}z }}\frac{\xi_e^2}{g(e)} \right) \left(\sum_{\substack{e|P(z) \\ e {<} z}}g(e) \right) = SG(z)<br />
+\end{align*}したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi_d" alt="\xi_d"/>の選び方に依らず <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%20%5Cge%20G%28z%29%5E%7B-1%7D" alt="S \ge G(z)^{-1}"/>が成立するが、この不等式が等式になるように <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cxi_d" alt="\xi_d"/>を選べば最良になる。再び\eqref{weight}の <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%3D1" alt="d=1"/>のときを用いると<br />
+\begin{align*}<br />
+S - G(z)^{-1} &= G(z)^{-1} \left(G(z) \sum_{d{<}z} \frac{\xi_d^2}{g(d)} -1 \right)\\<br />
+&= G(z)^{-1} \left(G(z) \sum_{d{<}z} \frac{\xi_d^2}{g(d)} -\sum_{d{<}z} \mu(d)\xi_d \right) \\<br />
+&= \sum_{d{<}z} \frac{\xi_d}{g(d)} \left( \xi_d - \frac{\mu(d)g(d)}{G(z)} \right) <br />
+\end{align*}<br />
+したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=d%7CP%28z%29%2C%20d%7B%3C%7Dz" alt="d|P(z), d{&lt;}z"/>に対し<br />
+\begin{equation*}<br />
+\xi_d = \frac{\mu(d)g(d)}{G(z)}<br />
+\end{equation*}すなわち<br />
+\begin{align}<br />
+\lambda_d &= \frac{d}{\rho(d)}\sum_{ \substack{e {<} z \\ d|e }} \mu\left( \frac{e}{d} \right) \frac{\mu(e)g(e)}{G(z)} \notag \\<br />
+&= \frac{\mu(d)}{G(z)} \prod_{p|d} \frac{p}{p-\rho(p)} \sum_{\substack{m {<} z/d \\ (m,d)=1 }} \mu(m)^2 g(m) \label{lambda}<br />
+\end{align}とすれば\eqref{equation1}から<br />
+\begin{equation*}<br />
+S(\mathcal{A},z) \le XS+R = \frac{X}{G(z)} + R<br />
+\end{equation*}が得られる。もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Clambda_d%7C%20%5Cle%201" alt="|\lambda_d| \le 1"/>が成立すれば明らかに<br />
+\begin{equation*}<br />
+R \le \sum_{\substack{d_1,d_2 | P(z) \\ d_1,d_2 {<} z}} \rho ([d_1,d_2])<br />
+\end{equation*}が成立しTheorem3が成り立つことが確かめられるので、以下 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Clambda_d%7C%20%5Cle%201" alt="|\lambda_d| \le 1"/>を示す。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28d%29%20%5Cneq%200%2C%20d%7B%3C%7Dz" alt="\mu(d) \neq 0, d{&lt;}z"/>に対し<br />
+\begin{align*}<br />
+G(z) &= \sum_{n{<}z} \mu(n)^2 g(n) \\<br />
+&= \sum_{l|d}  \sum_{\substack{n {<} z \\ (n,d)=l}}\mu(n)^2 g(n)\\<br />
+&= \sum_{l|d} \mu(l)^2 g(l) \sum_{\substack{ m{<}z/l \\ (m,d)=1}}\mu(m)^2 g(m) \\<br />
+& \ge \sum_{l|d} \mu(l)^2 g(l) \sum_{\substack{ m{<}z/d \\ (m,d)=1}}\mu(m)^2 g(m) \\<br />
+& = \prod_{p|d} \frac{p}{p-\rho(p)} \sum_{\substack{m{<}z/d \\ (m,d)=1}} \mu(m)^2 g(m)<br />
+\end{align*}となるが最後の式は\eqref{lambda}から <img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28z%29%20%7C%5Clambda_d%7C" alt="G(z) |\lambda_d|"/>に一致する。すなわち <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Clambda_d%7C%20%5Cle%201" alt="|\lambda_d| \le 1"/>が得られる。(QED)</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script></p>
+<p><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="2955311685"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="双子素数への応用">双子素数への応用</h3>Selbergの篩の応用として(ちょっと一般化して)正整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>に対して<br />
+\begin{equation*}<br />
+\pi_{2a}(x)= \# \{ p\le x-2a \; | \; p+2a : \text{素数} \} <br />
+\end{equation*}の上からの評価を計算してみます<a href="#f-907e33f3" id="fn-907e33f3" name="fn-907e33f3" title="計算する内容は双子素数の場合とほぼ同じだが、例えば以下のような応用が効く。
+[https://mathnote.info/entry/small_gap_of_Erdos:embed:cite]
+">*1</a>。もちろん <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%3D1" alt="a=1"/>の場合が双子素数問題に対応します。</p><p>以前、当ブログにてBrunの純正篩を紹介しました。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2FBrun%2527s_pure_sieve" title="Brunの純正篩 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/Brun%27s_pure_sieve">mathnote.info</a></cite></p><p>この記事ではBrunの純正篩を用いて<br />
+\begin{equation*}<br />
+\pi_2(x) \ll \frac{x}{(\log x)^2} \log \log x \quad (x\to \infty)<br />
+\end{equation*}を証明しましたが、同様の手順で<br />
+\begin{equation*}<br />
+\pi_{2a}(x) \ll H(a) \frac{x}{(\log x)^2} \log \log x<br />
+\end{equation*}を示すことができます。ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%28a%29" alt="H(a)"/>は<br />
+\begin{equation*}<br />
+H(a)= \prod_{2{<}p|a} \frac{p-1}{p-2} <br />
+\end{equation*}と定義されます。<a href="https://ja.wikipedia.org/wiki/%E5%8F%8C%E5%AD%90%E7%B4%A0%E6%95%B0">Hardy-Littlewood&#x4E88;&#x60F3;</a>によると任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>に対して<br />
+\begin{equation*}<br />
+\pi_{2a}(x) = \frac{x}{(\log x)^2} \left( {\frak{S}}(a)+o(1)\right) \quad (x\to \infty)<br />
+\end{equation*}が特異級数と呼ばれる定数<br />
+\begin{equation*}<br />
+{\frak{S}}(a)=2H(a)\prod_{p>2} \left(1-\frac{1}{(p-1)^2} \right)<br />
+\end{equation*}に対して成り立つと予想されています。<br />
+Selbergの篩を用いるとBrunの純正篩を用いるよりも強い <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi_%7B2a%7D%28x%29" alt="\pi_{2a}(x)"/>の上界を導くことが出来ます。</p><p><div class="box"><span class="box-title">Theorem4</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=a%20%7B%3E%7D0" alt="a {&gt;}0"/>について一様に<br />
+\begin{equation*}<br />
+\pi_{2a}(x) \ll H(a) \frac{x}{(\log x)^2} \quad (x\to \infty)<br />
+\end{equation*}</p></div></p><p>Hardy-Littlewood予想を鑑みるとこれはOrder不等式としては最良の評価<a href="#f-53499df2" id="fn-53499df2" name="fn-53499df2" title="Order不等式なので特異級数 [tex:{\frak{S}}(a)]に現れる絶対収束する無限積の部分は無視して考える。">*2</a>です。</p><p>Theorem4を証明するために<br />
+\begin{equation*}<br />
+\mathcal{A} = \{ n(n+2a) \; | \; n \le x -2a \}<br />
+\end{equation*}とします。<img src="https://chart.apis.google.com/chart?cht=tx&chl=2a%20%5Cge%20x" alt="2a \ge x"/>のとき<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi_%7B2a%7D%28x%29%3D0" alt="\pi_{2a}(x)=0"/>よりTheorem4は自明なので <img src="https://chart.apis.google.com/chart?cht=tx&chl=2a%20%3C%20x" alt="2a &lt; x"/>とします。<img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5Cle%20x" alt="z\le x"/> に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28%5Cmathcal%7BA%7D%2Cz%29" alt="S(\mathcal{A},z)"/>で数えられる元は <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Cn%2B2a" alt="n,n+2a"/>のどちらも <img src="https://chart.apis.google.com/chart?cht=tx&chl=z" alt="z"/>より大きい素数になるものを含むので<br />
+\begin{equation}<br />
+\pi_{2a}(x) \le S(\mathcal{A},z) + \pi (z) \le S(\mathcal{A},z) +z \label{twin prime}<br />
+\end{equation}が成立します。またこのとき\eqref{hypo}が<br />
+\begin{equation*}<br />
+X=x-2a, \; \rho(p)=<br />
+\begin{cases}<br />
+1 \quad (p\; | \; 2a) \\<br />
+2 \quad (p\nmid 2a)<br />
+\end{cases}<br />
+\end{equation*}で成立することが簡単に確かめられます。この設定でTheorem3を用いれば\eqref{twin prime}から <img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5Cle%20x" alt="z\le x"/>に対して<br />
+\begin{equation}<br />
+\pi_{2a}(x) \le \frac{X}{G(z)} + \sum_{\substack{d_1,d_2 | P(z) \\ d_1,d_2 {<} z}}\rho([d_1,d_2]) +z \label{twin prime2}<br />
+\end{equation}なので以下右辺を計算していきます。</p><p><div class="box"><span class="box-title">Lemma5</span><p>\begin{equation*}<br />
+\sum_{\substack{d_1,d_2 | P(z) \\ d_1,d_2 {<} z}}\rho([d_1,d_2]) \ll z^2(\log z)^2<br />
+\end{equation*}</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau%28d%29" alt="\tau(d)"/>を約数個数関数、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu%28d%29" alt="\nu(d)"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=d" alt="d"/>の素因数の個数としたとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%28d%29%20%5Cneq%200" alt="\mu(d) \neq 0"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau%28d%29%20%3D%202%5E%7B%5Cnu%28d%29%7D" alt="\tau(d) = 2^{\nu(d)}"/>が成立する。従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_1%2Cd_2%7CP%28z%29" alt="d_1,d_2|P(z)"/>のとき<br />
+\begin{equation*}<br />
+\rho([d_1,d_2]) \le 2^{\nu( [d_1,d_2])} \le 2^{\nu(d_1)+\nu(d_2)} =\tau(d_1) \tau(d_2)<br />
+\end{equation*}が得られる。これより<br />
+\begin{equation*}<br />
+\sum_{\substack{d_1,d_2 | P(z) \\ d_1,d_2 {<} z}}\rho([d_1,d_2]) \le \left( \sum_{d{<} z} \mu(d)^2\tau(d)\right)^2<br />
+\end{equation*}となるが<a href="https://mathnote.info/entry/the-number-of-product-expression">&#x7D04;&#x6570;&#x500B;&#x6570;&#x95A2;&#x6570;&#x306E;&#x5E73;&#x5747;&#x5024;&#x8A55;&#x4FA1;</a>より右辺は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5Cll%20z%5E2%28%5Clog%20z%29%5E2" alt=" \ll z^2(\log z)^2"/>である。(QED)</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28z%29" alt="G(z)"/>の評価のために一つ補題を用意します。</p><p><div class="box"><span class="box-title">Lemma6</span><p>ある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%7B%3E%7D0" alt="A{&gt;}0"/>が存在して任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%20%5Cge%201" alt="n \ge 1"/>に対して<br />
+\begin{equation*}<br />
+\sum_{p{<}z} \frac{\rho(p)}{p} (\log p)^n \le \frac{2}{n}(\log z)^n +A (\log z)^{n-1}<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3D1" alt="n=1"/>のとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%202%20%5Cge%20w%20%5Cge%20z" alt=" 2 \ge w \ge z"/>に対して<br />
+\begin{equation*}<br />
+\sum_{w\le p {<} z} \frac{\rho(p)}{p}\log p \le 2\sum_{w \le p {<} z} \frac{\log p}{p} <br />
+\end{equation*}であるが<a href="https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%AB%E3%83%86%E3%83%B3%E3%82%B9%E3%81%AE%E5%AE%9A%E7%90%86">Mertens&#x306E;&#x7B2C;&#x4E00;&#x5B9A;&#x7406;</a>から右辺は<br />
+\begin{equation*}<br />
+=2\log z - 2\log w +O(1) = 2\log \frac{z}{w} +O(1)<br />
+\end{equation*}となる。特にある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%3E0" alt="A&gt;0"/>が存在して<br />
+\begin{equation}<br />
+\sum_{w\le p {<} z} \frac{\rho(p)}{p}\log p \le 2\log \frac{z}{w} +A \label{dim}<br />
+\end{equation}が成立する。<img src="https://chart.apis.google.com/chart?cht=tx&chl=w%3D2" alt="w=2"/>とすれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%3D1" alt="n=1"/>の場合が得られる。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cge%202" alt="n\ge 2"/>のとき<a href="https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%BC%E3%83%99%E3%83%AB%E3%81%AE%E7%B7%8F%E5%92%8C%E5%85%AC%E5%BC%8F">Abel&#x306E;&#x516C;&#x5F0F;</a>を適用すると<br />
+\begin{align*}<br />
+\sum_{p {<} z} \frac{\rho(p)}{p}(\log p)^n & = \left( \sum_{p {<} z} \frac{\rho(p)}{p}\log p \right) (\log z)^{n-1} \\<br />
+& \quad - \int_1^z \left(\sum_{ p {<} t } \frac{\rho(p)}{p} \log p \right) \frac{d(\log t)^{n-1}}{dt}\; dt \\<br />
+&= \int_1^z \left( \sum_{t \le p {<} z} \frac{\rho(p)}{p}\log p \right) \frac{d (\log t)^{n-1}}{dt} \; dt<br />
+\end{align*}と書ける。従って\eqref{dim}を用いれば<br />
+\begin{align*}<br />
+\sum_{p {<} z} \frac{\rho(p)}{p}(\log p)^n & \le \int_1^z \left( 2\log \frac{z}{t} +A \right) \frac{d (\log t)^{n-1}}{dt} \; dt \\<br />
+& = \frac{2}{n}(\log z)^n +A (\log z)^{n-1}<br />
+\end{align*}が得られる。(QED)</p><p><div class="box"><span class="box-title">Lemma7</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=z%5Cge2" alt="z\ge2"/>に対して<br />
+\begin{equation*}<br />
+W(z) = \prod_{p{<}z} \left(1-\frac{\rho(p)}{p}\right)<br />
+\end{equation*}と定める。このとき<br />
+\begin{equation*}<br />
+\frac{1}{G(z)} \ll W(z)<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Cle%20%20z%20%5Cle%20x" alt="2\le  z \le x"/><a href="#f-a0d473af" id="fn-a0d473af" name="fn-a0d473af" title="ここの [tex:x]は既出の [tex:\pi_{2a}(x)]に出てきた [tex:x]とは違うもの">*3</a>に対し<br />
+\begin{equation*}<br />
+G(x,z)=\sum_{\substack{d|P(z) \\ d {<} x}}g(d)<br />
+\end{equation*}とする<a href="#f-6d0bdae4" id="fn-6d0bdae4" name="fn-6d0bdae4" title="[tex:G(z)=G(z,z)]では無く [tex:G(x,z)]を評価するのは、後述するようにここでの方法では [tex:x]が [tex:z]と比較して大きいときにしか有効な不等式を導けないから">*4</a>。定義から<br />
+\begin{equation*}<br />
+\frac{1}{W(z)} = \prod_{p {<} z} \left( 1+g(p) \right) =\sum_{d|P(z)} g(d)<br />
+\end{equation*}なので<br />
+\begin{equation*}<br />
+\frac{1}{W(z)} - G(x,z) = \sum_{\substack{d \ge x  \\ d|P(z)}} g(d)<br />
+\end{equation*}が得られるがパラメータ <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%7B%3C%7D%20s%20%7B%3C%7D%201" alt="0 {&lt;} s {&lt;} 1"/>に対して右辺の和において <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28d%2Fx%29%5E%7B1-s%7D%20%5Cge%201" alt="(d/x)^{1-s} \ge 1"/>が成り立つことに注意して右辺を<br />
+\begin{equation*}<br />
+\le  \sum_{d|P(z)} g(d) \left(\frac{d}{x}\right)^{1-s} = x^{s-1} \prod_{p {<} z} \left( 1+ g(p)p^{1-s} \right) <br />
+\end{equation*}と評価する。得られた不等式の両辺に <img src="https://chart.apis.google.com/chart?cht=tx&chl=W%28z%29" alt="W(z)"/>をかけて整理すれば<br />
+\begin{align}<br />
+1-W(z)G(x,z) &\le x^{s-1}W(z) \prod_{p {<} z} \left( 1+ g(p)p^{1-s} \right) \notag \\<br />
+&=x^{s-1} \prod_{p {<} z} \left(1-\frac{\rho(p)}{p} + \frac{\rho(p)}{p^s} \right) \notag \\<br />
+&=\text{exp} \left( -(s-1)\log x +\sum_{p{<} z} \log \left( 1+\frac{\rho(p)}{p^s} - \frac{\rho(p)}{p} \right) \right) \notag\\<br />
+&\le \text{exp} \left( -(s-1)\log x +\sum_{p{<} z}\rho (p) \left( \frac{1}{p^s}-\frac{1}{p}\right) \right) \label{eq lem7}<br />
+\end{align}と評価できる。ただし最後の行で不等式 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clog%20%281%2Bx%29%20%5Cle%20x%20%5C%3B%20%28x%3E0%29" alt="\log (1+x) \le x \; (x&gt;0)"/>を用いた。ここで指数関数のマクローリン展開を用いて<br />
+\begin{align*}<br />
+\frac{1}{p^s} -\frac{1}{p} &= \frac{1}{p} \left( \text{exp} \left( (1-s)\log p \right) -1 \right) = \frac{1}{p} \sum_{n=1}^{\infty} \frac{(1-s)^n (\log p)^n}{n!}<br />
+\end{align*}と書けることとLemma6を用いると<br />
+\begin{align*}<br />
+\sum_{p {<} z} \rho(p) \left( \frac{1}{p^s} - \frac{1}{p} \right) &= \sum_{n=1}^{\infty} \frac{(1-s)^n }{n!} \sum_{p {<} z} \frac{\rho(p)}{p}(\log p)^n \\<br />
+&\le \sum_{n=1}^{\infty} \frac{(1-s)^n }{n!}\left( \frac{2}{n} (\log z)^n + A (\log z)^{n-1} \right)<br />
+\end{align*}さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=1-s%20%3D%20%28%5Clog%20z%29%5E%7B-1%7D" alt="1-s = (\log z)^{-1}"/>とすると最後の式は<br />
+\begin{align*}<br />
+&\le 2 \sum_{n=1}^{\infty} \frac{1}{n!n} + \frac{A}{\log z} \sum_{n=1}^{\infty} \frac{1}{n!} \\<br />
+&\le 4 \sum_{n=1}^{\infty} \frac{1}{(n+1)!} + \frac{A}{\log 2} \sum_{n=1}^{\infty} \frac{1}{n!} \\<br />
+&\le 4 \sum_{n=0}^{\infty} \frac{1}{n!} + \frac{A}{\log 2} \sum_{n=0}^{\infty} \frac{1}{n!} =4e +\frac{Ae}{\log 2}<br />
+\end{align*}と評価できる。ただし二行目で不等式 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20n%5E%7B-1%7D%20%5Cle%202%28n%2B1%29%5E%7B-1%7D" alt=" n^{-1} \le 2(n+1)^{-1}"/>を用いた。この不等式を\eqref{eq lem7}に代入すれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=2%5Cle%20z%20%5Cle%20x" alt="2\le z \le x"/>で<br />
+\begin{align*}<br />
+1-W(z)G(x,z) \le \text{exp} \left( -\frac{\log x}{\log z} +4e +\frac{Ae}{\log 2} \right)<br />
+\end{align*}が得られる<a href="#f-2e5f25dd" id="fn-2e5f25dd" name="fn-2e5f25dd" title="自明に [tex:W(z)G(x,z) \ge 0]なのでこの評価において右辺が1以上だと自明な結果しか得られない。従って [tex:x]を [tex:z]より大きくとる必要がある">*5</a>。この評価において<br />
+\begin{equation*}<br />
+c= 4e +\frac{Ae}{\log 2} + \log 2 ,  \; x= z^c<br />
+\end{equation*}とすれば<br />
+\begin{equation}<br />
+W(z)G\left( z^c, z\right) \ge \frac{1}{2} \gg 1 \label{eq2 lem7}<br />
+\end{equation}が成立する。<br />
+ここから<img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28z%29%5E%7B-1%7D" alt="G(z)^{-1}"/>を評価する。自明に <img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28z%29%20%5Cge%20G%28z%2Cz%5E%7B1%2Fc%7D%29" alt="G(z) \ge G(z,z^{1/c})"/>なので \eqref{eq2 lem7}を用いれば<br />
+\begin{equation*}<br />
+\frac{1}{G(z)} \le \frac{1}{W(z^{1/c})G(z.z^{1/c})}\frac{W(z^{1/c})}{W(z)}W(z) \ll \frac{W(z^{1/c})}{W(z)}W(z)<br />
+\end{equation*}<br />
+が成立。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%28p%29%20%5Cle%202" alt="\rho(p) \le 2"/>に注意して<br />
+\begin{align*}<br />
+\frac{W(z^{1/c})}{W(z)} &\le \prod_{z^{1/c} \le p {<} z} \left(1-\frac{2}{p} \right)^{-1} \ll \prod_{z^{1/c} \le p {<} z}  \left(1-\frac{1}{p}\right)^{-2}<br />
+\end{align*}と評価できるが最後の積は<a href="https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%AB%E3%83%86%E3%83%B3%E3%82%B9%E3%81%AE%E5%AE%9A%E7%90%86">Mertens&#x306E;&#x7B2C;&#x4E09;&#x5B9A;&#x7406;</a>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=O%281%29" alt="O(1)"/>である。したがって<br />
+\begin{equation*}<br />
+\frac{1}{G(z)} \ll W(z)<br />
+\end{equation*}が得られる。(QED)</p><p>以上で準備完了です。Theorem4を証明します。</p><p><u>Theorem4の証明</u> 不等式\eqref{twin prime2}及びLemma5とLemma7から<br />
+\begin{equation*}<br />
+\pi_{2a}(x) \ll XW(z)+z^2(\log z)^2<br />
+\end{equation*}が成立。<img src="https://chart.apis.google.com/chart?cht=tx&chl=W%28z%29" alt="W(z)"/>は定義から<br />
+\begin{align*}<br />
+W(z) &=\frac{1}{2} \prod_{\substack{2{<} p {<} z \\ p|2a}} \frac{p-1}{p-2} \prod_{2 {<}p {<} z} \left(1-\frac{2}{p}\right) \\<br />
+&\ll \prod_{2 {<} p|2a}\frac{p-1}{p-2} \prod_{2 {<} p {<} z} \left(1-\frac{1}{p}\right)^2<br />
+\end{align*}なので再びMertensの第三定理より <img src="https://chart.apis.google.com/chart?cht=tx&chl=W%28z%29%5Cll%20H%28a%29%28%5Clog%20z%29%5E%7B-2%7D" alt="W(z)\ll H(a)(\log z)^{-2}"/>と評価できる。すなわち<br />
+\begin{equation*}<br />
+\pi_{2a}(x) \ll H(a)\frac{X}{(\log z)^2} +z^2(\log z)^2<br />
+\end{equation*}が得られる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=z%3Dx%5E%7B1%2F4%7D" alt="z=x^{1/4}"/>とすれば<br />
+\begin{equation*}<br />
+\pi_{2a}(x) \ll H(a) \frac{X}{(\log x)^2} +x^{1/2}(\log x)^2 \ll H(a) \frac{x}{(\log x)^2}<br />
+\end{equation*}となりTheorem4が示される。(QED)</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script></p>
+<p><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="2955311685"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-907e33f3" id="f-907e33f3" name="f-907e33f3" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">計算する内容は双子素数の場合とほぼ同じだが、例えば以下のような応用が効く。
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fsmall_gap_of_Erdos" title="双子素数予想に関するErdősの結果 - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/small_gap_of_Erdos">mathnote.info</a></cite>
+</span></p>
+<p class="footnote"><a href="#fn-53499df2" id="f-53499df2" name="f-53499df2" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">Order不等式なので特異級数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7B%5Cfrak%7BS%7D%7D%28a%29" alt="{\frak{S}}(a)"/>に現れる絶対収束する無限積の部分は無視して考える。</span></p>
+<p class="footnote"><a href="#fn-a0d473af" id="f-a0d473af" name="f-a0d473af" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text">ここの <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>は既出の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cpi_%7B2a%7D%28x%29" alt="\pi_{2a}(x)"/>に出てきた <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>とは違うもの</span></p>
+<p class="footnote"><a href="#fn-6d0bdae4" id="f-6d0bdae4" name="f-6d0bdae4" class="footnote-number">*4</a><span class="footnote-delimiter">:</span><span class="footnote-text"><img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28z%29%3DG%28z%2Cz%29" alt="G(z)=G(z,z)"/>では無く <img src="https://chart.apis.google.com/chart?cht=tx&chl=G%28x%2Cz%29" alt="G(x,z)"/>を評価するのは、後述するようにここでの方法では <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=z" alt="z"/>と比較して大きいときにしか有効な不等式を導けないから</span></p>
+<p class="footnote"><a href="#fn-2e5f25dd" id="f-2e5f25dd" name="f-2e5f25dd" class="footnote-number">*5</a><span class="footnote-delimiter">:</span><span class="footnote-text">自明に <img src="https://chart.apis.google.com/chart?cht=tx&chl=W%28z%29G%28x%2Cz%29%20%5Cge%200" alt="W(z)G(x,z) \ge 0"/>なのでこの評価において右辺が1以上だと自明な結果しか得られない。従って <img src="https://chart.apis.google.com/chart?cht=tx&chl=x" alt="x"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=z" alt="z"/>より大きくとる必要がある</span></p>
+</div>
+  </article>
+</body>
+</html>

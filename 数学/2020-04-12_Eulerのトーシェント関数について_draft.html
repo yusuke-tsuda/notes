@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eulerのトーシェント関数について</title>
+  <meta name="date" content="04/12/2020 20:34:21">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="2020/05/23/Eulerのトーシェント関数について">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Eulerのトーシェント関数について</h1>
+      <div class="meta">Date: 04/12/2020 20:34:21 | Status: Draft | Category: </div>
+    </header>
+<p>Eulerのトーシェント関数にまつわる簡単な公式を紹介します。</p>
+<ul class="table-of-contents">
+    <li><a href="#定義など">定義など</a></li>
+</ul><p>wiki見ながらいろいろと</p><p><h3 id="定義など">定義など</h3><div class="box"><span class="box-title">定義(Eulerのトーシェント関数)</span><p>数論的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28n%29" alt="\varphi (n)"/>を<br />
+\begin{align}<br />
+\varphi (n) = \sum_{\substack{m\le n\\ (n,m)=1}}1<br />
+\end{align}と定めこれをEulerのトーシェント関数という。</p></div></p><p>計算すれば任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して<br />
+\begin{align}<br />
+\varphi (n)=n\prod_{\substack{p:\mathrm{素数} \\ p|n}}\Big{(}1-\frac{1}{p}\Big{)}<br />
+\end{align}が成り立つ。</p><p>さらに<br />
+\begin{align}<br />
+\sum_{d|n}\varphi (d)=\varphi (n)<br />
+\end{align}も言える。</p><p>さらに<br />
+\begin{align}<br />
+\frac{n}{\varphi (n)}=\sum_{d|n}\frac{\mu (d)^2}{\varphi (d)}<br />
+\end{align}も言える。</p><p>リーマンのゼータ関数とも関係がある。<br />
+逆数和の評価について</p>
+
+-----
+  </article>
+</body>
+</html>

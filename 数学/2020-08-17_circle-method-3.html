@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自然数の分割とHardy-Littlewoodの円周法③</title>
+  <meta name="date" content="08/17/2020 15:24:06">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="circle-method-3">
+  <meta name="category" content="円周法">
+  <meta name="category" content="数学解説">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>自然数の分割とHardy-Littlewoodの円周法③</h1>
+      <div class="meta">Date: 08/17/2020 15:24:06 | Status: Publish | Category: 円周法, 数学解説</div>
+    </header>
+<p>引き続きHardy-Littlewoodの円周法を学びます。</p><p>前回の記事はこちら↓↓<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fcircle-method-2" title="自然数の分割とHardy-Littlewoodの円周法② - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/circle-method-2">mathnote.info</a></cite><br />
+</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#前回までの復習">前回までの復習</a></li>
+    <li><a href="#Major-arc上での近似">Major arc上での近似</a></li>
+    <li><a href="#特異級数">特異級数</a></li>
+    <li><a href="#特異積分">特異積分</a></li>
+    <li><a href="#まとめ--Major-arc上の漸近公式-">まとめ -Major arc上の漸近公式-</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"The Hardy-Littlewood Method (Cambridge Tracts in Mathematics)","b":"Cambridge University Press","t":"black \u0026 white illustrations","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ZAW0MBM1L.jpg","\/312aq7M6cwL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0521573475","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"CIFlz","s":"l"});</script><div id="msmaflink-CIFlz">リンク</div></p><p><h3 id="前回までの復習">前回までの復習</h3>自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%5Cge%202" alt="k\ge 2"/>は固定します。特に断りなくオーダー定数は <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>に依存することとします。またオーダー評価はすべて十分大きい <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>で成り立つこととします。</p><p><b>・<a href="https://mathnote.info/entry/circle-method-1">&#x7B2C;&#x4E00;&#x56DE;&#x306E;&#x8A18;&#x4E8B;</a>の内容</b> <br />
+考察対象は自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>を<br />
+\begin{align*}<br />
+n=m_1^k+\cdots +m_s^k<br />
+\end{align*}と <img src="https://chart.apis.google.com/chart?cht=tx&chl=s" alt="s"/>個の <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数で表す方法についてです。自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Ck%2Cs" alt="n,k,s"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=N%3D%5Bn%5E%7B1%2Fk%7D%5D" alt="N=[n^{1/k}]"/>と置き<br />
+\begin{align*}<br />
+&f( \alpha )= \sum_{m=1}^N e(\alpha m^k) \\<br />
+&R(n)=\{  (m_1,\dots ,m_s ) | n=m_1^k +\cdots +m_s^k \}<br />
+\end{align*}<br />
+と定めると<br />
+\begin{align*}R(n)=\int_0^1f(\alpha )^s e(-\alpha n)d\alpha<br />
+\end{align*}となることを確かめました。</p><p><b>・<a href="https://mathnote.info/entry/circle-method-2">&#x984C;&#x4E8C;&#x56DE;&#x306E;&#x8A18;&#x4E8B;</a>の内容</b> <br />
+ 十分小さい <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu%20%3E0" alt="\nu &gt;0"/>を取り <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%20%5Cle%20a%20%5Cle%20q%20%5Cle%20N%5E%7B%5Cnu%7D" alt="1 \le a \le q \le N^{\nu}"/>に対して<br />
+\begin{align*}<br />
+\mathfrak{M}(q,a) = \{ \alpha \; | \; |\alpha - a/q | \le N^{\nu -k} \}<br />
+\end{align*}と定め、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D%28q%2Ca%29" alt="\mathfrak{M}(q,a)"/>の和集合 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D" alt="\mathfrak{M}"/> をMojor arcと定義しました。このとき次が成立することを証明しました。</p><p><div class="box"><span class="box-title">Thm1</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>のみに依存するある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%3D%5Cdelta_k%3E0" alt="\delta=\delta_k&gt;0"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>に対し\begin{align*}<br />
+R(n)=\int_{\mathfrak{M}}f(\alpha )^se(-\alpha n) d\alpha +O_k(n^{s/k-1-\delta}) \quad (n\to \infty )<br />
+\end{align*}が成り立つ。</p></div></p><p>今回はMajor arcの上での <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>の挙動を詳しく調べます。</p><p><h3 id="Major-arc上での近似">Major arc上での近似</h3>まず最初に <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>をMajor arc上でどのような関数を用いて近似できるかを考えます。近似関数の見つけ方として</p>
+
+<ul>
+<li>無限和を有限和で打ち切る(もしくはその逆)</li>
+<li>値を平均値で打ち切る</li>
+<li>確率を考える</li>
+</ul><p>などの方法が一般的です。この方針で <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%28%5Calpha%20%29" alt="f(\alpha )"/>の漸近公式を見つけます。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_k%28m%29" alt="\chi_k(m)"/>を<br />
+\begin{align*}<br />
+\chi_k(m)=<br />
+\begin{cases}<br />
+1 \quad &(m\mathrm{は}k\mathrm{乗数}) \\<br />
+0 \quad &(\mathrm{otherwise})<br />
+\end{cases}<br />
+\end{align*}と定めておけば <img src="https://chart.apis.google.com/chart?cht=tx&chl=f%20%28%5Calpha%20%29" alt="f (\alpha )"/>の定義より<br />
+\begin{align*}<br />
+f(\alpha )=\sum_{m=1}^n\chi_k(m)e(\alpha m)<br />
+\end{align*}と書けます。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cin%20%5Cmathfrak%7BM%7D%28q%2Ca%29" alt="\alpha \in \mathfrak{M}(q,a)"/>と仮定して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20-a%2Fq" alt="\alpha -a/q"/>を作り出すために<br />
+\begin{align}<br />
+=\sum_{m=1}^n \chi_k(m) e\Big{(}\big{(}\alpha -\frac{a}{q} \big{)}m\Big{)}e\Big{(}\frac{a}{q}m\Big{)} \label{zen1}<br />
+\end{align}と変形しておきます。<br />
+もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数がmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>でどのように分布しているのかが分かれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=e%28am%2Fq%29" alt="e(am/q)"/>の値を求めることができますが、残念ながら今そのような情報は持ち合わせていません。そこでこの値はmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>での平均値<br />
+\begin{align}<br />
+\frac{1}{q}\sum_{r=1}^q e\Big{(}\frac{a}{q}r^k\Big{)} \label{zen2}<br />
+\end{align}で置き換えることにします。<br />
+次に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_k%28m%29" alt="\chi_k(m)"/>の方は <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数である(ヒューリスティックな)確率で置き換えます。自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=l" alt="l"/>に対してとなりあった <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数<br />
+\begin{align*}<br />
+(l-1)^k \; , l^k \; , (l+1)^k<br />
+\end{align*}を考えるとその区間の平均はおよそ <img src="https://chart.apis.google.com/chart?cht=tx&chl=kl%5E%7Bk-1%7D" alt="kl^{k-1}"/>くらいの長さです。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=l%5Ek" alt="l^k"/>からみて大体 <img src="https://chart.apis.google.com/chart?cht=tx&chl=kl%5E%7Bk-1%7D" alt="kl^{k-1}"/>くらいの区間に1個は <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数があります。同じことを <img src="https://chart.apis.google.com/chart?cht=tx&chl=l%5Ek" alt="l^k"/>を 自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>で置き換えて考えれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>の付近 <img src="https://chart.apis.google.com/chart?cht=tx&chl=km%5E%7B1-1%2Fk%7D" alt="km^{1-1/k}"/>くらいの長さの区間に一つは <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数があると考えられます。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=m" alt="m"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>乗数である確率は<br />
+\begin{align}<br />
+\frac{1}{k}m^{1/k-1} \label{zen3}<br />
+\end{align}くらいであると考えられます。<br />
+\eqref{zen1}の適切な部分を\eqref{zen2} \eqref{zen3}で置き換えることでだいたい<br />
+\begin{align*}<br />
+f(\alpha ) \sim \frac{1}{q}\left(\sum_{r=1}^q e\left( \frac{a}{q}r^k \right) \right) \left( \sum_{m=1}^n \frac{1}{k}m^{1/k-1}e\left( \left( \alpha -\frac{a}{q} \right) m \right) \right) <br />
+\end{align*}であろうと予想できます。実際に次の形でこの漸近公式を実現することができます。</p><p><div class="box"><span class="box-title">Lem2</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20a%20%5Cle%20q%20%5Cle%20N%5E%7B%5Cnu%7D%2C%20%28a%2Cq%29%3D1" alt="1\le a \le q \le N^{\nu}, (a,q)=1"/>なる自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Cq" alt="a,q"/>に対し<br />
+\begin{align*}<br />
+v(\beta )=\sum_{m=1}^n\frac{1}{k}m^{1/k-1}e(\beta m)<br />
+\end{align*}\begin{align*}<br />
+S(q,a)=\sum_{m=1}^qe\left( \frac{a}{q}m^k \right)<br />
+\end{align*}と定める。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Calpha%20%5Cin%20%5Cmathfrak%7BM%7D%28q%2Ca%29" alt="\alpha \in \mathfrak{M}(q,a)"/>に対し<br />
+\begin{align*}<br />
+f(\alpha )=\frac{1}{q}S(q,a)v\left( \alpha -\frac{a}{q}\right) +O_k\left( N^{2\nu} \right)\end{align*}が成立。</p></div></p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cbeta%3D%5Calpha%20-a%2Fq" alt="\beta=\alpha -a/q"/>と置く。数列 <img src="https://chart.apis.google.com/chart?cht=tx&chl=c_m" alt="c_m"/>を<br />
+\begin{align*}<br />
+c_m=\chi_k(m)e \left( \frac{a}{q}m \right) -\frac{1}{q}S(q,a)\frac{1}{k}m^{1/k-1}<br />
+\end{align*}と置けば<br />
+\begin{align}<br />
+f(\alpha )-\frac{1}{q}S(q,a)v\left( \alpha -\frac{a}{q}\right) = \sum_{m=1}^nc_me(\beta m) \label{zen4}<br />
+\end{align}と書ける。この式にAbelの総和公式<a href="#f-4aca4ec3" name="fn-4aca4ec3" title="参照:[https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%BC%E3%83%99%E3%83%AB%E3%81%AE%E7%B7%8F%E5%92%8C%E5%85%AC%E5%BC%8F:title]
+">*1</a>を用いるために <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%20c_m" alt="\sum c_m"/>を評価する。まず<br />
+\begin{align*}<br />
+\sum_{m=1}^N e\left( \frac{a}{q}m^k \right) &= \sum_{r=1}^q \sum_{\substack{m=1 \\ m\equiv r \; (\mathrm{mod} \; q) }}^N e\left( \frac{a}{q}m^k \right) \\<br />
+&=\sum_{r=1}^q e\left( \frac{a}{q}r^k \right) \sum_{\substack{m=1 \\  m\equiv r \; (\mathrm{mod} \; q) }}^N1 \\<br />
+&= \frac{N}{q}S(q,a) +O(q)<br />
+\end{align*}が成立。一方でEuler-Maclaurinの和公式<a href="#f-b1c15d27" name="fn-b1c15d27" title="参照:[https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%A4%E3%83%A9%E3%83%BC%E3%81%AE%E5%92%8C%E5%85%AC%E5%BC%8F:title]
+">*2</a><a href="#f-14680956" name="fn-14680956" title="追記:Euler-Maclaurinの和公式でも導けるが、[https://ja.wikipedia.org/wiki/%E7%A9%8D%E5%88%86%E5%88%A4%E5%AE%9A%E6%B3%95:title=積分判定法]を用いるとより容易に導ける。">*3</a>を用いれば<br />
+\begin{align}<br />
+\sum_{m=1}^n\frac{1}{k}m^{1/k-1}&=\int_1^{n}\frac{1}{k}x^{1/k-1}\; dx +O(1) \notag \\<br />
+&=n^{1/k}+O(1) =N+O(1) \label{zen5}<br />
+\end{align}が得られる。従って<br />
+\begin{align*}<br />
+\sum_{m=1}^nc_m &=\sum_{m=1}^Ne\left( \frac{a}{q}m^k \right) -\frac{1}{q}S(q,a)\sum_{m=1}^{N^k} \frac{1}{k}m^{1/k-1} \ll q<br />
+\end{align*}と評価される。<br />
+以上の議論よりAbelの和公式を用いることで、<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%5Cle%20N%5E%7B%5Cnu%7D%2C%20%7C%5Cbeta%20%7C%20%5Cle%20N%5E%7B%5Cnu%20-k%7D" alt="q\le N^{\nu}, |\beta | \le N^{\nu -k}"/>に注意して<br />
+\begin{align*}<br />
+\sum_{m=1}^nc_me(\beta m) \ll \left( 1+2\pi |\beta | n \right) q \ll N^{2\nu}<br />
+\end{align*}を得る。これと\eqref{zen4}より題意が従う。(QED)</p><p>Lem2で得られた評価をThm1における <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>の公式に代入すると次の公式が得られます。</p><p><div class="box"><span class="box-title">Lem3</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D%5E%2A%28n%29%2CJ%5E%2A%28n%29" alt="\mathfrak{S}^*(n),J^*(n)"/>を<br />
+\begin{align*}<br />
+\mathfrak{S}^*(n) =\sum_{q\le N^{\nu}} \sum_{\substack{a=1\\ (a,q)=1}}^q \frac{1}{q^s}S(q,a)^s e\left( -\frac{a}{q}n \right)<br />
+\end{align*}\begin{align*}<br />
+J^*(n)=\int_{-N^{\nu-k}}^{N^{\nu-k}}v(\beta )^s e(-\beta n)d\beta<br />
+\end{align*}と定めると、ある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%20%3D%5Cdelta_%20%7B%3E%7D0" alt="\delta =\delta_ {&gt;}0"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>に対し<br />
+\begin{align*}<br />
+R(n)=\mathfrak{S}^*(n)J^*(n)+O\left( n^{s/k-1-\delta} \right)<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> Thm1よりMajor arc上の積分に対して<br />
+\begin{align}<br />
+\int_{\mathfrak{M}}f(\alpha )^se(-\alpha n) d\alpha = \mathfrak{S}^*(n)J^*(n)+O\left( n^{s/k-1-\delta} \right) \label{zen6}<br />
+\end{align}を示せば主張が従う。<br />
+\begin{align*}<br />
+V(\alpha ;q,a)=\frac{1}{q}S(q,a)v\left( \alpha -\frac{a}{q} \right)<br />
+\end{align*}と定義する。このとき\eqref{zen5}より<br />
+\begin{align*}<br />
+V(\alpha ;q,a) \ll N<br />
+\end{align*}が従う。<img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20a%20%5Cle%20q%20%5Cle%20N%5E%7B%5Cnu%7D%2C%28q%2Ca%29%3D1%2C%20%5Calpha%20%5Cin%20%5Cmathfrak%7BM%7D%28q%2Ca%29" alt="1\le a \le q \le N^{\nu},(q,a)=1, \alpha \in \mathfrak{M}(q,a)"/>ならLem2より、因数分解<a href="#f-091e5cec" name="fn-091e5cec" title="参照:[https://mathtrain.jp/factorization2:title]
+">*4</a>をすることで<br />
+\begin{align*}<br />
+f(\alpha )^s-V( \alpha ;q,a)^s \ll N^{2\nu}N^{s-1} = N^{s-1+2\nu }<br />
+\end{align*}が得られる。区間<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BM%7D%28q%2Ca%29" alt="\mathfrak{M}(q,a)"/>の長さが <img src="https://chart.apis.google.com/chart?cht=tx&chl=2N%5E%7B%5Cnu-k%7D" alt="2N^{\nu-k}"/>であることに注意すれば<br />
+\begin{align*}<br />
+&\int_{\mathfrak{M}(q,a)} f(\alpha )^s e(-\alpha n) \; d\alpha \\ &=\int_{\mathfrak{M}(q,a)}V(\alpha ;q,a)^s e(-\alpha n) \; d\alpha +O\left( N^{s-k-1+3\nu} \right)<br />
+\end{align*} が成立。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Cq" alt="a,q"/>に渡って足し合わせれば<br />
+\begin{align*}<br />
+\int_{\mathfrak{M}}f(\alpha )^s e(-\alpha n) \; d\alpha &=R^*(n)+O\left( N^{s-k-1+5\nu} \right) \\<br />
+&=R^*(n) +O\left( n^{s/k-1 - \delta }\right)<br />
+\end{align*}が得られる。ここで<br />
+\begin{align*}<br />
+&R^*(n)=\sum_{q\le N^{\nu}} \sum_{\substack{a=1 \\ (q,a)=1}}^q \int_{\mathfrak{M}(q,a)}V(\alpha ;q,a)^s e(-\alpha n) \; d\alpha \\<br />
+\end{align*}であり、 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%20%3D%20%281-5%5Cnu%20%29%2Fk" alt="\delta = (1-5\nu )/k"/>である。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu" alt="\nu"/>が小さければ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%3E0" alt="\delta&gt;0"/>となる。容易に<br />
+\begin{align*}<br />
+R^*(n)=\mathfrak{S}^*(n)J^*(n)<br />
+\end{align*}と分解できるので\eqref{zen6}が得られた。したがって主張が示された。(QED)</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="特異級数">特異級数</h3>Lem3で得られた <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>の漸近公式で現れた <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D%5E%2A%28n%29%2CJ%5E%2A%28n%29" alt="\mathfrak{S}^*(n),J^*(n)"/>をもう少しだけ単純化していきます。ここでは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D%5E%2A%28n%29" alt="\mathfrak{S}^*(n)"/>について考えます。定義式を再掲しておくと<br />
+\begin{align*}<br />
+\mathfrak{S}^*(n)=\sum_{q\le N^{\nu}}\sum_{\substack{a=1\\ (q,a)=1}}^q \frac{1}{q^s}S(q,a)^s e\left( -\frac{a}{q}n \right)<br />
+\end{align*}\begin{align*}<br />
+S(q,a)=\sum_{m=1}^qe\left( \frac{a}{q}m^k \right)<br />
+\end{align*}です。</p><p><div class="box"><span class="box-title">Lem4</span><p>任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%20%7B%3E%7D2%5Ek" alt="s {&gt;}2^k"/>に対して<br />
+\begin{align*}<br />
+\mathfrak{S}(n):=\sum_{q=1}^{\infty}\sum_{\substack{a=1\\ (q,a)=1}}^q \frac{1}{q^s}S(q,a)^s e\left( -\frac{a}{q}n \right)<br />
+\end{align*}は <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に関して一様に絶対収束する。</p></div></p><p><u>証明</u> まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28q%2Ca%29" alt="S(q,a)"/>はWeylの不等式<a href="#f-1dea9458" name="fn-1dea9458" title="参照:
+[https://mathnote.info/entry/wyle%27s_inequality:title]
+">*5</a>により任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%3E0" alt="\varepsilon&gt;0"/>に対して <br />
+\begin{align*}<br />
+S(a,q) \ll q^{1+\varepsilon -1/2^{k-1}} \quad ( \forall (a,q)=1 )<br />
+\end{align*}と評価できる。したがって<br />
+\begin{align*}<br />
+\sum_{\substack{a=1\\ (q,a)=1}}^q \frac{1}{q^s}S(q,a)^s e\left( -\frac{a}{q}n \right)\ll q^{s\left( \varepsilon -1/2^{k-1}\right) +1}<br />
+\end{align*}となる。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon" alt="\varepsilon"/>が十分小さければ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20-1%2F2%5E%7Bk-1%7D%7B%3C%7D0" alt="\varepsilon -1/2^{k-1}{&lt;}0"/>なので<br />
+\begin{align}<br />
+\ll q^{-1-1/2^{k-1}+\varepsilon} \label{sing series1}<br />
+\end{align}が成立<a href="#f-f6fbd6ca" name="fn-f6fbd6ca" title="[tex:\varepsilon]は適当に置き換えた。">*6</a>。十分小さい <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon" alt="\varepsilon"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2B1%2F2%5E%7Bk-1%7D-%5Cvarepsilon%20%3E1" alt="1+1/2^{k-1}-\varepsilon &gt;1"/>なので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D%28n%29" alt="\mathfrak{S}(n)"/>は絶対収束する。(QED)</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D%28n%29" alt="\mathfrak{S}(n)"/>をWaringの問題に関する<b>特異級数</b>と呼びます。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D%5E%2A%28n%29" alt="\mathfrak{S}^*(n)"/>との関係は次の通りです。</p><p><div class="box"><span class="box-title">Lem5</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=s%7B%3E%7D2%5Ek" alt="s{&gt;}2^k"/>とする。このときある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%20%3D%5Cdelta_k%20%7B%3E%7D0" alt="\delta =\delta_k {&gt;}0"/>が存在して\begin{align*}\mathfrak{S}^*(n)=\mathfrak{S}(n)+O\left( \frac{1}{n^{\delta}}\right) <br />
+\end{align*}が成立。</p></div></p><p><u>証明</u><br />
+\eqref{sing series1}において <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon%20%3D1%2F2%5Ek" alt="\varepsilon =1/2^k"/>と取れば<br />
+\begin{align*}<br />
+\mathfrak{S}(n)-\mathfrak{S}^*(n)&\ll \sum_{q>N^{\nu}}\frac{1}{q^{1+1/2^k}} \\<br />
+&\ll \int_{N^{\nu}}^{\infty} \frac{1}{x^{1+1/2^k}}\; dx \ll N^{-\nu /2^k}<br />
+\end{align*}を得る。よって<img src="https://chart.apis.google.com/chart?cht=tx&chl=N%5Ek%20%3D%5Bn%5E%7B1%2Fk%7D%5D%5Ek%20%5Cgg%20n" alt="N^k =[n^{1/k}]^k \gg n"/>に注意して<br />
+\begin{align*}<br />
+\mathfrak{S}(n)-\mathfrak{S}^*(n)&\ll n^{-\nu /k2^k}<br />
+\end{align*} <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%20%3D%5Cnu%20%2Fk2%5Ek" alt="\delta =\nu /k2^k"/>と置けば題意が成立。(QED)</p><p><h3 id="特異積分">特異積分</h3>次は <img src="https://chart.apis.google.com/chart?cht=tx&chl=J%5E%2A%28n%29" alt="J^*(n)"/>の方の議論します。まず<img src="https://chart.apis.google.com/chart?cht=tx&chl=J%5E%2A%28n%29" alt="J^*(n)"/>の定義中の被積分関数に対して一つ補題を用意します。</p><p><div class="box"><span class="box-title">Lem6</span><p>Lem2で定義した関数<br />
+\begin{align*}<br />
+v(\beta )=\sum_{m=1}^n\frac{1}{k}m^{1/k-1}e(\beta m)<br />
+\end{align*}に対して<br />
+\begin{align*}<br />
+v(\beta )\ll \min \left\{ n^{1/k} , |\beta |^{-1/k} \right\} \quad \left( |\beta |\le \frac{1}{2} \right)<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> 二つに場合分けして考える。</p><p>( <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%20%5Cle%201%2F%7C%5Cbeta%7C" alt="n \le 1/|\beta|"/>のとき) このとき<br />
+\begin{align*}<br />
+\min \left\{ n^{1/k} , |\beta |^{-1/k} \right\}= n^{1/k}<br />
+\end{align*}であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=v%20%28%5Cbeta%20%29%20%5Cll%20n%5E%7B1%2Fk%7D" alt="v (\beta ) \ll n^{1/k}"/>を示せばよい。これは\eqref{zen5}を用いれば<br />
+\begin{align*}<br />
+v(\beta ) \le n^{1/k} + O(1) \ll n^{1/k}<br />
+\end{align*}となり従う。</p><p>( <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%2Fn%20%5Cle%20%7C%5Cbeta%7C%20%5Cle%201%2F2" alt="1/n \le |\beta| \le 1/2"/>のとき) このときは <img src="https://chart.apis.google.com/chart?cht=tx&chl=v%28%5Cbeta%20%29%5Cll%20%7C%5Cbeta%20%7C%5E%7B-1%2Fk%7D" alt="v(\beta )\ll |\beta |^{-1/k}"/>を示せばよい。<img src="https://chart.apis.google.com/chart?cht=tx&chl=M%3D%5B%7C%5Cbeta%7C%5E%7B-1%7D%5D" alt="M=[|\beta|^{-1}]"/>と置いて<br />
+\begin{align*}<br />
+v(\beta )=&\sum_{m=1}^M \frac{1}{k}m^{1/k-1}e(\beta m) \\<br />
+&+ \sum_{m=M+1}^n\frac{1}{k}m^{1/k-1}e(\beta m)<br />
+ \end{align*}と和を分ける。第一項は三角不等式および\eqref{zen5}によって<br />
+\begin{align*}<br />
+\sum_{m=1}^M\frac{1}{k}m^{1/k-1}e(\beta m) \ll M^{1/k} \le |\beta |^{-1/k}<br />
+\end{align*}と評価できる。第二項は<br />
+\begin{align*}<br />
+A_{i,j} =\sum_{m=i}^je(\beta m)<br />
+\end{align*}\begin{align*}<br />
+c_j=\frac{1}{k}j^{1/k-1}<br />
+\end{align*}と定めればAbel変形<a href="#f-a4908e80" name="fn-a4908e80" title="参照:[https://ja.wikipedia.org/wiki/%E9%83%A8%E5%88%86%E5%92%8C%E5%88%86:title]">*7</a>により<br />
+\begin{align*}<br />
+\sum_{m=M+1}^n\frac{1}{k}m^{1/k-1}e(\beta m)= \sum_{j=M+1}^nA_{M+1,j}(c_j-c_{j+1} )+ A_{M+1,n}c_{n+1}<br />
+\end{align*}と変形できる。今、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Cbeta%7C%5Cle%201%2F2" alt="|\beta|\le 1/2"/>より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20%5Cbeta%20%5C%7C%3D%7C%5Cbeta%7C" alt="\| \beta \|=|\beta|"/>である<a href="#f-cfa0fd3c" name="fn-cfa0fd3c" title="ここで [tex:\| \beta \|=\min_{m \in \mathbb{Z}} |\beta -m|]">*8</a>。したがって<a href="https://mathnote.info/entry/wyle%27s_inequality">&#x6307;&#x6570;&#x548C;&#x306B;&#x95A2;&#x3059;&#x308B;Weyl&#x306E;&#x4E0D;&#x7B49;&#x5F0F; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>のProp3と <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Cbeta%7C%5E%7B-1%7D%20%5Cle%20n" alt="|\beta|^{-1} \le n"/>より<br />
+\begin{align*}<br />
+A_{M+1,j} \ll \min \{n, |\beta|^{-1} \} = |\beta|^{-1} \quad (j \le n)<br />
+\end{align*}が成立。<img src="https://chart.apis.google.com/chart?cht=tx&chl=c_j" alt="c_j"/>が単調減少列であることに注意して <img src="https://chart.apis.google.com/chart?cht=tx&chl=v%28%5Cbeta%29" alt="v(\beta)"/>の第二項は<br />
+\begin{align*}<br />
+\sum_{m=M+1}^n\frac{1}{k}m^{1/k-1}e(\beta m) &\ll |\beta|^{-1} \sum_{j=M+1}^n (c_j-c_{j+1}) + |\beta|^{-1}c_{M+1} \\<br />
+&\ll |\beta|^{-1}c_{M+1} \\<br />
+&\le |\beta |^{-1}c_M \le |\beta |^{-1/k}<br />
+\end{align*}と評価できる。以上より主張が示された。(QED)</p><p>十分大きい <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5B-N%5E%7B%5Cnu-k%7D%2CN%5E%7B%5Cnu-k%7D%5D%20%5Csubset%20%5B-1%2F2%2C1%2F2%5D" alt="[-N^{\nu-k},N^{\nu-k}] \subset [-1/2,1/2]"/>となるので、Lem6より<img src="https://chart.apis.google.com/chart?cht=tx&chl=J%5E%2A%28n%29" alt="J^*(n)"/>の積分区間を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5B-1%2F2%2C1%2F2%5D" alt="[-1/2,1/2]"/>に置き換えたときの誤差を次のように計算することができます。</p><p><div class="box"><span class="box-title">Lem7</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=J%28n%29" alt="J(n)"/>を<br />
+\begin{align*}<br />
+J(n)=\int_{-1/2}^{1/2} v(\beta)^se(-\beta n)\; d\beta<br />
+\end{align*}と置くと、ある定数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%20%3D%5Cdelta_k%20%3E0" alt="\delta =\delta_k &gt;0"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3Ek" alt="s&gt;k"/>に対して<br />
+\begin{align*}<br />
+J^*(n)=J(n)+O\left( n^{s/k-1-\delta} \right)<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が十分大きければ<br />
+\begin{align*}<br />
+J(n)-J^*(n) \ll \int_{N^{\nu-k}}^{1/2}\left| v(\beta)^s \right| \; d\beta<br />
+\end{align*}が成立。Lem6を用いれば 、<img src="https://chart.apis.google.com/chart?cht=tx&chl=s%2Fk%3E1" alt="s/k&gt;1"/>に注意して<br />
+\begin{align*}<br />
+\ll \int_{N^{\nu-k}}^{1/2} \beta ^{-s/k} \; d\beta \le  \int_{N^{\nu-k}}^{\infty} \beta ^{-s/k} \; d\beta \ll n^{s/k-1 +\nu/k -\nu s/k^2}<br />
+\end{align*}<img src="https://chart.apis.google.com/chart?cht=tx&chl=s%5Cge%20k%2B1" alt="s\ge k+1"/>より<br />
+\begin{align*}<br />
+\ll n^{s/k-1-\nu/k^2}<br />
+\end{align*}したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%20%3D%5Cnu%2Fk%5E2" alt="\delta =\nu/k^2"/>とすれば主張が成立。(QED)</p><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=J%28n%29" alt="J(n)"/>はWaringの問題に関する<b>特異積分</b>と呼ばれます。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="まとめ--Major-arc上の漸近公式-">まとめ -Major arc上の漸近公式- </h3>Lem5及びLem7で得られた特異級数と特異積分の漸近式をLem3の <img src="https://chart.apis.google.com/chart?cht=tx&chl=R%28n%29" alt="R(n)"/>の漸近式に代入すると次の漸近公式が得られます。</p><p><div class="box"><span class="box-title">Thm8</span><p>ある <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%3D%5Cdelta_k%3E0" alt="\delta=\delta_k&gt;0"/>が存在して <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>に対し<br />
+\begin{align*}<br />
+R(n)=\mathfrak{S}(n)J(n)+O\left( n^{s/k-1-\delta} \right)<br />
+\end{align*}が成立。 </p></div></p><p>※以下の証明では先のLem中で示した様々な <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta" alt="\delta"/>をすべて同じ記号 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta" alt="\delta"/>で表します。</p><p><u>証明</u>  <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>ならLem4より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathfrak%7BS%7D%28n%29%3DO%281%29" alt="\mathfrak{S}(n)=O(1)"/>が成立。またLem6を用いれば<br />
+\begin{align*}<br />
+J(n) &\ll \int_{-1/2}^{1/2}\min \left\{ n^{s/k}, |\beta|^{-s/k} \right\} \; d \beta \\<br />
+&\ll \int_{0}^{1/2}\min \left\{ n^{s/k}, \beta^{-s/k} \right\} \; d \beta \\<br />
+&=\int_{0}^{1/n}n^{s/k}\; d\beta +\int_{1/n}^{1/2} \beta^{-s/k}\; d\beta <br />
+\ll n^{s/k-1}<br />
+\end{align*}と評価できる。したがってLem5とLem7の公式をLem3に代入すれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=s%3E2%5Ek" alt="s&gt;2^k"/>のとき<br />
+\begin{align*}<br />
+R(n)=\mathfrak{S}(n)J(n)+O\left( n^{s/k-1-\delta} \right)<br />
+\end{align*}が得られる。(QED)</p><p><h3 id="おわりに">おわりに</h3>なかなか計算がハードでした。次回「<a href="https://mathnote.info/entry/circle-method-4">&#x7279;&#x7570;&#x7A4D;&#x5206;&#x3068;&#x7279;&#x7570;&#x7D1A;&#x6570;</a>」に続く。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2934108891439030"
+     crossorigin="anonymous"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-4aca4ec3" name="f-4aca4ec3" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:<a href="https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%BC%E3%83%99%E3%83%AB%E3%81%AE%E7%B7%8F%E5%92%8C%E5%85%AC%E5%BC%8F">&#x30A2;&#x30FC;&#x30D9;&#x30EB;&#x306E;&#x7DCF;&#x548C;&#x516C;&#x5F0F; - Wikipedia</a>
+</span></p>
+<p class="footnote"><a href="#fn-b1c15d27" name="f-b1c15d27" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:<a href="https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%A4%E3%83%A9%E3%83%BC%E3%81%AE%E5%92%8C%E5%85%AC%E5%BC%8F">&#x30AA;&#x30A4;&#x30E9;&#x30FC;&#x306E;&#x548C;&#x516C;&#x5F0F; - Wikipedia</a>
+</span></p>
+<p class="footnote"><a href="#fn-14680956" name="f-14680956" class="footnote-number">*3</a><span class="footnote-delimiter">:</span><span class="footnote-text">追記:Euler-Maclaurinの和公式でも導けるが、<a href="https://ja.wikipedia.org/wiki/%E7%A9%8D%E5%88%86%E5%88%A4%E5%AE%9A%E6%B3%95">&#x7A4D;&#x5206;&#x5224;&#x5B9A;&#x6CD5;</a>を用いるとより容易に導ける。</span></p>
+<p class="footnote"><a href="#fn-091e5cec" name="f-091e5cec" class="footnote-number">*4</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:<a href="https://mathtrain.jp/factorization2">&#x56E0;&#x6570;&#x5206;&#x89E3;&#x516C;&#x5F0F;&#xFF08;n&#x4E57;&#x306E;&#x5DEE;&#xFF0C;&#x548C;&#xFF09; | &#x9AD8;&#x6821;&#x6570;&#x5B66;&#x306E;&#x7F8E;&#x3057;&#x3044;&#x7269;&#x8A9E;</a>
+</span></p>
+<p class="footnote"><a href="#fn-1dea9458" name="f-1dea9458" class="footnote-number">*5</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:
+<a href="https://mathnote.info/entry/wyle%27s_inequality">&#x6307;&#x6570;&#x548C;&#x306B;&#x95A2;&#x3059;&#x308B;Weyl&#x306E;&#x4E0D;&#x7B49;&#x5F0F; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>
+</span></p>
+<p class="footnote"><a href="#fn-f6fbd6ca" name="f-f6fbd6ca" class="footnote-number">*6</a><span class="footnote-delimiter">:</span><span class="footnote-text"><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon" alt="\varepsilon"/>は適当に置き換えた。</span></p>
+<p class="footnote"><a href="#fn-a4908e80" name="f-a4908e80" class="footnote-number">*7</a><span class="footnote-delimiter">:</span><span class="footnote-text">参照:<a href="https://ja.wikipedia.org/wiki/%E9%83%A8%E5%88%86%E5%92%8C%E5%88%86">&#x90E8;&#x5206;&#x548C;&#x5206; - Wikipedia</a></span></p>
+<p class="footnote"><a href="#fn-cfa0fd3c" name="f-cfa0fd3c" class="footnote-number">*8</a><span class="footnote-delimiter">:</span><span class="footnote-text">ここで <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%7C%20%5Cbeta%20%5C%7C%3D%5Cmin_%7Bm%20%5Cin%20%5Cmathbb%7BZ%7D%7D%20%7C%5Cbeta%20-m%7C" alt="\| \beta \|=\min_{m \in \mathbb{Z}} |\beta -m|"/></span></p>
+</div>
+  </article>
+</body>
+</html>

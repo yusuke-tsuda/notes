@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maynardの論文に出てくるある和の評価について</title>
+  <meta name="date" content="04/12/2020 22:37:07">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="estimate-Maynard">
+  <meta name="category" content="篩法">
+  <meta name="category" content="素数">
+  <meta name="category" content="解析的整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Maynardの論文に出てくるある和の評価について</h1>
+      <div class="meta">Date: 04/12/2020 22:37:07 | Status: Draft | Category: 篩法, 素数, 解析的整数論</div>
+    </header>
+<p>James Maynardの双子素数に関する論文「<i>Small gaps between primes</i>」を勉強していたら<br />
+\begin{align}<br />
+\sum_{n{<}x}\frac{\mu (n)^2 \tau_k(n)}{\varphi (n)}<br />
+\end{align}という和の評価を使っていました。これについて紹介します。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#予備知識">予備知識</a></li>
+    <li><a href="#本題">本題</a></li>
+    <li><a href="#コメント">コメント</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1) Small gaps between primes</b><br />
+arXivのリンク:<a href="https://arxiv.org/abs/1311.4600">[1311.4600] Small gaps between primes</a></p><p><b>(2) 解析的整数論〈1〉素数分布論 (朝倉数学大系)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"解析的整数論〈1〉素数分布論 (朝倉数学大系)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41ItWGmtI7L.jpg","\/41X16Yj0B6L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/425411821X","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"cRmFW","s":"l"});</script><div id="msmaflink-cRmFW">リンク</div></p><p><h3 id="予備知識">予備知識</h3>上に書いた和の中にでてきた関数についてですが、まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarphi%20%28n%29" alt="\varphi (n)"/>はEulerのトーシェント関数で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmu%20%28n%29" alt="\mu (n)"/>はMöbius関数です。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%28n%29" alt="\tau_k(n)"/>については以下の記事で詳しく紹介しました。</p><p><iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fthe-number-of-product-expression" title="自然数をいくつかの自然数の積で表す方法の数について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;" loading="lazy"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/the-number-of-product-expression">mathnote.info</a></cite></p><p>トーシェント関数については<br />
+\begin{align}<br />
+\sum_{n{<}x}\frac{1}{\varphi (n)} =O(\log x)<br />
+\end{align}が成り立つことを証明なしで用います。<a href="#f-deb17392" id="fn-deb17392" name="fn-deb17392" title="たとえば [https://projecteuclid.org/euclid.rmjm/1250127232:title]を参照。">*1</a></p><p><h3 id="本題">本題</h3>次の評価を示します。証明は上の <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%20%28n%29" alt="\tau_k (n)"/>の記事の中における<br />
+\begin{align}<br />
+\sum_{n{<}x}\frac{\tau_k (n)^l}{n} \ll (\log x)^{k^l}<br />
+\end{align}の証明とまったく同様に進みます。</p><p><div class="box"><span class="box-title">定理</span><p>任意の 自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%2Cl" alt="k,l"/> に対し<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n{<}x}\frac{\mu (n)^2 \tau_k(n)^l}{\varphi (n)} \ll (\log x)^{k^l}<br />
+\end{align}</div>が成立する。</p></div></p><p><u>証明</u> まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau_k%20%28n%29" alt="\tau_k (n)"/>の定義と和の順序の交換により<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n{<}x}\frac{\mu (n)^2 \tau_k(n)^l}{\varphi (n)}<br />
+=\sum_{\substack{e_1,\dots , e_k \\ \prod_{i=1}^ke_i {<}x}}\frac{\mu (\prod_{i=1}^ke_i)^2 \tau_k(\prod_{i=1}^ke_i)^{l-1}}{\varphi (\prod_{i=1}^ke_i)}<br />
+\end{align}</div>とできる。和の中身はMöbius関数がかかっているので <img src="https://chart.apis.google.com/chart?cht=tx&chl=e_1%2C%5Cdots%20%2Ce_k" alt="e_1,\dots ,e_k"/>がpairwiseに互いに素なとき以外は0になる。したがって上の和は<div class="horizontal-scroll">\begin{align}<br />
+=\sum_{\substack{e_1,\dots , e_k \\ \prod_{i=1}^ke_i {<}x \\ (e_i,e_j)=1 \; (\forall i\neq j)}}\frac{\mu (\prod_{i=1}^ke_i)^2 \tau_k(\prod_{i=1}^ke_i)^{l-1}}{\varphi (\prod_{i=1}^ke_i)}<br />
+\end{align}</div>となる。この変形とそれぞれの関数の乗法性及び不等式<br />
+\begin{align}<br />
+\tau_k\Big{(}\prod_{i=1}^k n_i\Big{)} \le \prod_{i=1}^k\tau_k(n_i)<br />
+\end{align}により<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n{<}x}\frac{\mu (n)^2 \tau_k(n)^l}{\varphi (n)}<br />
+&\le <br />
+\sum_{\substack{e_1,\dots , e_k \\ \prod_{i=1}^ke_i {<}x \\ (e_i,e_j)=1 \; (\forall i\neq j)}}\prod_{i=1}^k\frac{\mu (e_i)^2 \tau_k(e_i)^{l-1}}{\varphi (e_i)}\notag \\<br />
+&\le<br />
+\Big{(}\sum_{n{<}x}\frac{\mu (n)^2\tau_k(n)^{l-1}}{\varphi (n)}\Big{)}^k<br />
+\end{align}</div>を得る。この不等式を繰り返し用いれば<div class="horizontal-scroll">\begin{align}<br />
+\sum_{n{<}x}\frac{\mu (n)^2 \tau_k(n)^l}{\varphi (n)}<br />
+\le <br />
+\Big{(}\sum_{n{<}x}\frac{\mu (n)^2}{\varphi (n)}\Big{)}^{k^l}<br />
+\ll (\log x)^{k^l}<br />
+\end{align}</div>を得る。(QED)</p><p><h3 id="コメント">コメント</h3>上の評価はEulerのトーシェント関数だけではなく分母を他のいろいろな関数に置き換えても似たことが言えると思います。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-deb17392" id="f-deb17392" name="f-deb17392" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">たとえば <a href="https://projecteuclid.org/euclid.rmjm/1250127232">On an error term of Landau-II</a>を参照。</span></p>
+</div>
+  </article>
+</body>
+</html>

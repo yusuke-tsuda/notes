@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有限アーベル群の指標について</title>
+  <meta name="date" content="06/10/2020 23:47:39">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="character_of_finite_abel_group">
+  <meta name="category" content="その他">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>有限アーベル群の指標について</h1>
+      <div class="meta">Date: 06/10/2020 23:47:39 | Status: Publish | Category: その他</div>
+    </header>
+<p>有限アーベル群の指標について勉強したことをまとめました。目下Dirichlet指標を調べるために必要と思われる事実について書きます。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#予備知識">予備知識</a></li>
+    <li><a href="#指標の定義">指標の定義</a></li>
+    <li><a href="#指標の拡張">指標の拡張</a></li>
+    <li><a href="#指標群の構造">指標群の構造</a></li>
+    <li><a href="#指標の和">指標の和</a></li>
+    <li><a href="#おまけDirichlet指標">おまけ:Dirichlet指標</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>A Course in Arithmetic (Graduate Texts in Mathematics, 7)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20210203","msmaflink");msmaflink({"n":"A Course in Arithmetic (Graduate Texts in Mathematics, 7)","b":"Springer","t":"IX, 118 p.","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41Xwtvz53RL.jpg","\/31ZkBoV8jFL.jpg","\/31FCszAPfwL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387900403","t":"amazon","r_v":""},"v":"2.1","b_l":[{"id":1,"u_tx":"Amazonで見る","u_bc":"#f79256","u_url":"https:\/\/www.amazon.co.jp\/dp\/0387900403","a_id":1947047,"p_id":170,"pl_id":27060,"pc_id":185,"s_n":"amazon","u_so":1},{"id":2,"u_tx":"楽天市場で見る","u_bc":"#f76956","u_url":"https:\/\/search.rakuten.co.jp\/search\/mall\/A%20Course%20in%20Arithmetic%20(Graduate%20Texts%20in%20Mathematics%2C%207)\/","a_id":1948246,"p_id":54,"pl_id":27059,"pc_id":54,"s_n":"rakuten","u_so":2},{"id":3,"u_tx":"Yahoo!ショッピングで見る","u_bc":"#66a7ff","u_url":"https:\/\/shopping.yahoo.co.jp\/search?first=1\u0026p=A%20Course%20in%20Arithmetic%20(Graduate%20Texts%20in%20Mathematics%2C%207)","a_id":1948250,"p_id":1225,"pl_id":27061,"pc_id":1925,"s_n":"yahoo","u_so":3}],"eid":"B8r1N","s":"l"});</script><div id="msmaflink-B8r1N">リンク</div></p><p><h3 id="予備知識">予備知識</h3>以下、有限アーベル群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の演算は掛け算の形で書きます。群論の知識が必要になり、とくに次の定理を認めて話を進めます<a href="#f-e84691ba" name="fn-e84691ba" title="この記事内の内容はこの定理を経由せずに証明することも可能。">*1</a>。</p><p><div class="box"><span class="box-title">予備知識1(有限アーベル群の構造定理)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>が有限アーベル群なら、有限個の巡回群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G_1%2C%5Cdots%20%2CG_l" alt="G_1,\dots ,G_l"/>が存在して<br />
+\begin{align*}<br />
+G \simeq G_1 \times \cdots \times G_l<br />
+\end{align*}が成立する。</p></div></p><p>詳しくは<a href="https://ja.wikipedia.org/wiki/%E6%9C%89%E9%99%90%E3%82%A2%E3%83%BC%E3%83%99%E3%83%AB%E7%BE%A4%E3%81%AE%E6%A7%8B%E9%80%A0%E5%AE%9A%E7%90%86">&#x6709;&#x9650;&#x30A2;&#x30FC;&#x30D9;&#x30EB;&#x7FA4;&#x306E;&#x69CB;&#x9020;&#x5B9A;&#x7406; - Wikipedia</a>を参照。</p><p><h3 id="指標の定義">指標の定義</h3>有限アーベル群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>に対し、<img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>から 乗法群<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BC%7D%5E%7B%5Ctimes%7D%3D%5Cmathbb%7BC%7D%5Csetminus%20%5C%7B%200%5C%7D" alt="\mathbb{C}^{\times}=\mathbb{C}\setminus \{ 0\}"/>への準同型<br />
+\begin{align*}<br />
+\chi : G \to \mathbb{C}^{\times}<br />
+\end{align*}を<b><img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標</b>と呼びます。<img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の二つの指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%20%5Cchi_2" alt="\chi_1, \chi_2"/>に対してその積を<br />
+\begin{align*}<br />
+(\chi_1 \chi_2 ) (g) := \chi_1 (g) \chi_2 (g) \quad (g \in G)<br />
+\end{align*}と定めます。</p><p><div class="box"><span class="box-title">Prop2</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>が位数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>の有限アーベル群で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>の指標なら<br />
+\begin{align*}<br />
+\chi (g)^n=1 \quad (\forall g \in G)<br />
+\end{align*}が成り立つ。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の像は1の <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>乗根。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%5Cin%20G" alt="g\in G"/>に対して、<img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>が生成する部分群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Clangle%20g%20%5Crangle%20%3D%20%5C%7B%201%2C%20g%20%2C%20g%5E2%20%2C%5Cdots%20%5C%7D" alt="\langle g \rangle = \{ 1, g , g^2 ,\dots \}"/>を考える。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%20%5Clangle%20g%20%5Crangle%7C%3Dm" alt="| \langle g \rangle|=m"/>とすると <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%5Em%3D1" alt="g^m=1"/>であり、Lagrangeの定理により <img src="https://chart.apis.google.com/chart?cht=tx&chl=m%7Cn" alt="m|n"/>がわかる。したがって<br />
+\begin{align*}<br />
+g^n=(g^{m})^{n/m} =1<br />
+\end{align*}となる。指標の準同型性より<br />
+\begin{align*}<br />
+\chi (g)^n = \chi (g^n) =1<br />
+\end{align*}が従う。(QED)</p><p><div class="box"><span class="box-title">Prop3</span><p>有限アーベル群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標全体の集合を <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cwidehat%7BG%7D" alt="\widehat{G}"/>とすると、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cwidehat%7BG%7D" alt="\widehat{G}"/>は指標の積で有限アーベル群をなす。これを<img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の<b>指標群</b>という。</p></div></p><p><u>証明</u> 指標の積が閉じた演算であり、結合法則と可換性を満たすことは明らか。単位元は自明な指標<br />
+\begin{align*}<br />
+\chi_0 (g):=1 \quad (g \in G)<br />
+\end{align*}で与えられ、<img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の逆元は複素共役<br />
+\begin{align*}<br />
+\bar{\chi}(g):=\overline{\chi (g)} \quad (g \in G)<br />
+\end{align*}で与えられる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の元は有限個であり、1のべき根( <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の位数乗根)も有限個であるから、それらの対応である指標も有限個であるから、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cwidehat%7BG%7D" alt="\widehat{G}"/>は有限アーベル群となる。(QED)</p><p><h3 id="指標の拡張">指標の拡張</h3>有限アーベル群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の部分群の指標について考えます。</p><p><div class="box"><span class="box-title">Thm4(指標の拡張)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>が有限アーベル群、<img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>をGの部分群とする。このとき任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対して、<img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctilde%7B%5Cchi%7D" alt="\tilde{\chi}"/>が存在して<br />
+\begin{align*}<br />
+\chi (h)=\tilde{\chi}(h) \quad (\forall h \in H)<br />
+\end{align*}が成り立つ。つまり <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>への指標の拡張が存在する。</p></div></p><p><u>証明</u> 商集合の元の個数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%20G%2FH%20%7C" alt="| G/H |"/>に関する帰納法で証明する。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%20G%2FH%20%7C%3D1" alt="| G/H |=1"/>のとき) このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%3DG" alt="H=G"/>であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctilde%7B%5Cchi%7D%3A%3D%5Cchi%20" alt="\tilde{\chi}:=\chi "/>とすればよい。</p><p>以下 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%20G%2FH%20%7C%5Cle%20k%20" alt="| G/H |\le k "/>で主張が成立していると仮定し、 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%20G%2FH%20%7C%3Dk%2B1" alt="| G/H |=k+1"/>の時をいくつかのStepに分けて示す。</p><p>(Step1)このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%20%5Cin%20G%20%5Csetminus%20H" alt="g \in G \setminus H"/>となる <img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>を取ることができる。少なくとも<br />
+\begin{align*}<br />
+g^{|G|}=1 \in H<br />
+\end{align*}であるから、<img src="https://chart.apis.google.com/chart?cht=tx&chl=g%5En%20%5Cin%20H" alt="g^n \in H"/>となる自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5Cge%202" alt="n\ge 2"/>が存在する。そのような <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>で最小であるものを <img src="https://chart.apis.google.com/chart?cht=tx&chl=n_0" alt="n_0"/>とし、さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega" alt="\omega"/>を方程式<br />
+\begin{align*}<br />
+\omega^{n_0} =\chi (g^{n_0})<br />
+\end{align*}の一つの根とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%20g" alt=" g"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>が生成する <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の部分群を <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%27" alt="H&#39;"/>とすると、<img src="https://chart.apis.google.com/chart?cht=tx&chl=n_0" alt="n_0"/>の最小性より <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%27" alt="H&#39;"/>の元 <img src="https://chart.apis.google.com/chart?cht=tx&chl=h%27" alt="h&#39;"/>は<br />
+\begin{align*}<br />
+h'=hg^a \quad (h \in H, 0 \le a {<} n_0)<br />
+\end{align*}の形に一意に表示することができる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=H%27" alt="H&#39;"/>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BC%7D%5E%7B%5Ctimes%7D" alt="\mathbb{C}^{\times}"/>への写像 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%27" alt="\chi&#39;"/>を<br />
+\begin{align*}<br />
+\chi' (h g^a):= \chi (h) \omega^a<br />
+\end{align*}と定める。</p><p>(Step2) 上で構成した <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%27" alt="\chi&#39;"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%27" alt="H&#39;"/>の指標であること、つまり群準同型写像であることを示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=h_1%2Ch_2%20%5Cin%20H%2C%200%20%5Cle%20a_1%2Ca_2%20%7B%3C%7D%20n_0" alt="h_1,h_2 \in H, 0 \le a_1,a_2 {&lt;} n_0"/>として<br />
+\begin{align*}<br />
+\chi' (h_1g^{a_1} \cdot h_2 g^{a_2} ) = \chi' (h_1g^{a_1})\chi'(h_2g^{a_2})<br />
+\end{align*}を示せばよい。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Ba%27%20%7B%3C%7D%20n_0" alt="a+a&#39; {&lt;} n_0"/>のときは<br />
+\begin{align*}<br />
+\chi'(h_1g^{a_1} \cdot h_2 g^{a_2} )&=\chi' (h_1h_2)\omega^{a_1+a_2} \notag \\<br />
+&=\chi' (h_1g^{a_1})\chi'(h_2g^{a_2})<br />
+\end{align*}となる。一方 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a_1%2Ba_2%20%5Cge%20n_0" alt="a_1+a_2 \ge n_0"/>のときは <img src="https://chart.apis.google.com/chart?cht=tx&chl=0%20%5Cle%20a_1%2Ba_2-n_0%20%7B%3C%7D%20n_0" alt="0 \le a_1+a_2-n_0 {&lt;} n_0"/>であるから <br />
+\begin{align*}<br />
+\chi'(h_1g^{a_1} \cdot h_2 g^{a_2} )&=\chi' (h_1h_2g^{n_0})\omega^{a_1+a_2-n_0}<br />
+\end{align*}であり <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Comega%5E%7B-n_0%7D%5Cchi%20%28g%5E%7Bn_0%7D%29%3D1" alt="\omega^{-n_0}\chi (g^{n_0})=1"/>に注意して<br />
+\begin{align*}<br />
+=\chi' (h_1g^{a_1})\chi'(h_2g^{a_2})<br />
+\end{align*}を得る。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%27" alt="\chi&#39;"/>は準同型になる。</p><p>(Step3) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%27" alt="\chi&#39;"/>はその定義より<br />
+\begin{align}<br />
+\chi' (h)=\chi (h) \quad (\forall h \in H) \label{sihyou1}<br />
+\end{align}を満たす。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%27" alt="H&#39;"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%20%5Csubsetneq%20H%27%20%5Csubset%20G" alt="H \subsetneq H&#39; \subset G"/>なる部分群であるから<br />
+\begin{align*}<br />
+{|} G/H' | {<} {|} G/H | =k+1<br />
+\end{align*}となる。したがって帰納法の仮定より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%27" alt="\chi&#39;"/>の <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>への拡張 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctilde%7B%5Cchi%7D" alt="\tilde{\chi}"/>が存在する。この <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctilde%7B%5Cchi%7D" alt="\tilde{\chi}"/>は\eqref{sihyou1}より明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>の拡張になっている。(QED)</p><p><h3 id="指標群の構造">指標群の構造</h3>群としての指標の性質を考えていきます。目標は有限アーベル群の指標群は常にもとの群と同型であることを証明することです。</p><p><div class="box"><span class="box-title">Lem5</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>個の有限アーベル群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G_1%2C%20%5Cdots%20%2CG_k" alt="G_1, \dots ,G_k"/>とその直積群に対して<br />
+\begin{align*}<br />
+\widehat{G_1 \times \cdots \times G_k} \simeq \widehat{G_1}\times \cdots \times \widehat{G_k}<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> 2個のときに証明すればあとは帰納的に成り立つので <img src="https://chart.apis.google.com/chart?cht=tx&chl=k%3D2" alt="k=2"/>として証明する。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28g_1%2C%20g_2%29" alt="\chi (g_1, g_2)"/>を直積群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G_1%20%5Ctimes%20G_2" alt="G_1 \times G_2"/>の指標とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=G_1" alt="G_1"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=G_2" alt="G_2"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_2" alt="\chi_2"/>をそれぞれ<br />
+\begin{align*}<br />
+\chi_1 (g_1) := \chi (g_1, 1) \quad &(g_1 \in G_1)\\<br />
+\chi_2 (g_2) := \chi (1, g_2) \quad &(g_2 \in G_2)<br />
+\end{align*}で定め、写像 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%3A%20%5Cwidehat%7BG_1%20%5Ctimes%20G_2%7D%20%5Cto%20%5Cwidehat%7BG_1%7D%5Ctimes%20%5Cwidehat%7BG_2%7D" alt="\rho : \widehat{G_1 \times G_2} \to \widehat{G_1}\times \widehat{G_2}"/> を<br />
+\begin{align*}<br />
+\rho (\chi )= (\chi_1, \chi_2) \quad ( \chi \in \widehat{G_1 \times G_2})<br />
+\end{align*}で定める。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>が準同型であること) 自明である。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>が単射であること) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%5C%3B%20%5Cmathrm%7Bker%7D%28%5Crho%20%29%3D%5C%7B%20%5Cmathrm%7B%E8%87%AA%E6%98%8E%E3%81%AA%E6%8C%87%E6%A8%99%7D%20%5C%7D" alt=" \; \mathrm{ker}(\rho )=\{ \mathrm{&#x81EA;&#x660E;&#x306A;&#x6307;&#x6A19;} \}"/>であることを示せばよい。もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1%2C%5Cchi_2" alt="\chi_1,\chi_2"/>のどちらも自明な指標であるなら任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=g_1%20%5Cin%20G_1%2C%20g_2%20%5Cin%20G_2" alt="g_1 \in G_1, g_2 \in G_2"/>に対して<br />
+\begin{align*}<br />
+\chi (g_1, g_2) = \chi (g_1,1) \chi (1, g_2)= \chi_1(g_1) \chi_2 (g_2) =1<br />
+\end{align*}となる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>は自明な指標であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>は単射である。</p><p>(<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>が全射であること) <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5C%3B%20%28%5Cchi_1%20%2C%5Cchi_2%20%29%20%5Cin%20%5Cwidehat%7BG_1%7D%5Ctimes%20%5Cwidehat%7BG_2%7D" alt="\; (\chi_1 ,\chi_2 ) \in \widehat{G_1}\times \widehat{G_2}"/> に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28g_1%2Cg_2%29%20%3D%5Cchi%20_1%28g_1%29%20%5Cchi_2%20%28g_2%29" alt="\chi (g_1,g_2) =\chi _1(g_1) \chi_2 (g_2)"/>と定めれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%28%5Cchi%20%29%3D%28%5Cchi_1%2C%20%5Cchi_2%29" alt="\rho (\chi )=(\chi_1, \chi_2)"/>となるので全射である。</p><p>以上より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>は同型写像であるから主張が従う。(QED)</p><p><div class="box"><span class="box-title">Lem6</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>が位数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>の巡回群なら<br />
+\begin{align*}<br />
+G \simeq \widehat{G}<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の生成元を <img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>とすれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=G%3D%5Clangle%20g%20%5Crangle" alt="G=\langle g \rangle"/>である。位数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>の巡回群は加法群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathbb%7BZ%7D%2Fn%5Cmathbb%7BZ%7D" alt="\mathbb{Z}/n\mathbb{Z}"/>と同型なのでLem6を示すためには<br />
+\begin{align*}<br />
+\mathbb{Z}/n\mathbb{Z} \simeq \widehat{G}<br />
+\end{align*}を証明すればよい。これを準同型定理を用いて示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta%20%3D%20%5Cmathrm%7Bexp%7D%28%282%20%5Cpi%20i%29%2F%20n%29" alt="\zeta = \mathrm{exp}((2 \pi i)/ n)"/>と置き、<img src="https://chart.apis.google.com/chart?cht=tx&chl=a%20%5Cin%20%5Cmathbb%7BZ%7D" alt="a \in \mathbb{Z}"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_a" alt="\chi_a"/>を<br />
+\begin{align*}<br />
+\chi_a (g) = \zeta^a<br />
+\end{align*}となるもので定め、さらに準同型写像 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%3A%20%5Cmathbb%7BZ%7D%20%5Cto%20%5Cwidehat%7BG%7D" alt="\rho : \mathbb{Z} \to \widehat{G}"/>を<br />
+\begin{align*}<br />
+\rho (a) := \chi_a<br />
+\end{align*}で定める。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta" alt="\zeta"/>が1の原始 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>乗根であることから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathrm%7Bker%7D%28%5Crho%20%29%3Dn%5Cmathbb%7BZ%7D" alt="\mathrm{ker}(\rho )=n\mathbb{Z}"/>が従う。一方で任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対して、Prop2より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28g%29" alt="\chi (g)"/>は1の <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>乗根であるから、ある整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>で<br />
+\begin{align*}<br />
+\chi (g) =\zeta^a<br />
+\end{align*}となる。これは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%20%28a%29%3D%20%5Cchi" alt="\rho (a)= \chi"/>を意味するから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>は全射準同型である。したがって準同型定理を用いれば<br />
+\begin{align*}<br />
+\mathbb{Z}/n\mathbb{Z} \simeq \widehat{G}<br />
+\end{align*}が従う。(QED)</p><p>以上の補題より目標としていた同型を示すことができます。</p><p><div class="box"><span class="box-title">Thm7</span><p>有限アーベル群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>に対して<br />
+\begin{align*}<br />
+G \simeq \widehat{G}<br />
+\end{align*}が成立。</p></div></p><p><u>証明</u> 予備知識1を用いればGは有限個の巡回群によって<br />
+\begin{align*}<br />
+G \simeq G_1 \times \cdots \times G_l<br />
+\end{align*}と表せる。したがってLem5とLem6を用いれば<br />
+\begin{align*}<br />
+\widehat{G} &\simeq \widehat{ G_1 \times \cdots \times G_l} \\<br />
+&\simeq \widehat{G_1}\times \cdots \times \widehat{G_l} \\<br />
+&\simeq  G_1 \times \cdots \times G_l \simeq G<br />
+\end{align*}が言える。(QED)</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="指標の和">指標の和</h3>ここでは非常に重要な二つのタイプの指標の和について考えます。まず一つ目です。</p><p><div class="box"><span class="box-title">Thm8</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20" alt="\chi "/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標とする。このとき<br />
+\begin{align*}<br />
+\sum_{g \in G} \chi (g) =<br />
+\begin{cases}<br />
+{|}G | \quad &( \chi : \mathrm{自明な指標}) \\<br />
+0 \quad &( \mathrm{その他})<br />
+\end{cases}\end{align*}が成立。</p></div></p><p><u>証明</u> 自明な指標の場合は明らかである。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が自明な指標ではないとすると <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28a%29%20%5Cneq%201" alt="\chi (a) \neq 1"/>となる <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%5Cin%20G" alt="a\in G"/>が存在する。<img src="https://chart.apis.google.com/chart?cht=tx&chl=g%20%5Cmapsto%20ag" alt="g \mapsto ag"/>なる <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の間の写像が全単射であることから<br />
+\begin{align*}<br />
+\chi (a) \sum_{g \in G} \chi (g) = \sum_{g \in G} \chi (g)<br />
+\end{align*}となるが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28a%29%20%5Cneq%201" alt="\chi (a) \neq 1"/>より<br />
+\begin{align*}<br />
+\sum_{g \in G} \chi (g) =0<br />
+\end{align*}でなければならない。(QED)</p><p>二つ目のタイプを考える前に一つ補題を証明します。</p><p><div class="box"><span class="box-title">Lem9</span><p> <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>を有限アーベル群とし、<img src="https://chart.apis.google.com/chart?cht=tx&chl=g%5Cin%20G" alt="g\in G"/>に対し<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cwidehat%7BG%7D" alt="\widehat{G}"/>の指標<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho_g" alt="\rho_g"/>を<br />
+\begin{align*}<br />
+\rho_g (\chi) = \chi (g) \quad (\chi \in \widehat{G})<br />
+\end{align*}で定める。このとき写像<br />
+\begin{align*}<br />
+\rho : G \to \widehat{\widehat{G}}\;, \;g \mapsto \rho_g<br />
+\end{align*}は同型写像である。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cwidehat%7B%5Cwidehat%7BG%7D%7D" alt="\widehat{\widehat{G}}"/>への準同型であることは明らか。Thm7より <img src="https://chart.apis.google.com/chart?cht=tx&chl=G%20%5Csimeq%20%5Cwidehat%7B%5Cwidehat%7BG%7D%7D" alt="G \simeq \widehat{\widehat{G}}"/>であるから、特に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7B%7C%7DG%7B%7C%7D%20%3D%20%7B%7C%7D%20%5Cwidehat%7B%5Cwidehat%7BG%7D%7D%20%7B%7C%7D" alt="{|}G{|} = {|} \widehat{\widehat{G}} {|}"/>がわかる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>が単射であることを示せばLem9が証明される。<br />
+まず <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CG%7C%3D1" alt="|G|=1"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>が単射であることは明らか。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%7CG%7C%20%3E1" alt="|G| &gt;1"/>とする。このとき<br />
+\begin{align}<br />
+g \neq 1 \Rightarrow \exists \chi \in \widehat{G} \;  \mathrm{s.t.}\; \rho_g (\chi) \neq 1 \label{sihyou2}<br />
+\end{align}を示す。<img src="https://chart.apis.google.com/chart?cht=tx&chl=g" alt="g"/>が生成する <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の巡回部分群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=H%3D%5Clangle%20g%20%5Crangle" alt="H=\langle g \rangle"/>を考えると、<img src="https://chart.apis.google.com/chart?cht=tx&chl=g%20%5Cneq%201" alt="g \neq 1"/>より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20%7C%20%5Cwidehat%7BH%7D%20%7C%20%3D%7CH%7C%20%5Cge%202" alt=" | \widehat{H} | =|H| \ge 2"/>であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>の非自明指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>が存在する。一方で、もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28g%29%3D1" alt="\chi (g)=1"/>となるなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>の自明指標となるから、<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28g%29%20%5Cneq%201" alt="\chi (g) \neq 1"/>となる <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>の指標が存在しなければならない。Thm4よりこの <img src="https://chart.apis.google.com/chart?cht=tx&chl=H" alt="H"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=G" alt="G"/>の指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctilde%7B%5Cchi%7D" alt="\tilde{\chi}"/>に拡張され<br />
+\begin{align*}<br />
+\rho_g (\tilde{\chi})=\tilde{\chi} (g)=\chi (g) \neq 1<br />
+\end{align*}となるから\eqref{sihyou2}が示された。\eqref{sihyou2}の対偶を取れば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cmathrm%7Bker%7D%28%5Crho%20%29%3D%5C%7B%201%20%5C%7D" alt="\mathrm{ker}(\rho )=\{ 1 \}"/>であることがわかる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>は単射である。<br />
+以上より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>が同型写像であることが示された。(QED)</p><p>Lem9より二つ目のタイプの指標の和を計算できます。</p><p><div class="box"><span class="box-title">Thm10</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=g%5Cin%20G" alt="g\in G"/>に対し<br />
+\begin{align*}<br />
+\sum_{\chi \in \widehat{G}}\chi (g) =<br />
+\begin{cases}<br />
+{|} G | \quad &(g=1)\\<br />
+0 \quad &(g\neq 1)<br />
+\end{cases}<br />
+\end{align*}が成り立つ。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%3D1" alt="g=1"/>のときは明らか。<img src="https://chart.apis.google.com/chart?cht=tx&chl=g%5Cneq%201" alt="g\neq 1"/>とすると、Lem9で構成した <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho_g" alt="\rho_g"/>は非自明な <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cwidehat%7BG%7D" alt="\widehat{G}"/>の指標となる。したがってThm8を用いれば<br />
+\begin{align*}<br />
+\sum_{\chi \in \widehat{G}} \rho_g (\chi )=0<br />
+\end{align*}がわかる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho_g" alt="\rho_g"/>の定義よりこれはThm10を意味している。(QED)</p><p><h3 id="おまけDirichlet指標">おまけ:Dirichlet指標</h3>最後にほんの少しDirichlet指標と呼ばれる特別な指標について考えます。<br />
+Dirihclet指標は次のように定義されます。</p><p><div class="box"><span class="box-title">Def11(Dirichlet指標)</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>を整数とする。乗法群 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28%5Cmathbb%7BZ%7D%2Fq%5Cmathbb%7BZ%7D%29%5E%7B%5Ctimes%7D" alt="(\mathbb{Z}/q\mathbb{Z})^{\times}"/>上の指標をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標と呼ぶ。</p></div></p><p>Dirichlet指標は素数分布論において<a href="https://ja.wikipedia.org/wiki/算術級数定理">Dirichlet&#x306E;&#x7D20;&#x6570;&#x5B9A;&#x7406;</a>をはじめとした等差数列中の素数に関する結果の証明などに用いられます。Dirichlet指標に関する細かい議論は次の記事にまとめてありますので興味がありましたらぜひ読んで見てください。<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fdirichlet_character_1" title="Dirichlet指標について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/dirichlet_character_1">mathnote.info</a></cite></p><p>さてDirichlet指標は特別な群の指標なので、群の指標に関する上述の一般的な結果が全て適用できます。ここでは先の結果から即座に得られるDirichlet指標の積分解を与えます。</p><p><div class="box"><span class="box-title">Thm12(Dirichlet指標の積分解) </span> <p><img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%2Cq_2" alt="q_1,q_2"/>を互いに素な整数とし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3Dq_1q_2" alt="q=q_1q_2"/>とする。このとき任意のmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対してmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>とmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_2" alt="q_2"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_2" alt="\chi_2"/>が一意に存在して<br />
+\begin{equation*}<br />
+\chi(n+q\mathbb{Z})=\chi_1(n+q_1\mathbb{Z})\chi_2(n+q_2\mathbb{Z}) \quad (\forall n\in \mathbb{Z})<br />
+\end{equation*}が成立する。</p></div></p><p><u>証明</u>　中国剰余定理より<br />
+\begin{equation*}<br />
+(\mathbb{Z}/q\mathbb{Z})^{\times} \simeq (\mathbb{Z}/q_1\mathbb{Z})^{\times}\times (\mathbb{Z}/q_2\mathbb{Z})^{\times}<br />
+\end{equation*}が成立する。したがってLem5より<br />
+\begin{align}<br />
+(\widehat{\mathbb{Z}/q\mathbb{Z}})^{\times} &\simeq<br />
+\widehat{(\mathbb{Z}/q_1\mathbb{Z})^{\times}\times<br />
+(\mathbb{Z}/q_2\mathbb{Z})^{\times}} \notag \\<br />
+&\simeq (\widehat{\mathbb{Z}/q_1\mathbb{Z}})^{\times}\times (\widehat{\mathbb{Z}/q_2\mathbb{Z}})^{\times} \label{simeq}<br />
+\end{align}が得られる。これらの同型を与える同型写像を具体的に計算することで定理を証明する。<br />
+まず\eqref{simeq}の一つ目の同型について考える。写像 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%5E%7B%5Cast%7D" alt="\rho^{\ast}"/>を<br />
+\begin{array}{cccc}<br />
+\rho^{\ast}\; : & (\mathbb{Z}/q\mathbb{Z})^{\ast} & \longrightarrow & (\mathbb{Z}/q_1\mathbb{Z})^{\times}\times (\mathbb{Z}/q_2\mathbb{Z})^{\times} \\<br />
+ & n+q\mathbb{Z} &\longmapsto & (n+q_1\mathbb{Z}, n+q_2\mathbb{Z}) <br />
+\end{array}と定めると <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%5E%7B%5Cast%7D" alt="\rho^{\ast}"/>は同型写像である(中国剰余定理)。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%5Cin%20%5Cwidehat%7B%28%5Cmathbb%7BZ%7D%2Fq_1%5Cmathbb%7BZ%7D%29%5E%7B%5Ctimes%7D%5Ctimes%0A%28%5Cmathbb%7BZ%7D%2Fq_2%5Cmathbb%7BZ%7D%29%5E%7B%5Ctimes%7D%7D%20" alt="\chi \in \widehat{(\mathbb{Z}/q_1\mathbb{Z})^{\times}\times
+(\mathbb{Z}/q_2\mathbb{Z})^{\times}} "/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho_1%28%5Cchi%29" alt="\rho_1(\chi)"/>を<br />
+\begin{array}{cccc}<br />
+\rho_1(\chi) \; : &(\mathbb{Z}/q\mathbb{Z})^{\times} & \longrightarrow & \mathbb{C}\ \setminus \{ 0\} \\<br />
+ & (n+q\mathbb{Z}) &\longmapsto &\chi \circ \rho^{\ast} (n+q\mathbb{Z})<br />
+\end{array}と定めれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho_1%28%5Cchi%29" alt="\rho_1(\chi)"/>はmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標であり、この写像が<br />
+\begin{equation*}<br />
+\rho_1\; : \: \widehat{(\mathbb{Z}/q_1\mathbb{Z})^{\times}\times<br />
+(\mathbb{Z}/q_2\mathbb{Z})^{\times}} \overset{\sim}{\longrightarrow} (\widehat{\mathbb{Z}/q\mathbb{Z}})^{\times}<br />
+\end{equation*}なる同型を与えることは容易に確かめられる。<br />
+次に\eqref{simeq}の二つ目の同型写像を考える。これはLem5の証明で与えた同型写像と同じものを考えれば<br />
+\begin{array}{cccc}<br />
+\rho_2\; : & (\widehat{\mathbb{Z}/q_1\mathbb{Z}})^{\times}\times<br />
+(\widehat{\mathbb{Z}/q_2\mathbb{Z}})^{\times} &\overset{\sim}{\longrightarrow} &\widehat{(\mathbb{Z}/q_1\mathbb{Z})^{\times}\times<br />
+(\mathbb{Z}/q_2\mathbb{Z})^{\times}} \\<br />
+ & (\chi_1,\chi_2) & \longmapsto & \rho_2(\chi_1,\chi_2)<br />
+\end{array}ここで<br />
+\begin{equation*}<br />
+\rho_2(\chi_1,\chi_2)(n+q_1\mathbb{Z},n+q_2\mathbb{Z}):=\chi_1(n+q_1\mathbb{Z})\chi_2(n+q_2\mathbb{Z})<br />
+\end{equation*}と定められる写像 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho_2" alt="\rho_2"/>が同型を与えることがわかる。<br />
+二つの同型写像 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho_1%2C%5Crho_2" alt="\rho_1,\rho_2"/>の合成写像 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%3D%5Crho_1%20%5Ccirc%20%5Crho_2" alt="\rho=\rho_1 \circ \rho_2"/>は明らかに<br />
+\begin{equation*}<br />
+\rho\; : \; (\widehat{\mathbb{Z}/q_1\mathbb{Z}})^{\times}\times<br />
+(\widehat{\mathbb{Z}/q_2\mathbb{Z}})^{\times} \overset{\sim}{\longrightarrow }(\widehat{\mathbb{Z}/q\mathbb{Z}})^{\times}<br />
+\end{equation*}なる同型を与える。ここでmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_1" alt="\chi_1"/>とmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_2" alt="q_2"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_2" alt="\chi_2"/>に対して <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho%28%5Cchi_1%2C%5Cchi_2%29" alt="\rho(\chi_1,\chi_2)"/>を具体的に計算すると、<br />
+\begin{equation*}<br />
+\rho(\chi_1,\chi_2)(n+q\mathbb{Z})=\chi_1(n+q_1\mathbb{Z})\chi_2(n+q_2\mathbb{Z}) \quad (\forall n \in \mathbb{N})<br />
+\end{equation*}であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Crho" alt="\rho"/>の同型性より主張が従う。(QED)</p><p>Thm12では二つの互いに素な数に対する分解を与えましたが、素因数分解を考えることでThm12の系として次の分解が得られます。</p><p><div class="box"><span class="box-title">Cor13</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とする。<img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の素因数分解が<br />
+\begin{equation*}<br />
+q=p_1^{a_1}\cdots p_t^{a_t} \quad (p_i:\mathrm{素数},a_i\in \mathbb{N})<br />
+\end{equation*}で与えられるなら、mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=p_i%5E%7Ba_i%7D" alt="p_i^{a_i}"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi_i%20%5C%3B%20%28i%3D1%2C%5Cdots%20%2Ct%29" alt="\chi_i \; (i=1,\dots ,t)"/>が一意に存在して<br />
+\begin{equation*}<br />
+\chi(n+q\mathbb{Z})=\chi_1(n+p_1^{a_1}\mathbb{Z})\cdots \chi_t(n+p_t^{a_t}\mathbb{Z}) \quad (\forall n\in \mathbb{N})<br />
+\end{equation*}と表せる。</p></div></p><p><h3 id="おわりに">おわりに</h3>有限アーベル群の指標について勉強しました。個人的に具体的な例としてDirichlet指標に興味がありますが、一般に群として扱うことより分かりやすい議論ができます。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-e84691ba" name="f-e84691ba" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">この記事内の内容はこの定理を経由せずに証明することも可能。</span></p>
+</div>
+  </article>
+</body>
+</html>

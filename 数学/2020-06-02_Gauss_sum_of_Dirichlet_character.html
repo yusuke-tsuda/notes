@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirichlet指標のGauss和について</title>
+  <meta name="date" content="06/02/2020 17:31:28">
+  <meta name="status" content="Publish">
+  <meta name="basename" content="Gauss_sum_of_Dirichlet_character">
+  <meta name="category" content="解析的整数論">
+  <meta name="category" content="整数論">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Dirichlet指標のGauss和について</h1>
+      <div class="meta">Date: 06/02/2020 17:31:28 | Status: Publish | Category: 解析的整数論, 整数論</div>
+    </header>
+<p>Dirichlet指標のGauss和について紹介します。目標はGauss和の絶対値を求めることです。</p>
+<ul class="table-of-contents">
+    <li><a href="#参考文献">参考文献</a></li>
+    <li><a href="#Dirichlet指標のGauss和の定義">Dirichlet指標のGauss和の定義</a></li>
+    <li><a href="#便利な公式">便利な公式</a></li>
+    <li><a href="#Gauss和の絶対値">Gauss和の絶対値</a></li>
+    <li><a href="#おわりに">おわりに</a></li>
+</ul><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p><p><h3 id="参考文献">参考文献</h3><b>(1) Multiplicative Number Theory (Graduate Texts in Mathematics 74) </b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"Multiplicative Number Theory (Graduate Texts in Mathematics 74)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"\/images\/I","p":["\/41XIjlZthFL.jpg","\/41nfAyiP78L.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/0387950974","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"9Yv4s","s":"l"});</script><div id="msmaflink-9Yv4s">リンク</div></p><p><b>(2) 素数とゼータ関数 (共立講座 数学の輝き)</b></p>
+<p><script type="text/javascript">(function(b,c,f,g,a,d,e){b.MoshimoAffiliateObject=a;b[a]=b[a]||function(){arguments.currentScript=c.currentScript||c.scripts[c.scripts.length-2];(b[a].q=b[a].q||[]).push(arguments)};c.getElementById(a)||(d=c.createElement(f),d.src=g,d.id=a,e=c.getElementsByTagName("body")[0],e.appendChild(d))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js","msmaflink");msmaflink({"n":"素数とゼータ関数 (共立講座 数学の輝き)","b":"","t":"","d":"https:\/\/m.media-amazon.com","c_p":"","p":["\/images\/I\/41ToMTaP7BL.jpg"],"u":{"u":"https:\/\/www.amazon.co.jp\/dp\/4320112008","t":"amazon","r_v":""},"aid":{"amazon":"1947047","rakuten":"1948246","yahoo":"1948250"},"eid":"C8Ijx","s":"l"});</script><div id="msmaflink-C8Ijx">リンク</div></p><p>Dirichlet指標の性質については次の記事を参照<br />
+<iframe src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fmathnote.info%2Fentry%2Fdirichlet_character_1" title="Dirichlet指標について - プライムス" class="embed-card embed-blogcard" scrolling="no" frameborder="0" style="display: block; width: 100%; height: 190px; max-width: 500px; margin: 10px 0px;"></iframe><cite class="hatena-citation"><a href="https://mathnote.info/entry/dirichlet_character_1">mathnote.info</a></cite></p><p><h3 id="Dirichlet指標のGauss和の定義">Dirichlet指標のGauss和の定義</h3><img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>を自然数とし<br />
+\begin{align*}<br />
+e_q(n)=e^{(2\pi i n)/q}<br />
+\end{align*}と置きます。これは明らかに1の <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>乗根になっています。mod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対し<b>Gauss和</b> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctau%20%28%5Cchi%20%29" alt="\tau (\chi )"/>を<br />
+\begin{align*}<br />
+\tau (\chi) =\sum_{n=1}^q \chi (n)e_q(n)<br />
+\end{align*}と定義します。こいつが今回のメインテーマです。</p><p>後で必要になるので1の <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>乗根に関する補題を一つ示しておきます。</p><p><div class="box"><span class="box-title">Lem1</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta_q" alt="\zeta_q"/>を1の <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>乗根とする。このとき<br />
+\begin{align*}<br />
+\sum_{i=0}^{q-1}\zeta_q^i =<br />
+\begin{cases}<br />
+q \quad &(\zeta_q =1)\\<br />
+0 \quad &(\zeta_q\neq 1)<br />
+\end{cases}<br />
+\end{align*}が成り立つ。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta_q%3D1" alt="\zeta_q=1"/>のときは明らか。<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Czeta_q%20%5Cneq%201" alt="\zeta_q \neq 1"/>のときは、等比数列の和の公式をもちいれば<br />
+\begin{align*}<br />
+\sum_{i=0}^{q-1}\zeta_q^i = \frac{1-\zeta_q^q}{1-\zeta} =0<br />
+\end{align*}となる。 (QED)</p><p>Gauss和について次のことが簡単に示せます。</p><p><div class="box"><span class="box-title">Prop2</span><p>任意のDirichlet指標<img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>に対し<br />
+\begin{align*}<br />
+\tau (\bar{\chi} )=\chi (-1) \overline{\tau (\chi )}<br />
+\end{align*}が成り立つ。特に <img src="https://chart.apis.google.com/chart?cht=tx&chl=%7C%5Ctau%20%28%5Cchi%20%29%7C%3D%7C%5Ctau%20%28%5Cbar%7B%5Cchi%7D%29%7C" alt="|\tau (\chi )|=|\tau (\bar{\chi})|"/>である。</p></div></p><p><u>証明</u>　定義から<br />
+\begin{align*}<br />
+\overline{\tau(\bar{\chi})}&=\sum_{h=1}^q\chi(n)e_q(-n) \\<br />
+&=\sum_{h=1}^q\chi(-n)e_q(n)=\chi(-1)\tau(\chi)<br />
+\end{align*}となるので主張が従う。(QED)</p><p><h3 id="便利な公式">便利な公式</h3>Gauss和を用いる際に頻出の便利公式を紹介します。次の公式は目標の公式のプロトタイプです。</p><p><div class="box"><span class="box-title">Prop3</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>のDirichlet指標とする。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D1" alt="(n,q)=1"/>となる自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して<br />
+\begin{align*}<br />
+\chi (n)\tau (\bar{\chi})=\sum_{h=1}^q\bar{\chi}(h)e_q(nh)<br />
+\end{align*}が成り立つ。 </p></div></p><p><u>証明</u> Dirichlet指標の絶対値は1であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20%28n%29%20%5Cbar%7B%5Cchi%7D%28n%29%3D%7C%5Cchi%20%28n%29%7C%5E2%3D1" alt="\chi (n) \bar{\chi}(n)=|\chi (n)|^2=1"/>である。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>のmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>での逆元 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5E%7B-1%7D" alt="n^{-1}"/>をとれば <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cbar%7B%5Cchi%7D%20%28n%29%3D%5Cchi%20%28n%5E%7B-1%7D%29" alt="\bar{\chi} (n)=\chi (n^{-1})"/>がなりたつ。したがって<br />
+\begin{align*}<br />
+\chi (n)\tau (\bar{\chi})<br />
+&=\sum_{m=1}^q\chi (n) \bar{\chi} (m)e_q(m) \\<br />
+&=\sum_{m=1}^q \bar{\chi}(n^{-1}m)e_q(m) <br />
+\end{align*}<img src="https://chart.apis.google.com/chart?cht=tx&chl=n%5E%7B-1%7Dm%3Dh" alt="n^{-1}m=h"/>と置けば<br />
+\begin{align*}<br />
+\quad \quad=\sum_{h=1}^q\bar{\chi}(h) e_q(nh)<br />
+\end{align*}となる。(QED)</p><p>次が目標の便利公式です。</p><p><div class="box"><span class="box-title">Thm4</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の原始的Dirichlet指標とする。任意の自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して\begin{align}<br />
+\chi (n)\tau (\bar{\chi})=\sum_{h=1}^q\bar{\chi}(h)e_q(nh) \label{GSF}<br />
+\end{align}が成り立つ。 </p></div></p><p><u>証明</u><img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3D1" alt="(n,q)=1"/>のときは補題2であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28n%2Cq%29%3E1" alt="(n,q)&gt;1"/>と仮定する。 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Fq" alt="n/q"/>を既約分数で表示したものを <img src="https://chart.apis.google.com/chart?cht=tx&chl=n_1%2Fq_1" alt="n_1/q_1"/>と表す。もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%3D1" alt="q_1=1"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の倍数であるから\eqref{GSF}の両辺は0になる。したがって以下 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1%3E1" alt="q_1&gt;1"/>と仮定して証明をする。このとき\eqref{GSF}の左辺は明らかに0であるから<br />
+\begin{align}<br />
+\sum_{h=1}^q\bar{\chi}(h)e_q(nh)=\sum_{h=1}^q\bar{\chi}(h)e_{q_1}(n_1h)=0 \label{thm4 claim}<br />
+\end{align}を示せば定理4が従う。以下\eqref{thm4 claim}を示す。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3Dq_1q_2" alt="q=q_1q_2"/>と置き、<img src="https://chart.apis.google.com/chart?cht=tx&chl=h" alt="h"/>を<br />
+\begin{align}<br />
+h=uq_1+v \quad (0 \le u \le q_2-1, 1 \le v \le q_1) \notag<br />
+\end{align}とパラメータ付ける。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=e_%7Bq_1%7D%28n_1h%29%3De_%7Bq_1%7D%28n_1v%29" alt="e_{q_1}(n_1h)=e_{q_1}(n_1v)"/>に注意して<br />
+\begin{align*}<br />
+\sum_{h=1}^q\bar{\chi}(h)e_{q_1}(n_1h)<br />
+=\sum_{u=0}^{q_2-1}\sum_{v=1}^{q_1}\bar{\chi}(uq_1+v)e_{q_1}(n_1v)<br />
+\end{align*}したがって\eqref{thm4 claim}は<br />
+\begin{align*}<br />
+S(v)=\sum_{u=0}^{q_2-1}\bar{\chi}(uq_1+v) =0 \quad (\forall v) <br />
+\end{align*}に帰着される。<img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28v%29" alt="S(v)"/>を <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>だけシフトすると<br />
+\begin{align}<br />
+S(v+q_1)&=\sum_{u=1}^{q_2}\bar{\chi}(uq_1+v) \notag \\<br />
+&=\sum_{u=1}^{q_2-1}\bar{\chi}(uq_1+v)+\bar{\chi}(v) \notag\\<br />
+& =S(v) \notag<br />
+\end{align}となるので <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28v%29" alt="S(v)"/>は周期 <img src="https://chart.apis.google.com/chart?cht=tx&chl=q_1" alt="q_1"/>を持つことがわかる。今 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi" alt="\chi"/>は原始指標と仮定しているので、原始指標の定義と<a href="https://mathnote.info/entry/dirichlet_character_1">Dirichlet&#x6307;&#x6A19;&#x306B;&#x3064;&#x3044;&#x3066; - &#x30D7;&#x30E9;&#x30A4;&#x30E0;&#x30B9;</a>のProp7より<br />
+\begin{equation*}<br />
+(c,q)=1,\; c\equiv 1 \; (\mathrm{mod}\; q_2),\; \chi(c)\neq 1<br />
+\end{equation*}となる整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=c" alt="c"/>が存在する。このとき適当な整数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=k" alt="k"/>を用いて <img src="https://chart.apis.google.com/chart?cht=tx&chl=c%3D1%2Bkq_2" alt="c=1+kq_2"/>と書ける。以上より<br />
+\begin{align*}<br />
+\bar{\chi}(c)S(v)&=\sum_{u=0}^{q_2-1}\bar{\chi}(uq_1+v+ukq+kvq_1)\\<br />
+&=\sum_{u=0}^{q_2-1}\bar{\chi}(uq_1+v+kvq_1)\\<br />
+&=S(v+kvq_1)=S(v)<br />
+\end{align*} <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%28c%29%5Cneq%201" alt="\chi(c)\neq 1"/>より <img src="https://chart.apis.google.com/chart?cht=tx&chl=S%28v%29%3D0" alt="S(v)=0"/>が従う。(QED)</p><p><h3 id="Gauss和の絶対値">Gauss和の絶対値</h3>Thm4は使い道がいろいろありますが、ここでは応用として原始指標に対するGauss和の絶対値を計算してみたいと思います。</p><p><div class="box"><span class="box-title">Thm5</span><p><img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cchi%20" alt="\chi "/>をmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>の原始的Dirichlet指標とすると<br />
+\begin{align*}<br />
+{|} \tau (\chi)|=\sqrt{q}<br />
+\end{align*}が成り立つ。</p></div></p><p><u>証明</u> Thm4より任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>に対して<br />
+\begin{align}<br />
+{|}\chi (n)\tau (\bar{\chi} )|^2 = \sum_{h_1=1}^q\sum_{h_2=1}^q\bar{\chi}(h_1)\chi (h_2)e_q(n(h_1-h_2) ) \notag<br />
+\end{align}これを <img src="https://chart.apis.google.com/chart?cht=tx&chl=1%5Cle%20n%20%5Cle%20q" alt="1\le n \le q"/>に渡って足し合わせれば<br />
+\begin{align}<br />
+\varphi (q) {|}\tau (\bar{\chi})|^2=\sum_{h_1,h_2}\bar{\chi}(h_1)\chi (h_2) \Big{(}\sum_{n=1}^q e_q(n(h_1-h_2) ) \Big{)} \notag<br />
+\end{align}最後の和は1の <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>乗根に渡る和であるからLem1より <img src="https://chart.apis.google.com/chart?cht=tx&chl=h_1%3Dh_2" alt="h_1=h_2"/>のときのみ値を持ち、その値は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>となる。したがって<br />
+\begin{align}<br />
+\varphi (q) {|}\tau (\bar{\chi})|^2= q\sum_{h=1}^q{|}\chi (h)|^2=q\varphi (q) \notag<br />
+\end{align}が得られ、これとProp2より主張が従う。(QED)</p><p><h3 id="おわりに">おわりに</h3>ここに書いてある程度Gauss和について知っていると<a href="https://mathnote.info/entry/the_funcitonal_equation_for_L-function">L&#x95A2;&#x6570;&#x306E;&#x95A2;&#x6570;&#x7B49;&#x5F0F;</a>や平方剰余の相互法則が示せます。素数分布論などでは必須の概念です。</p><p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><br />
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-2934108891439030"
+     data-ad-slot="3990978990"></ins><br />
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+  </article>
+</body>
+</html>

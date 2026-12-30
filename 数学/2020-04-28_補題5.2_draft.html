@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>補題5.2</title>
+  <meta name="date" content="04/28/2020 17:09:39">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="2020/04/29/補題5.2">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>補題5.2</h1>
+      <div class="meta">Date: 04/28/2020 17:09:39 | Status: Draft | Category: </div>
+    </header>
+<p><h3>S_2(N)の漸近評価(補題5.2)</h3>次は <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_2%28N%29" alt="S_2(N)"/>の漸近評価を示します。<img src="https://chart.apis.google.com/chart?cht=tx&chl=S_1%28N%29" alt="S_1(N)"/>は素数分布とは関連のない和だったので素数の分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta" alt="\theta"/>はほとんど関わってこなかったのですが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=S_2%28N%29" alt="S_2(N)"/>を計算する際には重要になります。<br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=S_2%28N%29" alt="S_2(N)"/>を少し書き換えると<br />
+\begin{align}<br />
+S_2(N)&=\sum_{\substack{N\le n \le 2N \\ n \equiv \nu_0 \pmod{W}}}\sum_{i=1}^k\chi_{\mathbb{P}}(n+h_i)\omega_n \\<br />
+&=\sum_{i=1}^k\sum_{\substack{N\le n \le 2N \\ n \equiv \nu_0 \pmod{W}}}\chi_{\mathbb{P}}(n+h_i)\omega_n<br />
+\end{align}となります。そこで<br />
+\begin{align}<br />
+S_1^{(m)}(N)=\sum_{\substack{N\le n \le 2N \\ n \equiv \nu_0 \pmod{W}}}\chi_{\mathbb{P}}(n+h_m)\omega_n<br />
+\end{align}とおけば <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_2%28N%29%3D%5Csum_%7Bm%3D1%7D%5EkS_2%5E%7B%28m%29%7D%28N%29" alt="S_2(N)=\sum_{m=1}^kS_2^{(m)}(N)"/>となります。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_2%28N%29" alt="S_2(N)"/>を評価するには <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_2%5E%7B%28m%29%7D%28N%29" alt="S_2^{(m)}(N)"/>を評価すればよいことになります。</p><p>それでは論文の補題5.2を見ていきましょう。証明の流れは補題5.1とかなり類似しています。</p><p><div class="box"><span class="box-title">補題5.2</span><p>完全乗法的な関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28n%29" alt="g(n)"/>を素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対して<br />
+\begin{align}<br />
+g(p)=p-2<br />
+\end{align}となるものとする。さらに<br />
+\begin{align}<br />
+y_{r_1,\dots,r_k}^{(m)}=\Big{(}\prod_{i=1}^k\mu (r_i)g(r_i)\Big{)}\sum_{\substack{d_1,\dots ,d_k\\ r_i|d_i \; (\forall i )\\ d_m=1}}\frac{\lambda_{d_1,\dots ,d_k}}{\prod_{i=1}^k\varphi (d_i)}<br />
+\end{align}と定め、<img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7B%5Cmax%20%7D%5E%7B%28m%29%7D%3D%5Csup_%7Br_1%2C%5Cdots%20%2Cr_k%7D%7Cy_%7Br_1%2C%5Cdots%20%2Cr_k%7D%5E%7B%28m%29%7D%7C" alt="y_{\max }^{(m)}=\sup_{r_1,\dots ,r_k}|y_{r_1,\dots ,r_k}^{(m)}|"/>とおく。このとき任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%7B%3E%7D0" alt="A{&gt;}0"/>に対して<br />
+\begin{align}<br />
+S_2^{(m)}(N)=&\frac{N}{\varphi (W)\log N}\sum_{r_1,\dots ,r_k}\frac{(y_{r_1, \dots ,r_k}^{(m)})^2}{\prod_{i=1}^kg(r_i)}+O\Big{(}\frac{y_{\max }^2N}{(\log N)^A}\Big{)} \\ <br />
+&{+}O\Big{(}\frac{(y_{\max }^{(m)})^2\varphi (W)^{k-2}N(\log N)^{k-2}}{W^{k-1}D_0}\Big{)}<br />
+\end{align}が成立。</p></div></p><p><u>証明</u> <img src="https://chart.apis.google.com/chart?cht=tx&chl=S_2%5E%7B%28m%29%7D%28N%29" alt="S_2^{(m)}(N)"/>にweightの定義式を代入すると和の順序交換により<br />
+\begin{align}<br />
+S_2^{(m)}(N)=\sum_{\substack{d_1,\dots ,d_k \\ e_1,\dots , e_k}}\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}\sum_{\substack{N\le n {<}2N \\ n\equiv \nu_0 \pmod{W} \\ [d_i,e_i]|n+h_i \; (\forall i)}}\chi_{\mathbb{P}}(n+h_m)<br />
+\end{align}とかける。<br />
+補題5.1のときと同様に上の和は <img src="https://chart.apis.google.com/chart?cht=tx&chl=W%2C%5Bd_1%2Ce_1%5D%20%2C%5Cdots%20%2C%5Bd_k%2Ce_k%20%5D%20" alt="W,[d_1,e_1] ,\dots ,[d_k,e_k ] "/>がpairwiseに互いに素なときのみ考えればよい。したがって補題5.1で用いた <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%27" alt="\sum&#39;"/>を流用すれば<br />
+\begin{align}<br />
+S_2^{(m)}=\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k}}{{\sum}'}\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}\sum_{\substack{N\le n {<}2N \\ n\equiv \nu_0 \pmod{W} \\ [d_i,e_i]|n+h_i \; (\forall i)}}\chi_{\mathbb{P}}(n+h_m)\tag{13}<br />
+\end{align}とかける。ここでさらに場合分けをする。</p><p>(場合分け1) <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_m%7B%3E%7D1" alt="d_m{&gt;}1"/>もしくは <img src="https://chart.apis.google.com/chart?cht=tx&chl=e_m%7B%3E%7D1" alt="e_m{&gt;}1"/>のときを考える。まず仮定1より<img src="https://chart.apis.google.com/chart?cht=tx&chl=d_m%2Ce_m%7B%3C%7DR%7B%3C%7DN" alt="d_m,e_m{&lt;}R{&lt;}N"/>のときのみ考えればよいことに注意する。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_m%2Ce_m%20%5D%20%7B%3E%7D1" alt="[d_m,e_m ] {&gt;}1"/>でありさらに和の条件より <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_m%2Ce_m%5D%20%7Cn%2Bh_m" alt="[d_m,e_m] |n+h_m"/>である。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_m" alt="n+h_m"/>が素数であるためには <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_m%2Ce_m%20%5D%20" alt="[d_m,e_m ] "/>が素数になりかつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_m%2Ce_m%5D%20%3Dn%2Bh_m" alt="[d_m,e_m] =n+h_m"/>になる必要がある。しかし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_m%2Ce_m%5D%20" alt="[d_m,e_m] "/>が素数なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_m%2Ce_m%20%5D%20%3Dd_m" alt="[d_m,e_m ] =d_m"/>か <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Bd_m%2Ce_m%20%5D%20%3De_m" alt="[d_m,e_m ] =e_m"/>のいずれかが成り立つ。したがって(13)の和の条件より<br />
+\begin{align}<br />
+[d_m,e_m ] =d_m\; \mathrm{or} \; e_m < R < N \le n+h_m<br />
+\end{align}となり <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_m" alt="n+h_m"/>は素数にはなりえないことがわかる。したがってこの時は(13)の中身の和は0になる。</p><p>(場合分け2) <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_m%3De_m%3D1" alt="d_m=e_m=1"/>のときを考える。このとき(13)の和の <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>は連立合同方程式<br />
+\begin{align}<br />
+\begin{cases}<br />
+\quad \; \;n&\equiv \nu_0 &&\pmod{W} \\<br />
+n+h_1 &\equiv 0 &&\pmod{[d_1,e_1]}\\<br />
+& \vdots \\<br />
+n+h_k &\equiv 0 &&\pmod{[d_k,e_k]}<br />
+\end{cases}\tag{14}<br />
+\end{align}のmod <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3DW%5Cprod_%7Bi%3D1%7D%5Ek%5Bd_i%2Ce_i%5D%20" alt="q=W\prod_{i=1}^k[d_i,e_i] "/>での解を走る。以下背理法によって <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>が(14)の解ならば <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_m" alt="n+h_m"/>と <img src="https://chart.apis.google.com/chart?cht=tx&chl=q%3DW%5Cprod_%7Bi%3D1%7D%5Em%5Bd_i%2Ce_i%5D" alt="q=W\prod_{i=1}^m[d_i,e_i]"/>は互いに素であることを示す。素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7C%28n%2Bh_m%2Cq%29" alt="p|(n+h_m,q)"/>となっていると仮定する。もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%5Cle%20D_0" alt="p\le D_0"/>であるなら <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7CW" alt="p|W"/>であるから(14)より<br />
+\begin{align}<br />
+n+h_m\equiv 0 \; , \; n\equiv \nu_0 \pmod{p}<br />
+\end{align}が成立。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu_0%2Bh_m%20%5Cequiv%200%20%5Cpmod%7Bp%7D" alt="\nu_0+h_m \equiv 0 \pmod{p}"/>となるがこれは <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cnu_0" alt="\nu_0"/>の取り方に矛盾する。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7B%3E%7DD_0" alt="p{&gt;}D_0"/>である。一方で、<img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7B%3E%7DD_0" alt="p{&gt;}D_0"/>であるなら、ある <img src="https://chart.apis.google.com/chart?cht=tx&chl=i%5Cneq%20m" alt="i\neq m"/>で <img src="https://chart.apis.google.com/chart?cht=tx&chl=%20p%7C%5Bd_i%2Ce_i%5D%20" alt=" p|[d_i,e_i] "/>である。したがって(14)より<br />
+\begin{align}<br />
+n+h_m \equiv 0 \; , \; n+h_i \equiv 0 \pmod{p}<br />
+\end{align}である。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=h_m%20%5Cequiv%20h_i%20%5Cpmod%7Bp%7D" alt="h_m \equiv h_i \pmod{p}"/>となるが、<img src="https://chart.apis.google.com/chart?cht=tx&chl=D_0" alt="D_0"/>の定義よりこの合同式は <img src="https://chart.apis.google.com/chart?cht=tx&chl=N" alt="N"/>を十分大きくとれば成立しないことがわかる。以上より <img src="https://chart.apis.google.com/chart?cht=tx&chl=p%7C%28n%2Bh_m%2Cq%29" alt="p|(n+h_m,q)"/>となる素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>は存在しない。したがってこの二つは互いに素である。さて(14)の解 <img src="https://chart.apis.google.com/chart?cht=tx&chl=n" alt="n"/>は <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>を法として一意に定まる。その解を <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%20%5Cpmod%7Bq%7D" alt="a \pmod{q}"/>とすると(13)の中身の和は<br />
+\begin{align}<br />
+\sum_{\substack{N \le n {<} 2N \\ n \equiv a \pmod{q}}}\chi_{\mathbb{P}}(n+h_m)<br />
+\end{align}となる。この和を <img src="https://chart.apis.google.com/chart?cht=tx&chl=n%2Bh_m%3Dn" alt="n+h_m=n"/>と置きなおすと<br />
+\begin{align}<br />
+=\sum_{\substack{N\le n-h_m {<} 2N\\ n \equiv a+h_m \pmod{q}}}\chi_{\mathbb{P}}(n)<br />
+\end{align}となる。ここで先の議論より <img src="https://chart.apis.google.com/chart?cht=tx&chl=a%27%3Da%2Bh_m" alt="a&#39;=a+h_m"/>とおけばこれは <img src="https://chart.apis.google.com/chart?cht=tx&chl=q" alt="q"/>と互いに素な数である。したがって上の和は<br />
+\begin{align}<br />
+=\sum_{\substack{N \le n {<} 2N \\ n \equiv a' \pmod{q}}}\chi_{\mathbb{P}}(n)+O(1)\tag{15}<br />
+\end{align}となる。ここで素数の分布レベルの観点から(15)の和を見積もる。<br />
+\begin{align}<br />
+&\sum_{\substack{N \le n {<} 2N \\ n \equiv a' \pmod{q}}}\chi_{\mathbb{P}}(n)<br />
+{-}\frac{1}{\varphi (q)}\sum_{N\le n {<}2N}\chi_{\mathbb{P}}(n) \\<br />
+&\le \sup_{(a,q)=1}\Big{|}\sum_{\substack{N \le n {<} 2N \\ n \equiv a \pmod{q}}}\chi_{\mathbb{P}}(n)<br />
+{-}\frac{1}{\varphi (q)}\sum_{N\le n {<}2N}\chi_{\mathbb{P}}(n) \Big{|}<br />
+\end{align}である。したがって(15)の <img src="https://chart.apis.google.com/chart?cht=tx&chl=O%281%29" alt="O(1)"/>も考慮して<br />
+\begin{align}<br />
+&X_N=\sum_{N\le n {<}2N}\chi_{\mathbb{P}}(n) \\<br />
+&E(N,q)=1+\sup_{(a,q)=1}\Big{|}\sum_{\substack{N \le n {<} 2N \\ n \equiv a \pmod{q}}}\chi_{\mathbb{P}}(n)<br />
+{-}\frac{1}{\varphi (q)}\sum_{N\le n {<}2N}\chi_{\mathbb{P}}(n) \Big{|}<br />
+\end{align}とおけば(13)の中身の和は<br />
+\begin{align}<br />
+=\sum_{\substack{N \le n {<} 2N \\ n \equiv a \pmod{q}}}\chi_{\mathbb{P}}(n+h_m)=\frac{X_N}{\varphi (q)}+O(E(N,q))<br />
+\end{align}と見積もれる。</p><p>以上より(13)は<br />
+\begin{align}<br />
+S_2^{(m)}=&\frac{X_N}{\varphi (W)}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k \\ d_m=e_m=1}}{{\sum}'}\frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^k\varphi ([d_i,e_i])} \\<br />
+&{+}O\Big{(}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k \\ d_m=e_m=1}}{{\sum}'}|\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}|E(N,q)| \Big{)} \tag{16}<br />
+\end{align}と見積もれる。<br />
+そこでまずは素数の分布レベル <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta" alt="\theta"/>を用いて(16)の誤差項から評価する。<br />
+\begin{align}<br />
+d=\prod_{i=1}^kd_i \; , \; e=\prod_{i=1}^ke_i<br />
+\end{align}とおくと(16)の誤差項は仮定1から仮定3より<br />
+\begin{align}<br />
+\ll \lambda_{\max }^2\sum_{\substack{d_1,\dots ,d_k \\ e_1 ,\dots e_k \\d,e {<}R \\ q:\mathrm{square}\; \mathrm{free}}}E(N,q)<br />
+=\lambda_{\max }^2\sum_{\substack{d_1,\dots ,d_k \\ e_1 ,\dots e_k \\q {<}WR^2 \\ q:\mathrm{square} \; \mathrm{free}}}E(N,q)\tag{17}<br />
+\end{align}と評価できる。<br />
+ここで固定したsquare freeな自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>を二つの自然数<img src="https://chart.apis.google.com/chart?cht=tx&chl=a%2Cb" alt="a,b"/>をもちいて <img src="https://chart.apis.google.com/chart?cht=tx&chl=r%3D%5Ba%2Cb%5D%20" alt="r=[a,b] "/>と表す方法の数について考える。集合 <img src="https://chart.apis.google.com/chart?cht=tx&chl=X%2CY" alt="X,Y"/>を<br />
+\begin{align}<br />
+&X=\{ (a,b) | ab=r, a,b:\mathrm{square} \; \mathrm{free}\}\\<br />
+&Y=\{(a,b)| [a,b] =r \}<br />
+\end{align}とおく。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=X%2CY" alt="X,Y"/>は有限集合だから <img src="https://chart.apis.google.com/chart?cht=tx&chl=X" alt="X"/>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=Y" alt="Y"/>へ全射が存在すれば<br />
+\begin{align}<br />
+\sum_{\substack{a,b \\ [a,b]=r}}1 \le \sum_{\substack{a,b \\ ab=r}}1\tag{18}<br />
+\end{align}が任意のsquare freeな <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>に対して言える。したがってそのような全射の存在を示す。<a href="#f-3f1817d2" name="fn-3f1817d2" title="以下の議論で最大公約数の記号 [tex:(a,b)]と集合の元としての記号 [tex:(a,b)]が乱立してるので注意。議論を追えば混乱はないと思います。">*1</a><br />
+<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cb%29%5Cin%20X" alt="(a,b)\in X"/>に対して<img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%28a%2Cb%29%2Cb%29%5Cin%20Y" alt="(a(a,b),b)\in Y"/>となり、この対応が <img src="https://chart.apis.google.com/chart?cht=tx&chl=X" alt="X"/>から <img src="https://chart.apis.google.com/chart?cht=tx&chl=Y" alt="Y"/>への全射を与えることを示す。square freeな自然数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>と素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対して<br />
+\begin{align}<br />
+\varepsilon_p(a)=<br />
+\begin{cases}<br />
+1 \quad (p|a) \\<br />
+0 \quad (p\not{|}a)<br />
+\end{cases}<br />
+\end{align}とおくと<br />
+\begin{align}<br />
+a=\prod_{p:\mathrm{素数}}p^{\varepsilon_p(a)}\; , \; b=\prod_{p:\mathrm{素数}}p^{\varepsilon_p(b)}<br />
+\end{align}となりさらに<br />
+\begin{align}<br />
+(a,b)=\prod_{p:\mathrm{素数}}p^{\min \{\varepsilon_p(a),\varepsilon_p(b) \} }<br />
+\end{align}とあらせる。<br />
+\begin{align}<br />
+[a(a,b),b]=\frac{ab(a,b)}{(a(a,b),b)}<br />
+\end{align}である。ここで上の最大公約数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cb%29" alt="(a,b)"/>の式より<br />
+\begin{align}<br />
+(a(a,b),b)=\prod_{p:\mathrm{素数}}p^{\min \{ \varepsilon_p(a) +\min \{\varepsilon_p(a) ,\varepsilon_p(b) \} ,\varepsilon_p(b)\}}<br />
+\end{align}と表せる。しかし <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cvarepsilon_p%28a%29%2C%5Cvarepsilon_p%28b%29%3D0" alt="\varepsilon_p(a),\varepsilon_p(b)=0"/> or 1の4通りの場合分けすれば簡単に<br />
+\begin{align}<br />
+\min \{ \varepsilon_p(a) +\min \{\varepsilon_p(a) ,\varepsilon_p(b) \} ,\varepsilon_p(b)\}<br />
+=\min \{\varepsilon_p(a) ,\varepsilon_p(b) \}<br />
+\end{align}が示せるので <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cb%29%3D%28a%28a%2Cb%29%2Cb%29" alt="(a,b)=(a(a,b),b)"/>となり<br />
+\begin{align}<br />
+[a(a,b),b]=ab=r<br />
+\end{align}が言える。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%28a%2Cb%29%2Cb%29%5Cin%20Y" alt="(a(a,b),b)\in Y"/>である。一方全射性は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cb%29%5Cin%20Y" alt="(a,b)\in Y"/>なら <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2F%28a%2Cb%29%2Cb%29" alt="(a/(a,b),b)"/>が<br />
+\begin{align}<br />
+\frac{a}{(a,b)}b =[a,b] =r<br />
+\end{align}となることからいえる。以上よりsquare freeな <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>に対して(18)が成り立つことがわかった。<br />
+さて(17)の和の評価であるが、square freeな <img src="https://chart.apis.google.com/chart?cht=tx&chl=r%7B%3C%7DWR%5E2" alt="r{&lt;}WR^2"/>が和の中に現れる回数を上から見積もる。<img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=W" alt="W"/>の倍数でないなら0であり <img src="https://chart.apis.google.com/chart?cht=tx&chl=W" alt="W"/>の倍数なら(18)を用いて<br />
+\begin{align}<br />
+\sum_{\substack{d_1,\dots , d_k\\ e_1 , \dots , e_k \\ r=W\prod_{i=1}^k[d_i,e_i]}}1<br />
+&= \sum_{\substack{r_1,\dots , r_k \\ r/W=r_1\cdots r_k}}\sum_{\substack{d_1,\dots ,d_k \\e_1 ,\dots ,e_k \\ r_i=[d_i,e_i] \; (\forall i)}}1 \\<br />
+&\le \sum_{\substack{r_1,\dots , r_k \\ r/W=r_1\cdots r_k}}\sum_{\substack{d_1,\dots ,d_k \\e_1 ,\dots ,e_k \\ r_i=d_ie_i \; (\forall i)}}1  \\<br />
+&\le \tau_{2k}\Big{(}\frac{r}{W}\Big{)} \le \tau_{2k}(r)<br />
+\end{align}となる。したがって(17)は<br />
+\begin{align}<br />
+\ll \lambda_{\max }^2\sum_{r{<}WR^2}\mu (r)^2\tau_{2k}(r) E(N,r)<br />
+\end{align}となる。Cauchy-Schwarzの不等式よりこれは<br />
+\begin{align}<br />
+\le \lambda_{\max }^2 \Big{(}\sum_{r{<}WR^2}\mu (r)^2 \tau_{2k}(r)^2E(N,r)\Big{)}^{1/2}\Big{(}\sum_{r{<}WR^2}\mu (r)^2 E(N,r)\Big{)}^{1/2}\tag{19}<br />
+\end{align}となる。<br />
+(19)の一つ目の和を評価する。あきらかに与えられた <img src="https://chart.apis.google.com/chart?cht=tx&chl=r" alt="r"/>と互いに素な任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=a" alt="a"/>に対して<br />
+\begin{align}<br />
+0&\le \sum_{\substack{N\le n {<}2N \\n \equiv a \pmod{q}}}\chi_{\mathbb{P}}(n) \le \frac{N}{\varphi (q)} \\<br />
+0&\le \sum_{N\le n {<}2N}\chi_{\mathbb{P}}(n) \le \frac{N}{\varphi (q)}<br />
+\end{align}であるから <img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28N%2Cq%29%5Cll%20N%2F%5Cvarphi%20%28q%29" alt="E(N,q)\ll N/\varphi (q)"/>が言える。したがって(19)の一つ目の和は<br />
+\begin{align}<br />
+&\ll N^{1/2}\Big{(}\sum_{r{<}WR^2}\frac{\mu (r)^2\tau_{2k}(r)^2}{\varphi (r)} \Big{)}^{1/2} \\<br />
+&\ll N^{1/2}(\log WR^2)^{2k} \ll N^{1/2}(\log N)^{2k} <br />
+\end{align}と評価できる。<br />
+次に(19)の二つ目の和であるが、今素数の分布レベルが <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta" alt="\theta"/>であるから任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%3E0" alt="A&gt;0"/>に対して<br />
+\begin{align}<br />
+\sum_{q\le x^{\theta }}\sup_{(a,q)=1}\Big{|}\pi (x;q.a)-\frac{\pi (x)}{\varphi (q)} \Big{|}\ll_A \frac{x}{(\log x)^A}<br />
+\end{align}が成立している。<img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28N%2Cq%29" alt="E(N,q)"/>は<br />
+\begin{align}<br />
+E(N,q)\ll 1&+\sup_{(a,q)=1}\Big{|}\pi (N;q.a)-\frac{\pi (N)}{\varphi (q)} \Big{|}\\ &+\sup_{(a,q)=1}\Big{|}\pi (2N;q.a)-\frac{\pi (2N)}{\varphi (q)} \Big{|}<br />
+\end{align}と評価でき、さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=WR%5E2%20%5Cle%20N%5E%7B%5Ctheta%20%7D%20%5Cle%20%282N%29%5E%7B%5Ctheta%7D" alt="WR^2 \le N^{\theta } \le (2N)^{\theta}"/>であるから(19)の第二項は任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%7B%3E%7D0" alt="A{&gt;}0"/>に対して<br />
+\begin{align}<br />
+\ll \frac{N^{1/2}}{(\log N)^A} <br />
+\end{align}と評価できる。<br />
+以上より(19)は任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%7B%3E%7D0" alt="A{&gt;}0"/>に対して<br />
+\begin{align}<br />
+\ll \lambda_{\max }^2 N (\log N)^{2k-A}<br />
+\end{align}となる。補題5.1で導入した <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7B%5Cmax%7D" alt="y_{\max}"/>を用いればこれは<br />
+\begin{align}<br />
+\ll y_{\max}^2N (\log N)^{4k-A}<br />
+\end{align}となる。したがって <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%7B%3E%7D4k" alt="A{&gt;}4k"/>と取り <img src="https://chart.apis.google.com/chart?cht=tx&chl=A-4k%7B%3E%7D0" alt="A-4k{&gt;}0"/>をあらためて <img src="https://chart.apis.google.com/chart?cht=tx&chl=A" alt="A"/>と置きなおせば(19)は任意の <img src="https://chart.apis.google.com/chart?cht=tx&chl=A%7B%3E%7D0" alt="A{&gt;}0"/>に対して<br />
+\begin{align}<br />
+\ll \frac{y_{\max}^2N}{(\log N)^A}\tag{20}<br />
+\end{align}と評価できる。これで(16)の誤差項の評価が得られた。<a href="#f-b3a14f2c" name="fn-b3a14f2c" title="ちなみに(19)の評価で分布レベルの議論をせずに (19)の直前の式に不等式[tex:E(N,q)\ll N/\varphi (q)]を用いて評価すると得られる評価は [tex:\ll y_{\max}^2N(\log N)^{6k}]くらい。">*2</a><br />
+次に(16)の主要項を調べる。(16)の主要項は<br />
+\begin{align}<br />
+\frac{X_N}{\varphi (W)}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k \\ d_m=e_m=1}}{{\sum}'}\frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^k\varphi ([d_i,e_i])}<br />
+\end{align}であるがこの和は仮定2より全ての <img src="https://chart.apis.google.com/chart?cht=tx&chl=d_i%2Ce_i" alt="d_i,e_i"/>がsquare freeなところだけ考えればよい。このとき <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28d_i%2Ce_i%29" alt="(d_i,e_i)"/>もsquare freeであるから、完全乗法的関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28n%29" alt="g(n)"/>を素数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=p" alt="p"/>に対しては <img src="https://chart.apis.google.com/chart?cht=tx&chl=g%28p%29%3Dp-2" alt="g(p)=p-2"/>となるものとすれば<br />
+\begin{align}<br />
+\frac{1}{\varphi ([d_i,e_i])}=\frac{1}{\varphi (d_i)\varphi (e_i)}\sum_{u_i|d_i,e_i}g(u_i)<br />
+\end{align}が成り立つ。これを代入して和の順序交換を行うと主要項は<br />
+\begin{align}<br />
+\frac{X_N}{\varphi (W)}\sum_{u_1,\dots ,u_k}\Big{(}\prod_{i=1}^k g(u_i) \Big{)}\underset{\substack{d_1, \dots ,d_k \\ e_1, \dots ,e_k \\ d_m=e_m=1 \\ u_i|d_i,e_i \; (\forall i)}}{{\sum}'}\frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^k\varphi (d_i)\varphi (e_i)}<br />
+\end{align}とかける。さらに <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%27" alt="\sum&#39;"/>を補題5.1の証明の中で行ったように <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Csum%5E%7B%5Cast%7D" alt="\sum^{\ast}"/>で書き換えれば主要項は<br />
+\begin{align}<br />
+\frac{X_N}{\varphi (W)}\sum_{u_1,\dots ,u_k}\Big{(}\prod_{i=1}^k g(u_i) \Big{)}\underset{s_{i,j} \; (1 \le i \neq j \le k)}{{\sum}^{\ast}}\Big{(}\prod_{1 \le i \neq j \le k} \mu (s_{i,j}) \Big{)} \sum_{\substack{d_1,\dots ,d_k \\ e_1,\dots ,e_k \\ d_m=e_m=1 \\ u_i|d_i, e_i \; (\forall i) \\ s_{i,j} | d_i,e_j \; (\forall i\neq j )}}\frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^k\varphi (d_i)\varphi (e_i)}\tag{21}<br />
+\end{align}となる。(21)の最後の和は補題5.1の証明で用いた <img src="https://chart.apis.google.com/chart?cht=tx&chl=a_i%2Cb_j" alt="a_i,b_j"/>を用いれば因数分解できて<br />
+\begin{align}<br />
+ \sum_{\substack{d_1,\dots ,d_k \\ e_1,\dots ,e_k \\ d_m=e_m=1 \\ u_i|d_i, e_i \; (\forall i) \\ s_{i,j} | d_i,e_j \; (\forall i\neq j )}}\frac{\lambda_{d_1,\dots ,d_k}\lambda_{e_1, \dots ,e_k}}{\prod_{i=1}^k\varphi (d_i)\varphi (e_i)}<br />
+=\Big{(}\sum_{\substack{d_1, \dots , d_k \\ a_i| d_i \; (\forall i)\\d_m=1 }}\frac{\lambda_{d_1,\dots ,d_k}}{\prod_{i=1}^k \varphi (d_i)} \Big{)} \Big{(}\sum_{\substack{e_1, \dots , e_k \\ b_j| e_j \; (\forall j) \\e_m=1}}\frac{\lambda_{e_1,\dots ,e_k}}{\prod_{i=1}^k \varphi (e_i)}\Big{)} <br />
+\end{align}とかける。そこで補題5.1の証明のように<br />
+\begin{align}<br />
+y_{r_1,\dots,r_k}^{(m)}=\Big{(}\prod_{i=1}^k\mu (r_i)g(r_i)\Big{)}\sum_{\substack{d_1,\dots ,d_k\\ r_i|d_i \; (\forall i )\\ d_m=1}}\frac{\lambda_{d_1,\dots ,d_k}}{\prod_{i=1}^k\varphi (d_i)}<br />
+\end{align}と置くとこれは仮定1から仮定3を満たし、もし <img src="https://chart.apis.google.com/chart?cht=tx&chl=r_m%5Cneq%201" alt="r_m\neq 1"/>なら明らかに <img src="https://chart.apis.google.com/chart?cht=tx&chl=y_%7Br_1%2C%5Cdots%20%2Cr_k%7D%5E%7B%28m%29%7D%3D0" alt="y_{r_1,\dots ,r_k}^{(m)}=0"/>である。(21)に代入して計算すれば<br />
+\begin{align}<br />
+\frac{X_N}{\varphi (W) }\sum_{u_1,\dots ,u_k}\Big{(}\prod_{i=1}^k\frac{\mu (u_i)^2}{g(u_i)} \Big{)}\underset{s_{i,j} \; (1 \le i \neq j \le k)}{{\sum}^{\ast}}\Big{(}\prod_{1\le i\neq j \le k}\frac{\mu (s_{i,j})}{g(s_{i,j})^2}\Big{)}y_{a_1,\dots ,a_k}^{(m)}y_{b_1,\dots ,b_k}^{(m)}<br />
+\end{align}となる。この和のうち一つでも <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28s_%7Bi%2Cj%7D%2CW%29%3E1" alt="(s_{i,j},W)&gt;1"/>となる <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D" alt="s_{i,j}"/>がある項は0になる。したがってすべての <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D" alt="s_{i,j}"/>が <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%3ED_0" alt="s_{i,j}&gt;D_0"/>もしくは <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%3D1" alt="s_{i,j}=1"/>のいずれかを満たすときのみ考えればよい。<br />
+ひとつでも <img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D%3E1" alt="s_{i,j}&gt;1"/>となるものがある項全体の影響を考える。仮定1から3より <img src="https://chart.apis.google.com/chart?cht=tx&chl=u_i%20%7B%3C%7DR%20%5C%3B%20%28%5Cforall%20i%29" alt="u_i {&lt;}R \; (\forall i)"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28u_i%2CW%29%3D1%20%5C%3B%20%28%5Cforall%20i%29" alt="(u_i,W)=1 \; (\forall i)"/>かつ <img src="https://chart.apis.google.com/chart?cht=tx&chl=u_m%3D1" alt="u_m=1"/>の部分のみ考えればよいからこの部分の影響は<br />
+\begin{align}<br />
+\le \frac{(y_{\max}^{(m)})^2X_N}{\varphi (W)} \Big{(}\sum_{\substack{u {<}R \\ (u,W)=1}}\frac{\mu (u)^2}{g(u)} \Big{)}^{k-1} \Big{(} \sum_{s{>}D_0 }\frac{\mu (s)^2}{g(s)^2} \Big{)}\Big{(} \sum_{s\ge 1} \frac{\mu (s)^2}{g(s)^2} \Big{)}^{k^2-k-1} \\<br />
+\ll \frac{(y_{\max}^{(m)})^2 \varphi (W)^{k-2}N(\log R)^{k-1}}{W^{k-1}D_0\log N}\\<br />
+\ll \frac{(y_{\max}^{(m)})^2 \varphi (W)^{k-2}N(\log N)^{k-2}}{W^{k-1}D_0}<br />
+\end{align}と評価できる。<span style="color: #ff0000">(ここの評価後で考える）</span><br />
+一方全ての<img src="https://chart.apis.google.com/chart?cht=tx&chl=s_%7Bi%2Cj%7D" alt="s_{i,j}"/>が1である項は<br />
+\begin{align}<br />
+\frac{X_N}{\varphi (W)} \sum_{u_1, \dots ,u_k}\frac{(y_{u_1,\dots ,u_k}^{(m)})^2}{\prod_{i=1}^k g(u_i)} \tag{22}<br />
+\end{align}であるが、素数定理より <img src="https://chart.apis.google.com/chart?cht=tx&chl=X_N%3DN%2F%5Clog%20N%20%2BO%28N%2F%28%5Clog%20N%29%5E2%20%29" alt="X_N=N/\log N +O(N/(\log N)^2 )"/>が得られるので(22)は<br />
+\begin{align}<br />
+\frac{N}{\varphi (W)\log N}\sum_{u_1,\dots ,u_k}\frac{(y_{u_1, \dots ,u_k}^{(m)})^2}{\prod_{i=1}^kg(u_i)}+\frac{(y_{\max}^{(m)})^2N}{\varphi (W) (\log N)^2}\Big{(}\sum_{\substack{u{<}R \\ (u,W)=1}}\frac{\mu(u)^2}{g(u)}\Big{)}^{k-1} \\<br />
+\ll \frac{(y_{\max}^{(m)})^2\varphi (W)^{k-2}N (\log R)^{k-3}}{W^{k-1}}<br />
+\end{align}となる。<span style="color: #ff0000">ここの評価後で考える。</span><br />
+以上より題意の評価が得られる。</p>
+<div class="footnote">
+<p class="footnote"><a href="#fn-3f1817d2" name="f-3f1817d2" class="footnote-number">*1</a><span class="footnote-delimiter">:</span><span class="footnote-text">以下の議論で最大公約数の記号 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cb%29" alt="(a,b)"/>と集合の元としての記号 <img src="https://chart.apis.google.com/chart?cht=tx&chl=%28a%2Cb%29" alt="(a,b)"/>が乱立してるので注意。議論を追えば混乱はないと思います。</span></p>
+<p class="footnote"><a href="#fn-b3a14f2c" name="f-b3a14f2c" class="footnote-number">*2</a><span class="footnote-delimiter">:</span><span class="footnote-text">ちなみに(19)の評価で分布レベルの議論をせずに (19)の直前の式に不等式<img src="https://chart.apis.google.com/chart?cht=tx&chl=E%28N%2Cq%29%5Cll%20N%2F%5Cvarphi%20%28q%29" alt="E(N,q)\ll N/\varphi (q)"/>を用いて評価すると得られる評価は <img src="https://chart.apis.google.com/chart?cht=tx&chl=%5Cll%20y_%7B%5Cmax%7D%5E2N%28%5Clog%20N%29%5E%7B6k%7D" alt="\ll y_{\max}^2N(\log N)^{6k}"/>くらい。</span></p>
+</div>
+-----
+  </article>
+</body>
+</html>

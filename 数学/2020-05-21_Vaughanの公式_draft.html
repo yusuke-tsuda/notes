@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaughanの公式</title>
+  <meta name="date" content="05/21/2020 20:56:52">
+  <meta name="status" content="Draft">
+  <meta name="basename" content="2020/05/21/Vaughanの公式">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.75; }
+    .meta { color: #666; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <article>
+    <header>
+      <h1>Vaughanの公式</h1>
+      <div class="meta">Date: 05/21/2020 20:56:52 | Status: Draft | Category: </div>
+    </header>
+<p>von Mangoldt関数に対するVaughanの等式と呼ばれる式を紹介します。</p>
+<ul class="table-of-contents">
+    <li><a href="#Vaughanの公式">Vaughanの公式</a></li>
+</ul><p><h3 id="Vaughanの公式">Vaughanの公式</h3>まず<img src="https://chart.apis.google.com/chart?cht=tx&chl=U%2CV%3E0" alt="U,V&gt;0"/>に対して関数 <img src="https://chart.apis.google.com/chart?cht=tx&chl=a_i%20%28n%29%20%5C%3B%20%281%5Cle%20i%20%5Cle%204%29" alt="a_i (n) \; (1\le i \le 4)"/>を<br />
+\begin{align}<br />
+&a_1 (n)=<br />
+\begin{cases}<br />
+\Lambda (n) \quad &&(n \le U) \\<br />
+0 \quad &&(n > U)<br />
+\end{cases}\\<br />
+&a_2(n)=-\sum_{\substack{mdr=n \\ m \le U \\ d \le V}}\Lambda (m) \mu (d) \\<br />
+&a_3(n)=\sum_{\substack{hd=n \\ d \le V}}\mu (d)\log h \\<br />
+&a_4(n)=-\sum_{\substack{mk=n \\ m{>}U \\ k >1}}\Lambda (m) \Big{(}\sum_{\substack{d|k \\ d\le V}}\mu (d) \Big{)} <br />
+\end{align}と置きます。Vaughanの公式とは次のようなものです。</p><p><div class="box"><span class="box-title">補題3(Vaughanの公式)</span><p><div class="horizontal-scroll">\begin{align}<br />
+\Lambda (n)=a_1(n)+a_2(n)+a_3(n)+a_4(n)<br />
+\end{align}</div></p></div></p>
+
+-----
+  </article>
+</body>
+</html>
