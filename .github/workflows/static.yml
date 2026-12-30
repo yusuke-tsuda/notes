@@ -1,28 +1,20 @@
-# Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -31,13 +23,70 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Build site and generate index.html
+        run: |
+          python3 - <<'EOF'
+          import html
+          import pathlib
+          import shutil
+          import urllib.parse
+
+          src_root = pathlib.Path(".")
+          out_root = pathlib.Path("_site")
+          if out_root.exists():
+              shutil.rmtree(out_root)
+          out_root.mkdir(parents=True, exist_ok=True)
+
+          # 配信対象を _site にコピー（.git / .github / _site は除外）
+          skip_dirs = {".git", ".github", "_site"}
+          for item in src_root.iterdir():
+              if item.name in skip_dirs:
+                  continue
+              dest = out_root / item.name
+              if item.is_dir():
+                  shutil.copytree(item, dest)
+              else:
+                  shutil.copy2(item, dest)
+
+          # .md 一覧を収集して index.html を生成
+          md_files = sorted(
+              p.relative_to(out_root).as_posix()
+              for p in out_root.rglob("*.md")
+          )
+
+          items = []
+          for rel in md_files:
+              encoded_href = "./" + urllib.parse.quote(rel, safe="/")
+              label = html.escape(rel)
+              items.append(f'    <li><a href="{encoded_href}">{label}</a></li>')
+
+          index_html = f"""<!doctype html>
+          <html lang="ja">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>notes</title>
+          </head>
+          <body>
+            <h1>notes</h1>
+            <ul>
+          {chr(10).join(items)}
+            </ul>
+          </body>
+          </html>
+          """
+          (out_root / "index.html").write_text(index_html, encoding="utf-8")
+          EOF
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
+          path: "_site"
+
+      - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v5
