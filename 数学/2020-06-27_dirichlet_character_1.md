@@ -253,7 +253,7 @@ Dirichlet指標に関連する数論の重要な結果のほとんどが原始�
 
 ## 原始指標の特徴付け
 
-$\chi_1$を mod $q_1$のDirichlet指標とし $q_1|q$であるとします。このとき $\chi : \mathbb{Z}\to \mathbb{C}\setminus \{ 0\}$を
+$\chi_1$を mod $q_1$のDirichlet指標とし $q_1|q$であるとします。このとき $\chi : \mathbb{Z}\to \mathbb{C}\setminus \lbrace 0\rbrace$を
 
 $$
 \chi (n)=

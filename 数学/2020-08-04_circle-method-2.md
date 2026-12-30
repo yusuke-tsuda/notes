@@ -39,7 +39,7 @@ $$
 と $s$個の $k$乗数で表す方法についてです。自然数 $n,k,s$を取り$R(n)$を
 
 $$
-R(n)=\# \{ (m_1,\dots ,m_s)\in \mathbb{N}^s | n=m_1^k+\cdots +m_s^k \}
+R(n)=\sharp \lbrace (m_1,\dots ,m_s)\in \mathbb{N}^s | n=m_1^k+\cdots +m_s^k \rbrace
 $$
 
 と定め、さらに $N=[ n^{1/k} ]$に対して
@@ -125,7 +125,7 @@ $$
 となるのでWeylの不等式を式(2)の右側の不等式を成立させながら用いることができます。したがって次は式(2)の左側の不等式を成立させるように $\alpha$の取り方を制限する必要が出てきます。これを実行するために、あらかじめ $q\le N^{\nu}$なる有理数 $a/q$で近似できる $\alpha$を除いておけば良いわけです。つまり $1\le a \le q \le N^\nu, (a,q)=1$に対して
 
 $$
-\mathfrak{M}(q,a)=\{ \alpha \; | \; |\alpha -a/q| \le N^{\nu -k} \}
+\mathfrak{M}(q,a)=\lbrace \alpha \; | \; |\alpha -a/q| \le N^{\nu -k} \rbrace
 $$
 
 と定めて $\alpha \not \in \mathfrak{M}(q,a) \; (\forall a,q)$とすると式(3)の不等式の下で
@@ -145,7 +145,7 @@ $\alpha \not \in \mathfrak{M}(q,a) \; (\forall a,q)$ ならWeylの不等式が�
 $k\in \mathbb{N}$を固定し、$n\in \mathbb{N}$に対し $N=[n^{1/k}]$と定めます。十分小さい[^2] $\nu >0$を取り$1\le a \le q \le N^{\nu}$に対し
 
 $$
-\mathfrak{M}(q,a)=\{ \alpha \in \mathbb{R}\; | \; |\alpha -a/q | \le N^{\nu -k} \}
+\mathfrak{M}(q,a)=\lbrace \alpha \in \mathbb{R}\; | \; |\alpha -a/q | \le N^{\nu -k} \rbrace
 $$
 
 と定義すると次が成立します。

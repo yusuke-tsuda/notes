@@ -105,7 +105,7 @@ $$
 $$
 \begin{aligned}
 &S(\mathcal{A},z)=\sum_{\substack{a\in \mathcal{A} \\ (a,P(z))=1}}1 \\
-&\mathcal{A}_d =\{ a \in \mathcal{A} | a\equiv 0 \; （\mathbb{mod} \; d)\}
+&\mathcal{A}_d =\lbrace a \in \mathcal{A} | a\equiv 0 \; （\mathbb{mod} \; d)\rbrace
 \end{aligned}
 $$
 
@@ -173,7 +173,7 @@ $$
 Legendreの篩を先の素数の場合に用いてみます。つまり
 
 $$
-\mathcal{A}=\{ n\in \mathbb{N}|1\le n \le x\}
+\mathcal{A}=\lbrace n\in \mathbb{N}|1\le n \le x\rbrace
 $$
 
 の場合を計算します。応用として
@@ -205,10 +205,10 @@ $$
 **証明**
 
 $$
-{|}\mathcal{A}_d|=\sum_{0{<} k \le x/d} 1=\left[ \frac{x}{d} \right]=\frac{x}{d}+\left\{ \frac{x}{d}\right\}
+{|}\mathcal{A}_d|=\sum_{0{<} k \le x/d} 1=\left[ \frac{x}{d} \right]=\frac{x}{d}+\left\lbrace \frac{x}{d}\right\rbrace
 $$
 
-より $R_d=\{ x/d \}$に対して一つ目の等式が従う。これをLegendreの篩に代入すれば
+より $R_d=\lbrace x/d \rbrace$に対して一つ目の等式が従う。これをLegendreの篩に代入すれば
 
 $$
 \begin{aligned}
@@ -322,13 +322,13 @@ $n$が双子素数とは $n$と $n+2$の両方が素数になることを言い�
 が同値であることがわかります。ここで $z$は $n+2$が素数であるかを判定するために $\sqrt{x+2}\le z$を満たすようにとる必要があります。最後の条件は明らかに $(n(n+2),P(z))=1$と同値です。したがって $\pi_2(x)$を
 
 $$
-\pi_2(x)=\# \{ p\le x | p:\mathbf{双子素数} \}
+\pi_2(x)=\sharp \lbrace p\le x | p:\mathbf{双子素数} \rbrace
 $$
 
 とし数列 $\mathcal{A}$を
 
 $$
-\mathcal{A}=\{ n(n+2)| n \le x\}
+\mathcal{A}=\lbrace n(n+2)| n \le x\rbrace
 $$
 
 と定めれば
@@ -352,7 +352,7 @@ $$
 > $\mu (d) \neq 0$なる整数 $d$に対して
 >
 > $$
-> \rho (d)= \# \{ 1\le m \le d| m(m+2)\equiv 0 \;(\mathrm{mod}\; d) \}
+> \rho (d)= \sharp \lbrace 1\le m \le d| m(m+2)\equiv 0 \;(\mathrm{mod}\; d) \rbrace
 > $$
 >
 > とする。このとき
@@ -383,7 +383,7 @@ $$
 と書ける。ここで $r(m)$は
 
 $$
-{|}r(m)|=\left| 1- \left\{ \frac{x-m}{d} \right\} -\frac{m}{d} \right| \le 1
+{|}r(m)|=\left| 1- \left\lbrace \frac{x-m}{d} \right\rbrace -\frac{m}{d} \right| \le 1
 $$
 
 を満たす。従って
@@ -544,7 +544,7 @@ $n$と $N-n$がどちらも素数
 となることを確かめれば $N$を二つの素数の和に分解できることかどうかがわかります。従ってこの場合に篩にかける数列は
 
 $$
-\mathcal{A}=\mathcal{A}(N)=\{ n(N-n)| 1\le n\le N\}
+\mathcal{A}=\mathcal{A}(N)=\lbrace n(N-n)| 1\le n\le N\rbrace
 $$
 
 と定めます。
@@ -554,7 +554,7 @@ $$
 > $\mu(d)\neq 0$なる整数 $d$に対して乗法的関数 $\rho(d)$を
 >
 > $$
-> \rho(d)=\rho_N(d)=\# \{ 1\le m \le d| m(N-m) \equiv 0 \; (\mathrm{mod}\; d)\}
+> \rho(d)=\rho_N(d)=\sharp \lbrace 1\le m \le d| m(N-m) \equiv 0 \; (\mathrm{mod}\; d)\rbrace
 > $$
 >
 > とする。このとき
@@ -586,7 +586,7 @@ Eratosthenesの篩を用いて $n$と $N-n$が素数か判定する場合、$n,N
 が同値になります。つまり
 
 $$
-S(\mathcal{A},z)=\# \{(p,p')| N=p+p' , p,p' > z\}+O(1)
+S(\mathcal{A},z)=\sharp \lbrace(p,p')| N=p+p' , p,p' > z\rbrace+O(1)
 $$
 
 です[^10]。ここで最後の $O(1)$は $n=1$もしくは $n=N-1$のときに $(n(N-n),P(z))=1$となる可能性分の誤差です。
@@ -594,14 +594,14 @@ $$
 したがって$G(N)$を
 
 $$
-G(N)=\# \{ (p,p')| N=p+p'\}
+G(N)=\sharp \lbrace (p,p')| N=p+p'\rbrace
 $$
 
 と定めれば
 
 $$
 \begin{aligned}
-G(N)&=S(A,z)+O(1)+\# \{ (p,p')| N=p+p',p\; \mathrm{or} \; p' \le z\} \\
+G(N)&=S(A,z)+O(1)+\sharp \lbrace (p,p')| N=p+p',p\; \mathrm{or} \; p' \le z\rbrace \\
 \\
 &=S(\mathcal{A},z)+O(z) \quad (\sqrt{N}\le z < N/2)
 \end{aligned}
@@ -682,7 +682,7 @@ Goldbach予想は偶数が二つの素数の和で書けるかという予想で
 
 > **篩法の問題設定**
 >
-> $\mathcal{A}$を整数列とし $\mathcal{A}_d=\{ a\in \mathcal{A}| a\equiv 0 \; (\mathrm{mod}\; d)\}$とする。さらにある $X>0$と乗法的関数 $\rho (d)$と $|R_d| \le \rho(d)$を満たす関数 $R_d$に対して
+> $\mathcal{A}$を整数列とし $\mathcal{A}_d=\lbrace a\in \mathcal{A}| a\equiv 0 \; (\mathrm{mod}\; d)\rbrace$とする。さらにある $X>0$と乗法的関数 $\rho (d)$と $|R_d| \le \rho(d)$を満たす関数 $R_d$に対して
 >
 > $$
 > {|} \mathcal{A}_d|=\frac{\rho(d)}{d} X+R_d \quad (\mu(d) \neq 0)

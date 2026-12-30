@@ -32,7 +32,7 @@ Selbergの篩について解説します。
 $\mathcal{A}$を整数列とし
 
 $$
-\mathcal{A}_d =\{ a \in \mathcal{A} \; | \; a \equiv 0 \; (\text{mod} \; d ) \}
+\mathcal{A}_d =\lbrace a \in \mathcal{A} \; | \; a \equiv 0 \; (\text{mod} \; d ) \rbrace
 $$
 
 とします。さらにパラメータ $z \ge 2$に対し
@@ -41,7 +41,7 @@ $$
 P(z) = \prod_{ p < z } p \quad (p \text{は素数})
 $$
 
-とし $S(\mathcal{A}, z) = \# \{ a \in \mathcal{A} \; | \; (a,P(z))=1 \}$とします。
+とし $S(\mathcal{A}, z) = \sharp \lbrace a \in \mathcal{A} \; | \; (a,P(z))=1 \rbrace$とします。
 
 目標は $S(\mathcal{A},z)$の評価です。今回はSelbergによって導入された $S(\mathcal{A},z)$の上からの評価の方法を紹介します。
 
@@ -256,7 +256,7 @@ $$
 Selbergの篩の応用として(ちょっと一般化して)正整数 $a$に対して
 
 $$
-\pi_{2a}(x)= \# \{ p\le x-2a \; | \; p+2a : \text{素数} \}
+\pi_{2a}(x)= \sharp \lbrace p\le x-2a \; | \; p+2a : \text{素数} \rbrace
 $$
 
 の上からの評価を計算してみます[^1]。もちろん $a=1$の場合が双子素数問題に対応します。
@@ -310,7 +310,7 @@ Hardy-Littlewood予想を鑑みるとこれはOrder不等式としては最良�
 Theorem4を証明するために
 
 $$
-\mathcal{A} = \{ n(n+2a) \; | \; n \le x -2a \}
+\mathcal{A} = \lbrace n(n+2a) \; | \; n \le x -2a \rbrace
 $$
 
 とします。$2a \ge x$のとき$\pi_{2a}(x)=0$よりTheorem4は自明なので $2a < x$とします。$z\le x$ に対して $S(\mathcal{A},z)$で数えられる元は $n,n+2a$のどちらも $z$より大きい素数になるものを含むので

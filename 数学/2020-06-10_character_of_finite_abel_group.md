@@ -44,7 +44,7 @@ source_basename: "character_of_finite_abel_group"
 
 ## 指標の定義
 
-有限アーベル群 $G$に対し、$G$から 乗法群$\mathbb{C}^{\times}=\mathbb{C}\setminus \{ 0\}$への準同型
+有限アーベル群 $G$に対し、$G$から 乗法群$\mathbb{C}^{\times}=\mathbb{C}\setminus \lbrace 0\rbrace$への準同型
 
 $$
 \chi : G \to \mathbb{C}^{\times}
@@ -68,7 +68,7 @@ $$
 >
 > が成り立つ。つまり $\chi$の像は1の $n$乗根。
 
-**証明** $g\in G$に対して、$g$が生成する部分群 $\langle g \rangle = \{ 1, g , g^2 ,\dots \}$を考える。$| \langle g \rangle|=m$とすると $g^m=1$であり、Lagrangeの定理により $m|n$がわかる。したがって
+**証明** $g\in G$に対して、$g$が生成する部分群 $\langle g \rangle = \lbrace 1, g , g^2 ,\dots \rbrace$を考える。$| \langle g \rangle|=m$とすると $g^m=1$であり、Lagrangeの定理により $m|n$がわかる。したがって
 
 $$
 g^n=(g^{m})^{n/m} =1
@@ -227,7 +227,7 @@ $$
 
 ($\rho$が準同型であること) 自明である。
 
-($\rho$が単射であること) $\; \mathrm{ker}(\rho )=\{ \mathrm{自明な指標} \}$であることを示せばよい。もし $\chi_1,\chi_2$のどちらも自明な指標であるなら任意の $g_1 \in G_1, g_2 \in G_2$に対して
+($\rho$が単射であること) $\; \mathrm{ker}(\rho )=\lbrace \mathrm{自明な指標} \rbrace$であることを示せばよい。もし $\chi_1,\chi_2$のどちらも自明な指標であるなら任意の $g_1 \in G_1, g_2 \in G_2$に対して
 
 $$
 \chi (g_1, g_2) = \chi (g_1,1) \chi (1, g_2)= \chi_1(g_1) \chi_2 (g_2) =1
@@ -376,7 +376,7 @@ $$
 \rho_g (\tilde{\chi})=\tilde{\chi} (g)=\chi (g) \neq 1
 $$
 
-となるから式(2)が示された。式(2)の対偶を取れば $\mathrm{ker}(\rho )=\{ 1 \}$であることがわかる。したがって $\rho$は単射である。
+となるから式(2)が示された。式(2)の対偶を取れば $\mathrm{ker}(\rho )=\lbrace 1 \rbrace$であることがわかる。したがって $\rho$は単射である。
 以上より $\rho$が同型写像であることが示された。(QED)
 
 Lem9より二つ目のタイプの指標の和を計算できます。
@@ -459,7 +459,7 @@ $$
 
 $$
 \begin{array}{cccc}
-\rho_1(\chi) \; : &(\mathbb{Z}/q\mathbb{Z})^{\times} & \longrightarrow & \mathbb{C}\ \setminus \{ 0\} \\
+\rho_1(\chi) \; : &(\mathbb{Z}/q\mathbb{Z})^{\times} & \longrightarrow & \mathbb{C}\ \setminus \lbrace 0\rbrace \\
 & (n+q\mathbb{Z}) &\longmapsto &\chi \circ \rho^{\ast} (n+q\mathbb{Z})\end{array}
 $$
 

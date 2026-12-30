@@ -17,7 +17,7 @@ Maynardの論文「*Small gaps between primes*」の§5を読んでいきます�
 
 ## Notationと復習
 
-$H=\{h_1, \dots , h_k\}$は固定されたadmissible setであるとします。
+$H=\lbrace h_1, \dots , h_k\rbrace$は固定されたadmissible setであるとします。
 LandauのBig-O記法及びSmall-O記法、Vinogradov記号は全て$N\to \infty$で成立するものとし、オーダー定数の$k$依存は明記しません。各々の記号については、
 
 - $\varphi (n)$はEulerのトーシェント関数

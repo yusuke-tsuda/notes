@@ -174,7 +174,7 @@ Theorem2の証明に向けて二つ補題を用意します。
 **証明** 求める方程式の解の個数は
 
 $$
-\pi_a(n) = \{ p\le n-a \; | \; p+a : \text{素数} \}
+\pi_a(n) = \lbrace p\le n-a \; | \; p+a : \text{素数} \rbrace
 $$
 
 と書ける。$a$が奇数のときは $p=2$しかあり得ないので所望の評価は自明である。 $a$が偶数のとき[Selbergの篩 - プライムス](2024-01-21_Selberg_sieve.md#双子素数への応用)のTheorem4から
@@ -295,9 +295,9 @@ $$
 
 $$
 \begin{aligned}
-&A=\{ b_i\; {|} \; b_i \le (1-c_3)\log n \} \\
-&B= \{ b_i \; {|} \; (1-c_3)\log n \le b_i \le (1+c_3)\log n \} \\
-&C= \{ b_i \; {|} \; b_i > (1+c_3)\log n \}
+&A=\lbrace b_i\; {|} \; b_i \le (1-c_3)\log n \rbrace \\
+&B= \lbrace b_i \; {|} \; (1-c_3)\log n \le b_i \le (1+c_3)\log n \rbrace \\
+&C= \lbrace b_i \; {|} \; b_i > (1+c_3)\log n \rbrace
 \end{aligned}
 $$
 

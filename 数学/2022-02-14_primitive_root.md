@@ -47,13 +47,13 @@ source_basename: "primitive_root"
 **証明** 乗法群 $(\mathbb{Z}/m\mathbb{Z} )^{\times}$の元を
 
 $$
-(\mathbb{Z}/p\mathbb{Z} )^{\times}=\{ r_1, \dots , r_{\varphi (m)} \}
+(\mathbb{Z}/p\mathbb{Z} )^{\times}=\lbrace r_1, \dots , r_{\varphi (m)} \rbrace
 $$
 
 と羅列しておく。このとき $(a,m)=1$から
 
 $$
-(\mathbb{Z}/p\mathbb{Z} )^{\times}= \{ ar_1, \dots , ar_{\varphi (m)} \}
+(\mathbb{Z}/p\mathbb{Z} )^{\times}= \lbrace ar_1, \dots , ar_{\varphi (m)} \rbrace
 $$
 
 が成立する。したがって両方の成分をすべて掛け合わせると
@@ -211,7 +211,7 @@ $$
 **証明** mod $p$の位数として取りうる値の集合を
 
 $$
-\left\{ \mathrm{ord}_m(a) | a \in ( \mathbb{Z}/p \mathbb{Z} )^{\times} \right\} =\{ \delta_1, \dots , \delta_r \}
+\left\lbrace \mathrm{ord}_m(a) | a \in ( \mathbb{Z}/p \mathbb{Z} )^{\times} \right\rbrace =\lbrace \delta_1, \dots , \delta_r \rbrace
 $$
 
 と書くことにする。さらに $\tau =[ \delta_1, \delta_2 ,\dots , \delta_r]$と定め

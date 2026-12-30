@@ -261,7 +261,7 @@ $g(p)$の上からの評価を得るためにProposition 6を応用します。�
 
 $$
 \begin{aligned}
-&\{ 1\le a \le H: a \text{はmod}\; p \text{の原始根} \} \\
+&\lbrace 1\le a \le H: a \text{はmod}\; p \text{の原始根} \rbrace \\
 &=\sum_{1\le a \le H}\sum_{d|p-1} \frac{\mu(d)}{d} \sum_{\substack{\chi \; (\text{mod}\; p) \\ \chi^d =\chi_0}}\chi(a) \\
 &=\sum_{d|p-1}\frac{\mu(d)}{d}\sum_{1\le a\le H}\chi_0(a) \\
 &\quad +\sum_{d|p-1} \frac{\mu(d)}{d} \sum_{\substack{\chi \neq \chi_0  \\
@@ -287,7 +287,7 @@ $$
 
 $$
 \begin{aligned}
-&\{ 1\le a \le H: a \text{はmod}\; p \text{の原始根} \} \\
+&\lbrace 1\le a \le H: a \text{はmod}\; p \text{の原始根} \rbrace \\
 &= \sum_{d|p-1}\frac{\mu(d)}{d}\sum_{1\le a\le H}\chi_0(a) +O\left(p^{1/2+\varepsilon/2} \right) \\
 &=\frac{\phi(p-1)}{p-1}H+O\left(p^{1/2+\varepsilon/2} \right)
 \end{aligned}

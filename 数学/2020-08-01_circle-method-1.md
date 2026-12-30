@@ -86,7 +86,7 @@ $g(k)$を求める問題と関連して $G(k)$を
 Waringの問題について考えるために関連する関数 $R(n)=R(n;k,s)$を、自然数 $k,s$に対して
 
 $$
-R(n)=\# \{(m_1,\dots ,m_s)\in \mathbb{N}^s| n=m_1^k+\cdots +m_s^k \}
+R(n)=\sharp \lbrace(m_1,\dots ,m_s)\in \mathbb{N}^s| n=m_1^k+\cdots +m_s^k \rbrace
 $$
 
 と定義します。$R(n)$は $n$を $s$個の $k$乗数の和として書く方法の数を表しています。もし仮に $s>2^k$に対して
@@ -115,7 +115,7 @@ $$
 > が成り立つ。ここで
 >
 > $$
-> R_N(m)=\# \{ (m_1,\dots ,m_k) | m =m_1^k+\dots + m_s^k, m_i \le N (\forall i ) \}
+> R_N(m)=\sharp \lbrace (m_1,\dots ,m_k) | m =m_1^k+\dots + m_s^k, m_i \le N (\forall i ) \rbrace
 > $$
 >
 > とする。
@@ -173,7 +173,7 @@ $$
 > $$
 >
 > $$
-> R(m)=\# \{(m_1,\dots ,m_s)\in \mathbb{N}^s| m=m_1^k+\cdots +m_s^k \}
+> R(m)=\sharp \lbrace(m_1,\dots ,m_s)\in \mathbb{N}^s| m=m_1^k+\cdots +m_s^k \rbrace
 > $$
 >
 > と定義する。このとき

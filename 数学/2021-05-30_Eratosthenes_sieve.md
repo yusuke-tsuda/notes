@@ -76,7 +76,7 @@ $$
 
 > **Thm C (J. Maynard, 2015)**
 >
-> $\{p_n\}_{n\ge 1}$で昇順に並べた素数全体の列とする。このとき
+> $\lbrace p_n\rbrace_{n\ge 1}$で昇順に並べた素数全体の列とする。このとき
 >
 > $$
 > \liminf_{n\to \infty} (p_{n+1}-p_n) \le 600
@@ -129,7 +129,7 @@ $$
 さらに工夫して今度はGoldbach予想について考えてみます。偶数 $N$に対して
 
 $$
-G(N)=\# \{(p,p')| p,p':\mathbf{素数}, N=p+p'\}
+G(N)=\sharp \lbrace(p,p')| p,p':\mathbf{素数}, N=p+p'\rbrace
 $$
 
 と定めます。**Eratosthenesの篩を用いることで機械的に $G(N)$の値を求めることができます**。具体的に $G(30)$を計算してみます。

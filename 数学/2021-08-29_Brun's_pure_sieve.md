@@ -51,13 +51,13 @@ source_basename: "Brun's_pure_sieve"
 $\mathcal{A}$を任意の有限な長さの整数列とし、$z\ge 2$に対し $P(z)$を $z$以下の素数積とします。このとき
 
 $$
-S(\mathcal{A},z)=\# \{ a \in \mathcal{A} | (a,P(z))=1\}
+S(\mathcal{A},z)=\sharp \lbrace a \in \mathcal{A} | (a,P(z))=1\rbrace
 $$
 
 を評価することが篩法の目標です。$S(\mathcal{A},z)$が双子素数問題などに関わる様子は[以前の記事](2021-07-09_Sieve_of_Legendre.md)で紹介しました。Legendreの篩とは$d|P(z)$に対して
 
 $$
-\mathcal{A}_d=\{ a\in \mathcal{A}| a \equiv 0 \; (\mathrm{mod} \; d) \}
+\mathcal{A}_d=\lbrace a\in \mathcal{A}| a \equiv 0 \; (\mathrm{mod} \; d) \rbrace
 $$
 
 とすると
@@ -432,13 +432,13 @@ $$
 [Legendreの篩と篩法入門 - プライムス](2021-07-09_Sieve_of_Legendre.md)で考えたように双子素数の個数
 
 $$
-\pi_2(x)=\# \{ p\le x | p+2 :\mathrm{素数} \}
+\pi_2(x)=\sharp \lbrace p\le x | p+2 :\mathrm{素数} \rbrace
 $$
 
 の評価を与えるためには
 
 $$
-\mathcal{A} = \{ n(n+2) |n\le x \}
+\mathcal{A} = \lbrace n(n+2) |n\le x \rbrace
 $$
 
 と定めます。必要な条件が成立することを補題としてまとめておきましょう。
@@ -678,13 +678,13 @@ $$
 $\mathcal{A}$を前節と少しだけ変えて
 
 $$
-\mathcal{A}=\{ n(n+2) | x< n \le 2x \}
+\mathcal{A}=\lbrace n(n+2) | x< n \le 2x \rbrace
 $$
 
 としておきます。この $\mathcal{A}$に対してもLemma8と同様なことが成立します。したがってTheorem10も全く同様に成立します。このとき $S(\mathcal{A},z)$は
 
 $$
-S(\mathcal{A},z)=\# \{ x < n \le 2x  | (n(n+2),P(z) )=1 \}
+S(\mathcal{A},z)=\sharp \lbrace x < n \le 2x  | (n(n+2),P(z) )=1 \rbrace
 $$
 
 と定義されます。もし $n$が $S(\mathcal{A},z)$で数えられる自然数だったとすると、定義から明らかに
@@ -760,7 +760,7 @@ Corollary11が $S(\mathcal{A},z)$の上からの評価から得られる結果�
 4~6節を飛ばした人に向けて改めて記号を定義します。まず数列 $\mathcal{A}$を
 
 $$
-\mathcal{A}=\{ n(n+2)| n \le x \}
+\mathcal{A}=\lbrace n(n+2)| n \le x \rbrace
 $$
 
 と置きます。この数列に対して次が成立します。
@@ -777,7 +777,7 @@ $$
 > \end{cases}
 > $$
 >
-> に対して成立する。さらに $\pi_2(x)=\# \{ p\le x | p+2 :\mathrm{素数} \}$とすると $2\le z\le x$に対して
+> に対して成立する。さらに $\pi_2(x)=\sharp \lbrace p\le x | p+2 :\mathrm{素数} \rbrace$とすると $2\le z\le x$に対して
 >
 > $$
 > \pi_2(x) \le S(\mathcal{A},z) +z

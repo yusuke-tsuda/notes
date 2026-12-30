@@ -194,25 +194,25 @@ $$
 
 $$
 \ll \frac{x^2}{H|2+i(\gamma -\gamma')|}
-\ll \min\Big\{{} \frac{x^2}{H}, \frac{x^2}{|\gamma -\gamma'|}\Big{\}}
+\ll \min\Big\lbrace{} \frac{x^2}{H}, \frac{x^2}{|\gamma -\gamma'|}\Big{\rbrace}
 $$
 
 と計算できる[^1]。$\gamma =\gamma'$となる部分の影響は $O(x)$程度なので主張の評価を示すためには
 
 $$
-\frac{1}{(x/H)}\sum_{0 {<} \gamma \neq \gamma' {<}x}\frac{1}{\gamma \gamma'}\min\Big\{{} \frac{x^2}{H}, \frac{x^2}{|\gamma -\gamma'|}\Big{\}} \ll x(\log (H+1))^4
+\frac{1}{(x/H)}\sum_{0 {<} \gamma \neq \gamma' {<}x}\frac{1}{\gamma \gamma'}\min\Big\lbrace{} \frac{x^2}{H}, \frac{x^2}{|\gamma -\gamma'|}\Big{\rbrace} \ll x(\log (H+1))^4
 $$
 
 示せばよい。これは整理すると
 
 $$
-\sum_{0 {<} \gamma \neq \gamma' {<}x}\frac{1}{\gamma \gamma'}\min\Big\{{} 1, \frac{H}{|\gamma -\gamma'|}\Big{\}} \ll (\log (H+1))^4
+\sum_{0 {<} \gamma \neq \gamma' {<}x}\frac{1}{\gamma \gamma'}\min\Big\lbrace{} 1, \frac{H}{|\gamma -\gamma'|}\Big{\rbrace} \ll (\log (H+1))^4
 $$
 
 となるが、和を$\gamma < \gamma '$と $\gamma >\gamma'$の二つに分けるとどちらも同様に評価できる。したがって主定理の主張は
 
 $$
-\sum_{0{<} \gamma {<} \gamma' {<} x}\frac{1}{\gamma \gamma'}\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}} \ll (\log (H+1))^4
+\sum_{0{<} \gamma {<} \gamma' {<} x}\frac{1}{\gamma \gamma'}\min\Big\lbrace{} 1, \frac{H}{\gamma' -\gamma}\Big{\rbrace} \ll (\log (H+1))^4
 $$
 
 （式3）
@@ -228,7 +228,7 @@ $$
 (場合分け1の評価) 場合分け1のとき
 
 $$
-\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=1
+\min\Big\lbrace{} 1, \frac{H}{\gamma' -\gamma}\Big{\rbrace}=1
 $$
 
 であるから、式(3)の和の場合分け1の部分は補題1より
@@ -248,7 +248,7 @@ $$
 であるから $\gamma {<} \gamma' /2$となる。このとき
 
 $$
-\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=\frac{H}{\gamma'- \gamma }\le \frac{H}{(\gamma'/2)}
+\min\Big\lbrace{} 1, \frac{H}{\gamma' -\gamma}\Big{\rbrace}=\frac{H}{\gamma'- \gamma }\le \frac{H}{(\gamma'/2)}
 $$
 
 であるから式(3)の和の場合分け2の部分は補題2より
@@ -262,7 +262,7 @@ $$
 (場合分け3の評価) 場合分け3の条件より
 
 $$
-\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=1
+\min\Big\lbrace{} 1, \frac{H}{\gamma' -\gamma}\Big{\rbrace}=1
 $$
 
 であるから式(3)の和の場合分け3の部分は補題2と補題3より
@@ -276,7 +276,7 @@ $$
 (場合分け4の評価) 場合分け4の条件より
 
 $$
-\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=\frac{H}{\gamma' -\gamma}
+\min\Big\lbrace{} 1, \frac{H}{\gamma' -\gamma}\Big{\rbrace}=\frac{H}{\gamma' -\gamma}
 $$
 
 である。したがって式(3)の和の場合分け4の部分は
@@ -293,7 +293,7 @@ $$
 (場合分け5の評価) 場合分け5の条件より $\gamma {<} \gamma'/2$であるから
 
 $$
-\min\Big\{{} 1, \frac{H}{\gamma' -\gamma}\Big{\}}=\frac{H}{\gamma' -\gamma} \le \frac{H}{(\gamma'/2)}
+\min\Big\lbrace{} 1, \frac{H}{\gamma' -\gamma}\Big{\rbrace}=\frac{H}{\gamma' -\gamma} \le \frac{H}{(\gamma'/2)}
 $$
 
 となる。したがって式(3)の和の場合分け5の部分は補題2より

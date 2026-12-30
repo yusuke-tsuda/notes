@@ -45,7 +45,7 @@ $$
 $$
 \begin{aligned}
 &f( \alpha )= \sum_{m=1}^N e(\alpha m^k) \\
-&R(n)=\{  (m_1,\dots ,m_s ) | n=m_1^k +\cdots +m_s^k \}
+&R(n)=\lbrace  (m_1,\dots ,m_s ) | n=m_1^k +\cdots +m_s^k \rbrace
 \end{aligned}
 $$
 
@@ -61,7 +61,7 @@ $$
  十分小さい $\nu >0$を取り $1 \le a \le q \le N^{\nu}$に対して
 
 $$
-\mathfrak{M}(q,a) = \{ \alpha \; | \; |\alpha - a/q | \le N^{\nu -k} \}
+\mathfrak{M}(q,a) = \lbrace \alpha \; | \; |\alpha - a/q | \le N^{\nu -k} \rbrace
 $$
 
 と定め、$\mathfrak{M}(q,a)$の和集合 $\mathfrak{M}$ をMojor arcと定義しました。このとき次が成立することを証明しました。
@@ -396,7 +396,7 @@ $$
 > に対して
 >
 > $$
-> v(\beta )\ll \min \left\{ n^{1/k} , |\beta |^{-1/k} \right\} \quad \left( |\beta |\le \frac{1}{2} \right)
+> v(\beta )\ll \min \left\lbrace n^{1/k} , |\beta |^{-1/k} \right\rbrace \quad \left( |\beta |\le \frac{1}{2} \right)
 > $$
 >
 > が成立。
@@ -406,7 +406,7 @@ $$
 ( $n \le 1/|\beta|$のとき) このとき
 
 $$
-\min \left\{ n^{1/k} , |\beta |^{-1/k} \right\}= n^{1/k}
+\min \left\lbrace n^{1/k} , |\beta |^{-1/k} \right\rbrace= n^{1/k}
 $$
 
 であるから $v (\beta ) \ll n^{1/k}$を示せばよい。これは式(5)を用いれば
@@ -451,7 +451,7 @@ $$
 と変形できる。今、$|\beta|\le 1/2$より $\| \beta \|=|\beta|$である[^8]。したがって[指数和に関するWeylの不等式 - プライムス](2020-07-21_wyle's_inequality.md)のProp3と $|\beta|^{-1} \le n$より
 
 $$
-A_{M+1,j} \ll \min \{n, |\beta|^{-1} \} = |\beta|^{-1} \quad (j \le n)
+A_{M+1,j} \ll \min \lbrace n, |\beta|^{-1} \rbrace = |\beta|^{-1} \quad (j \le n)
 $$
 
 が成立。$c_j$が単調減少列であることに注意して $v(\beta)$の第二項は
@@ -526,8 +526,8 @@ Lem5及びLem7で得られた特異級数と特異積分の漸近式をLem3の $
 
 $$
 \begin{aligned}
-J(n) &\ll \int_{-1/2}^{1/2}\min \left\{ n^{s/k}, |\beta|^{-s/k} \right\} \; d \beta \\
-&\ll \int_{0}^{1/2}\min \left\{ n^{s/k}, \beta^{-s/k} \right\} \; d \beta \\
+J(n) &\ll \int_{-1/2}^{1/2}\min \left\lbrace n^{s/k}, |\beta|^{-s/k} \right\rbrace \; d \beta \\
+&\ll \int_{0}^{1/2}\min \left\lbrace n^{s/k}, \beta^{-s/k} \right\rbrace \; d \beta \\
 &=\int_{0}^{1/n}n^{s/k}\; d\beta +\int_{1/n}^{1/2} \beta^{-s/k}\; d\beta
 \ll n^{s/k-1}
 \end{aligned}

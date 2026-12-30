@@ -157,7 +157,7 @@ $$
 > 任意の実数 $\alpha, \beta$に対して
 >
 > $$
-> \sum_{x=1}^Qe(\alpha x +\beta ) \ll \min \{ Q, \|\alpha \|^{-1} \}
+> \sum_{x=1}^Qe(\alpha x +\beta ) \ll \min \lbrace Q, \|\alpha \|^{-1} \rbrace
 > $$
 >
 > （式4）
@@ -201,7 +201,7 @@ $$
 Prop3の系として、まったく同様の議論をすることで、区間 $I$に対して
 
 $$
-\sum_{x \in I} e(\alpha x+\beta ) \ll \min \{ |I|, \| \alpha \|^{-1} \}
+\sum_{x \in I} e(\alpha x+\beta ) \ll \min \lbrace |I|, \| \alpha \|^{-1} \rbrace
 $$
 
 も導くことができます。ここで $|I|$は区間の長さ、和は $I$に含まれる自然数を走ります。
@@ -399,7 +399,7 @@ $$
 \end{aligned}
 $$
 
-を得る。したがって $I_{j+1}(h_1,\dots ,h_{j+1}):=I_j(h_1,\dots ,h_j) \cap \{x | x+h_{j+1} \in I_j(h_1,\dots ,h_j) \}$
+を得る。したがって $I_{j+1}(h_1,\dots ,h_{j+1}):=I_j(h_1,\dots ,h_j) \cap \lbrace x | x+h_{j+1} \in I_j(h_1,\dots ,h_j) \rbrace$
 と定めて式(8)に代入すれば主張の式(6)が得られる。(QED)
 
 ## Weylの不等式の証明
@@ -411,7 +411,7 @@ $$
 > $X,Y \ge 1$とし実数 $\alpha$と既約分数 $a/q$は不等式(2)を満たすとする。このとき
 >
 > $$
-> S=\sum_{x\le X}\min \Big{\{ }\frac{XY}{x}, \| \alpha x \|^{-1} \Big{ \} }
+> S=\sum_{x\le X}\min \Big{\lbrace }\frac{XY}{x}, \| \alpha x \|^{-1} \Big{ \rbrace }
 > $$
 >
 > と置くと
@@ -426,9 +426,9 @@ $$
 
 $$
 \begin{aligned}
-S&=\sum_{r=1}^q \sum_{\substack{x \equiv r \; (q) \\ x \le X}}\min \Big{\{ }\frac{XY}{x}, \| \alpha x \|^{-1} \Big{ \} } \\
-&=\sum_{r=1}^q \sum_{0 \le j \le (X-r)/q} \min \Big{\{ }\frac{XY}{qj+r}, \| \alpha (qj+r)\|^{-1} \Big{ \} } \\
-&\le \sum_{0\le j \le X/q} \sum_{r=1}^q \min \Big{\{ }\frac{XY}{qj+r}, \| \alpha (qj+r)\|^{-1} \Big{ \} }
+S&=\sum_{r=1}^q \sum_{\substack{x \equiv r \; (q) \\ x \le X}}\min \Big{\lbrace }\frac{XY}{x}, \| \alpha x \|^{-1} \Big{ \rbrace } \\
+&=\sum_{r=1}^q \sum_{0 \le j \le (X-r)/q} \min \Big{\lbrace }\frac{XY}{qj+r}, \| \alpha (qj+r)\|^{-1} \Big{ \rbrace } \\
+&\le \sum_{0\le j \le X/q} \sum_{r=1}^q \min \Big{\lbrace }\frac{XY}{qj+r}, \| \alpha (qj+r)\|^{-1} \Big{ \rbrace }
 \end{aligned}
 $$
 
@@ -444,7 +444,7 @@ $$
 と変形し $y_j=[ \alpha q^2j ], \theta = \alpha q^2 -aq$と置けば
 
 $$
-\alpha (qj+r)=\frac{y_j+ar}{q}+\frac{ \{\alpha q^2 j \} }{q}+ \frac{\theta r}{q^2}
+\alpha (qj+r)=\frac{y_j+ar}{q}+\frac{ \lbrace\alpha q^2 j \rbrace }{q}+ \frac{\theta r}{q^2}
 $$
 
 と書ける。$j=0$かつ $r \le q/2$のときはProp1の(4)から
@@ -484,7 +484,7 @@ $$
 となっていると仮定すると $j=0$のときと同様の議論により
 
 $$
-\frac{1}{2}\Big{\|} \frac{y_j+ar}{q}\Big{\|} {<} \Big{\|} \frac{ \{\alpha q^2 j \} }{q}+ \frac{\theta r}{q^2} \Big{\|}
+\frac{1}{2}\Big{\|} \frac{y_j+ar}{q}\Big{\|} {<} \Big{\|} \frac{ \lbrace\alpha q^2 j \rbrace }{q}+ \frac{\theta r}{q^2} \Big{\|}
 $$
 
 さらにProp1の(7)に注意して
@@ -578,14 +578,14 @@ $$
 
 $$
 \begin{aligned}
-\ll \sum_{\substack{ h_1, \dots ,h_{k-1} \\ |h_i| < Q \; (\forall i) \\ h\neq 0}} \min \{Q, \| \alpha h \| \}^{-1}
+\ll \sum_{\substack{ h_1, \dots ,h_{k-1} \\ |h_i| < Q \; (\forall i) \\ h\neq 0}} \min \lbrace Q, \| \alpha h \| \rbrace^{-1}
 \end{aligned}
 $$
 
 となる。さらに $\| \alpha h\| =\| -\alpha h \|$に注意して $1 \le h \le k!Q^{k-1}$の和にまとめなおせば
 
 $$
-\ll \sum_{h=1}^{k!Q^{k-1}}\rho (h) \min  \{Q, \| \alpha h \| \}^{-1}
+\ll \sum_{h=1}^{k!Q^{k-1}}\rho (h) \min  \lbrace Q, \| \alpha h \| \rbrace^{-1}
 $$
 
 ここで $\rho (h)$は $h$に対して
@@ -603,7 +603,7 @@ $$
 となるから結局 $h\neq 0$なる項の影響は
 
 $$
-\ll Q^{\varepsilon} \sum_{h=1}^{k!Q^{k-1}}\min \{Q, \| \alpha h \| \}^{-1}
+\ll Q^{\varepsilon} \sum_{h=1}^{k!Q^{k-1}}\min \lbrace Q, \| \alpha h \| \rbrace^{-1}
 $$
 
 （式14）
@@ -612,8 +612,8 @@ $$
 
 $$
 \begin{aligned}
-{|}T(\phi ;Q)|^{2^{k-1}} &\ll_k Q^{2^{k-1}-k+\varepsilon} \Big{(}Q^{k-1}+\sum_{h=1}^{k!Q^{k-1}} \min \{ Q, \| \alpha h \|^{-1} \} \\
-& \ll Q^{2^{k-1}-k+\varepsilon} \Big{(}Q^{k-1}+\sum_{h=1}^{k!Q^{k-1}} \min \Big{\{} \frac{k!Q^k}{h}, \| \alpha h \|^{-1} \Big{ \} } \Big{)}
+{|}T(\phi ;Q)|^{2^{k-1}} &\ll_k Q^{2^{k-1}-k+\varepsilon} \Big{(}Q^{k-1}+\sum_{h=1}^{k!Q^{k-1}} \min \lbrace Q, \| \alpha h \|^{-1} \rbrace \\
+& \ll Q^{2^{k-1}-k+\varepsilon} \Big{(}Q^{k-1}+\sum_{h=1}^{k!Q^{k-1}} \min \Big{\lbrace} \frac{k!Q^k}{h}, \| \alpha h \|^{-1} \Big{ \rbrace } \Big{)}
 \end{aligned}
 $$
 

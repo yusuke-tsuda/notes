@@ -294,7 +294,7 @@ $$
  と評価できる。したがっていつでも
 
 $$
-\sin (t\log u) \ll \min \{ 1, |t|\log 2MN \}
+\sin (t\log u) \ll \min \lbrace 1, |t|\log 2MN \rbrace
 $$
 
 と評価できる。
@@ -303,7 +303,7 @@ $$
 
 $$
 \begin{aligned}
-\sum_{\substack{1 \le m \le M \\ 1 \le n \le N \\mn \le u}}a_mb_n\chi (mn)\ll &\int_{-T}^T|A(t)B(t)| \min \Big{\{}\frac{1}{|t|}, \log 2MN \Big{\}} dt \\
+\sum_{\substack{1 \le m \le M \\ 1 \le n \le N \\mn \le u}}a_mb_n\chi (mn)\ll &\int_{-T}^T|A(t)B(t)| \min \Big{\lbrace}\frac{1}{|t|}, \log 2MN \Big{\rbrace} dt \\
 &+ \frac{MN}{T}\sum_{\substack{1\le m \le M \\ 1 \le n \le N}}|a_mb_n|
 \end{aligned}
 $$
@@ -318,7 +318,7 @@ $$
 
 $$
 \begin{aligned}
-\ll &\int_{-T}^T f (t) \min \Big{\{}\frac{1}{|t|}, \log 2MN \Big{\}}dt \\ &+
+\ll &\int_{-T}^T f (t) \min \Big{\lbrace}\frac{1}{|t|}, \log 2MN \Big{\rbrace}dt \\ &+
 \frac{MN}{T}\sum_{q \le Q}\frac{q}{\varphi (q)}\underset{\chi}{\;\;{\sum}^{\ast}}\sum_{\substack{1\le m \le M \\ 1 \le n \le N}}|a_mb_n|
 \end{aligned}
 $$
@@ -336,7 +336,7 @@ $$
 と置いた。容易に
 
 $$
-\int_{-T}^T \min \Big{\{}\frac{1}{|t|}, \log 2MN \Big{\}}dt \ll \log2MN
+\int_{-T}^T \min \Big{\lbrace}\frac{1}{|t|}, \log 2MN \Big{\rbrace}dt \ll \log2MN
 $$
 
 と評価できるから、式(6)を用いれば式(8)の第一項は

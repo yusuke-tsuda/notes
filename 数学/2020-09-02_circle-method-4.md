@@ -28,7 +28,7 @@ source_basename: "circle-method-4"
 自然数 $k,s\ge 2$に対し
 
 $$
-R(n)=\# \left\{ (m_1,\dots ,m_s )\in \mathbb{N}^s | m_1^k+m_s^k=n \right\} \quad (n\in \mathbb{N} )
+R(n)=\sharp \left\lbrace (m_1,\dots ,m_s )\in \mathbb{N}^s | m_1^k+m_s^k=n \right\rbrace \quad (n\in \mathbb{N} )
 $$
 
 とします。以下、自然数 $n,q,a \; {(}(q,a)=1{)}$に対し
@@ -184,7 +184,7 @@ $$
 ( $p= 1$もしくは $q \ge 1$のとき) このとき積分判定法によ
 
 $$
-\sum_{m=1}^{n-1} \phi (m)= \int_1^{n-1} \phi (x) \; dx +O\left( \max \left\{ \phi (1),\phi (n-1) \right\} \right)
+\sum_{m=1}^{n-1} \phi (m)= \int_1^{n-1} \phi (x) \; dx +O\left( \max \left\lbrace \phi (1),\phi (n-1) \right\rbrace \right)
 $$
 
 （式1）
@@ -192,7 +192,7 @@ $$
 が成立する。このとき
 
 $$
-\max \left\{ \phi (1),\phi (n-1) \right\}\ll n^{q-1}
+\max \left\lbrace \phi (1),\phi (n-1) \right\rbrace\ll n^{q-1}
 $$
 
 $$
@@ -227,8 +227,8 @@ $$
 
 $$
 \begin{aligned}
-=\left( \int_1^M+\int_{M+1}^{n-1}\right) \phi (x) \; dx &+O\left( \max \left\{ \phi (1),\phi (M) \right\} \right) \\
-&+O\left( \max \left\{ \phi (M+1),\phi (n-1)\right\} \right)
+=\left( \int_1^M+\int_{M+1}^{n-1}\right) \phi (x) \; dx &+O\left( \max \left\lbrace \phi (1),\phi (M) \right\rbrace \right) \\
+&+O\left( \max \left\lbrace \phi (M+1),\phi (n-1)\right\rbrace \right)
 \end{aligned}
 $$
 
@@ -237,11 +237,11 @@ $$
 が成立することがわかる。またこのとき
 
 $$
-\max \left\{ \phi (1),\phi (M) \right\} \ll n^{q-1}
+\max \left\lbrace \phi (1),\phi (M) \right\rbrace \ll n^{q-1}
 $$
 
 $$
-\max \left\{ \phi (M+1),\phi (n-1)\right\} \ll n^{p-1} \le n^{q-1}
+\max \left\lbrace \phi (M+1),\phi (n-1)\right\rbrace \ll n^{p-1} \le n^{q-1}
 $$
 
 $$
@@ -338,7 +338,7 @@ $$
 >
 > が成立。
 
-**証明** まず集合 $\left\{ tr+uq | 1 \le t \le q, 1\le u \le r \right\}$が法 $qr$の完全剰余類になることを示す。今
+**証明** まず集合 $\left\lbrace tr+uq | 1 \le t \le q, 1\le u \le r \right\rbrace$が法 $qr$の完全剰余類になることを示す。今
 
 $$
 tr+uq\equiv t'r+u'q \; (\mathrm{mod} \; qr)
