@@ -87,23 +87,23 @@ autonumber
 
 の3項目とする
 
-![alt text](imgs/PDF読み取りフロー用サンプルオブジェクト.png)
+![alt text](../imgs/PDF読み取りフロー用サンプルオブジェクト.png)
 
 また作成されるレコードを確認するためにカスタムタブを作成しておく。
 
-![alt text](imgs/カスタムタブへの設定.png)
+![alt text](../imgs/カスタムタブへの設定.png)
 
 ### レコードトリガーフローの構築
 
 - レコードトリガーフローを作成し、トリガーとなるオブジェクトは`ContentDocument`を選択
 - 必要に応じて起動条件を追加（今回はファイル名に発注書が含まれる場合に起動）
 
-![alt text](imgs/PDF読み取りフロー(1).png)
+![alt text](../imgs/PDF読み取りフロー(1).png)
 
 - レコード作成処理を追加して受注明細レコードを作成する
 - 発注書IDには`{!$Record.Id}`を指定（トリガーになるファイルのsf_id）
 
-![alt text](imgs/PDF読み取りフロー(2).png)
+![alt text](../imgs/PDF読み取りフロー(2).png)
 
 - 保存、有効化をして完了
 
@@ -111,11 +111,11 @@ autonumber
 
 - ファイルタブから`発注書`を含むファイルをアップロード
 
-![alt text](imgs/ファイルタブ.png)
+![alt text](../imgs/ファイルタブ.png)
 
 - 実際に対象のファイルと紐づくレコードが作成されていることを確認
 
-![alt text](imgs/作成された受注明細.png)
+![alt text](../imgs/作成された受注明細.png)
 
 ## 画面フローの構築
 
@@ -127,20 +127,20 @@ autonumber
 
 ※ `recordId`については[こちら](https://go.dx.business/dev/salesforce/24561)を参考
 
-![alt text](imgs/recordId作成.png)
+![alt text](../imgs/recordId作成.png)
 
 - 表示対象の受注レコードを取得する
 
-![alt text](imgs/レコードを取得.png)
+![alt text](../imgs/レコードを取得.png)
 
 - 画面要素を追加し、file previewを選択
 - 表示ラベルは`発注書`とする
 
-![alt text](imgs/ファイルプレビュー.png)
+![alt text](../imgs/ファイルプレビュー.png)
 
 - Content Document IDに`{!get_order.Order_ID__c}`を設定する
 
-![alt text](imgs/ファイルプレビュー(2).png)
+![alt text](../imgs/ファイルプレビュー(2).png)
 
 - 保存して有効化する
 
@@ -148,8 +148,8 @@ autonumber
 
 - 受注明細のLightningレコードページ設定にて画面フローを追加する
 
-![alt text](imgs/受注レコードページ.png)
+![alt text](../imgs/受注レコードページ.png)
 
 - レコードページに戻ってプレビューが表示されることを確認
 
-![alt text](imgs/発注書プレビューサンプル.png)
+![alt text](../imgs/発注書プレビューサンプル.png)

@@ -259,7 +259,7 @@ def render_page(title: str, body_html: str, index_href: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)} - notes</title>
+  <title>{html.escape(title)} - Notes</title>
   <style>{BASE_CSS}  </style>
 {head_scripts}</head>
 <body>
@@ -307,12 +307,12 @@ def render_index(entries: list[tuple[pathlib.Path, str]]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>notes</title>
+  <title>Notes</title>
   <style>{BASE_CSS}  </style>
 </head>
 <body>
   <main>
-    <h1>notes</h1>
+    <h1>Notes</h1>
 {chr(10).join(sections)}
   </main>
 </body>

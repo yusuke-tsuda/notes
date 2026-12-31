@@ -3,7 +3,7 @@
 Apexクラスの開発及びテストをweb上で実行でできる機能
 添付は生成したオブジェクトをdebugログに表示している
 
-![alt text](imgs/image.png)
+![alt text](../imgs/image.png)
 
 UI上からアクセスできない（レコードページに非表示）の項目のupdateなどにも使える
 
